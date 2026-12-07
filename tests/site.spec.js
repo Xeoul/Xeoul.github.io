@@ -200,7 +200,7 @@ test('contact footer shows the visitor count', async ({ page }) => {
     body: JSON.stringify({ value: route.request().url().includes('visitors') ? 1234 : 5678 }),
   }));
   await page.goto('/#contact');
-  await expect(page.locator('#contact .visit-count')).toHaveText('1,234 visitors · 5,678 views');
+  await expect(page.locator('#contact .visit-count')).toHaveText('5,678 total views · 1,234 unique views');
 });
 
 test('visitor count stays hidden when the counter fails', async ({ page }) => {
