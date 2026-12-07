@@ -1,6 +1,21 @@
+<div align="center">
+
 # xeoul.github.io
 
-Source for my portfolio site: **https://xeoul.github.io/**
+**Source for my portfolio site.**
+
+[![CI](https://github.com/Xeoul/Xeoul.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/Xeoul/Xeoul.github.io/actions/workflows/ci.yml)
+![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Framework](https://img.shields.io/badge/framework-none-2ea44f)
+![Tests](https://img.shields.io/badge/tests-Playwright-2EAD33?logo=playwright&logoColor=white)
+
+[**Visit the site**](https://xeoul.github.io/) · [Resume](https://xeoul.github.io/Vincent_Lam_Resume.pdf)
+
+<a href="https://xeoul.github.io/"><img src="docs/og-image.png" alt="Vincent Lam, Software Engineer" width="760"></a>
+
+</div>
 
 A single-screen site with four panels (Home, About, Projects, Contact) that slide between each other, over an animated dot-grid wave. It's hand-written HTML, CSS and JavaScript with no framework and no third-party scripts; a one-command build minifies the CSS and JavaScript.
 
@@ -11,6 +26,7 @@ A single-screen site with four panels (Home, About, Projects, Contact) that slid
 - **Case studies:** a page per featured project (problem, how it's built, key decisions, what's next) under `/projects/<name>/`.
 - **Shareable project links:** `#projects/nagare` opens the site with that project expanded; each project has a Copy link button.
 - **Contact card:** a vCard (`vincent-lam.vcf`) to save to your contacts in one tap.
+- **Visitor counter:** total and unique views in the Contact footer, from a free public counter API; it stays hidden if the API fails.
 - **Navigation:** tab bar and swipe on phones; header nav, arrow keys, 1–4, and a ⌘K / Ctrl+K command menu on desktop.
 - **Accessibility:** skip link, `aria-current`, off-screen panels made `inert`, focus moved to each panel's heading, and visible focus styles.
 - **Resume:** a one-page PDF (`docs/Vincent_Lam_Resume.pdf`) rendered from `resume/resume.html` by `node scripts/build-resume.mjs`; edit the HTML and re-run it.
