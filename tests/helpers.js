@@ -31,6 +31,8 @@ async function mockGitHub(page, { status = 200 } = {}) {
   });
   // The visitor counter (script.js) is the other outside request; answer it too so tests never reach the network.
   await page.route("https://abacus.jasoncameron.dev/**", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ value: 42 }) }));
+  // The visitor counter (script.js) is the other outside request; answer it too so tests never reach the network.
+  await page.route("https://abacus.jasoncameron.dev/**", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ value: 42 }) }));
   return calls;
 }
 
