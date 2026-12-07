@@ -192,3 +192,19 @@ test.describe('desktop keyboard', () => {
     await expect(page.locator('#contact.panel.active')).toBeVisible();
   });
 });
+
+test('contact footer shows the visitor count', async ({ page }) => {
+  await page.route('https://abacus.jasoncameron.dev/**', route => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify({ value: route.request().url().includes('visitors') ? 1234 : 5678 }),
+  }));
+  await page.goto('/#contact');
+  await expect(page.locator('#contact .visit-count')).toHaveText('1,234 visitors · 5,678 views');
+});
+
+test('visitor count stays hidden when the counter fails', async ({ page }) => {
+  await page.route('https://abacus.jasoncameron.dev/**', route => route.fulfill({ status: 500, body: '' }));
+  await page.goto('/#contact');
+  await expect(page.locator('#contact .visit-count')).toBeHidden();
+});
