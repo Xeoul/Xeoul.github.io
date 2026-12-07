@@ -1658,3 +1658,29 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
 }
+
+// Visitor counter: two public counters on abacus.jasoncameron.dev (free, no
+// account). Every load of the live site adds a view; a browser's first visit
+// also adds a visitor and is told its number ("You're visitor #1,234").
+// Anywhere else (local copies, tests, automated browsers) it only reads.
+// Fails closed like the rest: the line stays hidden on any error.
+const visitCount = document.querySelector('.visit-count');
+if (visitCount) {
+    const COUNTER = 'https://abacus.jasoncameron.dev';
+    const NS = 'xeoul-github-io';
+    const live = location.hostname === 'xeoul.github.io' && !navigator.webdriver;
+    let seen = false;
+    try { seen = localStorage.getItem('visited') === '1'; } catch {}
+    const isNew = live && !seen;
+    const count = (key, hit) => fetch(`${COUNTER}/${hit ? 'hit' : 'get'}/${NS}/${key}`)
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(d => Number.isFinite(d.value) && d.value >= 0 ? d.value : Promise.reject('no value'));
+    Promise.all([count('visitors', isNew), count('views', live)]).then(([visitors, views]) => {
+        const n = v => v.toLocaleString('en-US');
+        visitCount.textContent = isNew
+            ? `You're visitor #${n(visitors)}`
+            : `${n(visitors)} visitors · ${n(views)} views`;
+        visitCount.hidden = false;
+        if (live) try { localStorage.setItem('visited', '1'); } catch {}
+    }).catch(() => {});
+}

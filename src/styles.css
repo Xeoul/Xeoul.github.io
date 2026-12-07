@@ -1874,6 +1874,12 @@ header {
   color: var(--color-ink-soft);
 }
 
+/* The visitor count (script.js) sits on its own line under the copyright. */
+.visit-count:not([hidden]) {
+  display: block;
+  margin-top: 6px;
+}
+
 /* ============================================================
    DESKTOP NAV (≥900px): the tab bar disappears and the inline bar
    in the header takes over.

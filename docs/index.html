@@ -32,7 +32,7 @@
          locked to 'self' with no inline/eval allowance - the XSS
          boundary. Browsers too old to know style-src-attr fall back to
          style-src and just skip the stagger. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'self'; form-action 'none';">
     <meta name="color-scheme" content="light dark">
     <title>Vincent Lam - Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -52,7 +52,7 @@
     <!-- Applies a saved dark-mode preference before styles.css paints, so
          there's no flash of the light theme first. -->
     <script src="theme-init.js"></script>
-    <link rel="stylesheet" href="styles.css?v=65fd810adc">
+    <link rel="stylesheet" href="styles.css?v=745f201f27">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -587,7 +587,7 @@
                     </a>
                 </div>
 
-                <div class="panel-footer reveal" style="--i:3">&copy; 2026 Vincent Lam<span class="last-updated" hidden> &middot; Updated <time></time></span></div>
+                <div class="panel-footer reveal" style="--i:3">&copy; 2026 Vincent Lam<span class="last-updated" hidden> &middot; Updated <time></time></span><span class="visit-count" hidden></span></div>
             </div>
         </section>
     </main>
@@ -612,6 +612,6 @@
          readers via the live region. -->
     <div class="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=4a03899f1e" defer></script>
+    <script src="script.js?v=289cf2cc2e" defer></script>
 </body>
 </html>
