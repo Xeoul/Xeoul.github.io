@@ -141,6 +141,7 @@ test('contact rows show only icon and value but still name themselves to screen 
   const linkedin = page.getByRole('link', { name: /^LinkedIn vincentlam812/ });
   await expect(linkedin).toBeVisible();
   await expect(linkedin.locator('.contact-label')).toHaveCSS('position', 'absolute');
+  await expect(page.getByRole('link', { name: /^X @X30UL/ })).toHaveAttribute('href', 'https://x.com/X30UL');
   expect((await linkedin.locator('.contact-label').boundingBox()).width).toBeLessThanOrEqual(1);
 });
 
