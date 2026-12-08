@@ -1660,8 +1660,9 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 
 // Visitor counter: two public counters on abacus.jasoncameron.dev (free, no
-// account). Every load of the live site adds a view; a browser's first visit
-// also adds a unique visitor ("5,678 total views · 1,234 unique views").
+// account). Each visit to the live site adds a view once per tab session, so
+// refreshes and back/forward don't count again; a browser's first visit also
+// adds a unique visitor ("5,678 total views · 1,234 unique views").
 // Anywhere else (local copies, tests, automated browsers) it only reads.
 // Fails closed like the rest: the line stays hidden on any error.
 const visitCount = document.querySelector('.visit-count');
@@ -1670,15 +1671,20 @@ if (visitCount) {
     const NS = 'xeoul-github-io';
     const live = location.hostname === 'xeoul.github.io' && !navigator.webdriver;
     let seen = false;
+    let viewed = false;
     try { seen = localStorage.getItem('visited') === '1'; } catch {}
+    try { viewed = sessionStorage.getItem('viewed') === '1'; } catch {}
     const isNew = live && !seen;
     const count = (key, hit) => fetch(`${COUNTER}/${hit ? 'hit' : 'get'}/${NS}/${key}`)
         .then(r => r.ok ? r.json() : Promise.reject(r.status))
         .then(d => Number.isFinite(d.value) && d.value >= 0 ? d.value : Promise.reject('no value'));
-    Promise.all([count('visitors', isNew), count('views', live)]).then(([visitors, views]) => {
+    Promise.all([count('visitors', isNew), count('views', live && !viewed)]).then(([visitors, views]) => {
         const n = v => v.toLocaleString('en-US');
         visitCount.textContent = `${n(views)} total views · ${n(visitors)} unique views`;
         visitCount.hidden = false;
-        if (live) try { localStorage.setItem('visited', '1'); } catch {}
+        if (live) {
+            try { localStorage.setItem('visited', '1'); } catch {}
+            try { sessionStorage.setItem('viewed', '1'); } catch {}
+        }
     }).catch(() => {});
 }
