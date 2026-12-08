@@ -295,12 +295,13 @@
                         </summary>
                         <div class="project-body">
                             <img class="project-preview" src="images/projects/aegis.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aegis demo: an SRE's request for admin on the production Kubernetes cluster, allowed by policy, cut from 6 hours to 2, and waiting for a second approver">
-                            <p class="project-description">A just-in-time access platform with zero standing privilege. People ask in plain English, Claude turns the request into structured fields, and Cedar policies decide on real user and resource attributes, so the model never makes the call. Restricted access needs MFA step-up and a second approver, the identity provider drives joiners, movers and leavers over SCIM 2.0, and approved grants become short-lived AWS STS credentials. Recertification campaigns and an audit trail with signed checkpoints cover the rest. 186 tests at 93% coverage, including a Keycloak sign-in in CI.</p>
+                            <p class="project-description">A just-in-time access platform with zero standing privilege. People ask in plain English, Claude turns the request into structured fields, and Cedar policies decide on real user and resource attributes, so the model never makes the call. Restricted access needs MFA step-up and a second approver, the identity provider drives joiners, movers and leavers over SCIM 2.0, and approved grants become short-lived AWS STS credentials. Recertification campaigns and an audit trail with signed checkpoints cover the rest. Sign-in runs through Auth0, set up entirely as code, or Keycloak, and the live demo lets you sign in as each person through Auth0. 188 tests at 94% coverage.</p>
                             <div class="tech-tags">
                                 <span class="tech-tag">Python</span>
                                 <span class="tech-tag">FastAPI</span>
                                 <span class="tech-tag">Cedar</span>
                                 <span class="tech-tag">OIDC</span>
+                                <span class="tech-tag">Auth0</span>
                                 <span class="tech-tag">SCIM 2.0</span>
                                 <span class="tech-tag">AWS STS</span>
                                 <span class="tech-tag">Claude API</span>
