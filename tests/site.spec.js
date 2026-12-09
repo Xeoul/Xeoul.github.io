@@ -132,13 +132,14 @@ test('GitHub data renders, excluding featured and hidden repos', async ({ page, 
   await expect(page.locator('.last-updated time')).toHaveAttribute('datetime', '2026-09-27T18:53:40Z');
 });
 
-test('contact rows show only icon and value but still name themselves to screen readers', async ({ page }) => {
+test('contact cards show a label and value, and the email has Send and Copy', async ({ page }) => {
   await page.goto('/#contact');
   const linkedin = page.getByRole('link', { name: /^LinkedIn vincentlam812/ });
   await expect(linkedin).toBeVisible();
-  await expect(linkedin.locator('.contact-label')).toHaveCSS('position', 'absolute');
+  await expect(linkedin.locator('.contact-label')).toBeVisible();
   await expect(page.getByRole('link', { name: /^X @X30UL/ })).toHaveAttribute('href', 'https://x.com/X30UL');
-  expect((await linkedin.locator('.contact-label').boundingBox()).width).toBeLessThanOrEqual(1);
+  await expect(page.getByRole('link', { name: 'Send email' })).toHaveAttribute('href', 'mailto:v812.io@gmail.com');
+  await expect(page.getByRole('button', { name: 'Copy email address' })).toBeVisible();
 });
 
 test('the 404 page renders in the site style and links back home', async ({ page }) => {

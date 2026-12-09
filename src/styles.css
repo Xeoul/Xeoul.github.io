@@ -1830,43 +1830,193 @@ header {
 
 /* ============================================================
    CONTACT PANEL
-   Each method is a single flat row (icon / label / value) - the
-   whole row is the link, so there's nothing left to click past.
+   One large line on what to get in touch about, the email in its
+   own card with Send and Copy, then LinkedIn, X, the resume and the
+   contact card as smaller cards - the same card style as About and
+   Projects.
    ============================================================ */
-/* Shortest of the four panels' content, so a slightly wider safe
-   margin than About/Projects still leaves it comfortably clear. */
+/* Like About, the content runs most of the screen, so the dots stay
+   open only in a strip above and below. */
 .contact-panel {
-  --safe-mask: linear-gradient(to bottom, black 0, black 10%, transparent 24%, transparent 76%, black 90%, black 100%);
+  --safe-mask: linear-gradient(to bottom, black 0, black 4%, transparent 12%, transparent 88%, black 96%, black 100%);
 }
 
-.contact-intro {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-ink-soft);
-  margin-bottom: 20px;
-  max-width: 560px;
-}
-
-.contact-methods {
+.contact-panel .panel-content {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--color-border);
+  gap: 40px;
+}
+
+.contact-panel .panel-header {
+  margin-bottom: -20px;
+}
+
+.contact-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-statement {
+  margin: 0;
+  max-width: 860px;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+
+.contact-statement em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+/* Mono label above each value ("Email", "LinkedIn" ...). */
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+}
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+}
+
+/* THE EMAIL CARD - tinted, with the address large and the two
+   actions to its right (below it on phones). */
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 32px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-accent-tint), transparent 60%), var(--color-surface);
+}
+
+.contact-email-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.contact-email-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-email-address {
+  font-size: clamp(20px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.contact-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-send,
+.contact-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-send {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.contact-send:hover {
+  background: var(--color-accent-hover);
+}
+
+.contact-copy {
+  border-color: var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.contact-copy:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* COPIED STATE (see #email-card in script.js): the icon turns to a
+   tick and "Copy" to "Copied" in place, no popup. */
+.icon-check {
+  display: none;
+}
+
+#email-card.copied {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+#email-card.copied .icon-copy,
+#email-card.copied .value-text {
+  display: none;
+}
+
+#email-card.copied .icon-check {
+  display: block;
+}
+
+/* THE OTHER WAYS IN - four cards in a row, two per row on phones.
+   The whole card is the link. */
+.contact-methods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .contact-card {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 14px;
-  padding: 14px 4px;
-  border-bottom: 1px solid var(--color-border);
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
   text-decoration: none;
   color: inherit;
-  transition: background-color 0.2s ease, border-color 0.35s ease, transform 0.25s var(--ease-fluid);
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-fluid);
 }
 
 .contact-card:hover {
-  background: var(--color-surface);
-  transform: translateX(4px);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1875,65 +2025,30 @@ header {
   }
 }
 
-.contact-icon {
-  color: var(--color-ink-soft);
-  width: 20px;
-  height: 20px;
+.contact-text {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: color 0.2s ease;
-}
-
-.contact-card:hover .contact-icon {
-  color: var(--color-accent);
-}
-
-/* CLICK-TO-COPY (email row only, see #email-card in script.js).
-   Icon and label swap in place instead of a popup/toast - stays
-   inside the row it already occupies. */
-.icon-check {
-  display: none;
-}
-
-#email-card.copied .icon-mail {
-  display: none;
-}
-
-#email-card.copied .icon-check {
-  display: block;
-  color: var(--color-accent);
-}
-
-#email-card .copied-text {
-  display: none;
-}
-
-#email-card.copied .value-text {
-  display: none;
-}
-
-#email-card.copied .copied-text {
-  display: inline;
-  color: var(--color-accent);
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .li-mark {
   font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
 .contact-value {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--color-ink);
+  overflow-wrap: anywhere;
 }
 
 .panel-footer {
-  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--color-ink-soft);
@@ -1943,6 +2058,37 @@ header {
 .visit-count:not([hidden]) {
   display: block;
   margin-top: 6px;
+}
+
+/* Phones: tighter spacing, the email actions drop under the address
+   and the cards go two per row. */
+@media screen and (max-width: 760px) {
+  .contact-panel .panel-content {
+    gap: 28px;
+  }
+
+  .contact-panel .panel-header {
+    margin-bottom: -12px;
+  }
+
+  .contact-email {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  .contact-email-address {
+    font-size: clamp(18px, 5.4vw, 22px);
+  }
+
+  .contact-methods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .contact-card {
+    padding: 16px;
+    gap: 12px;
+  }
 }
 
 /* ============================================================
@@ -1980,21 +2126,13 @@ header {
     bottom: var(--tab-bar-height);
   }
 
-  /* About and the project catalog fill a phone screen (the catalog
-     scrolls), so only the strip above their heading stays open - the
-     wave still shows through the dim layer below as it glides past. */
+  /* About, Contact and the project catalog fill a phone screen (the
+     catalog scrolls), so only the strip above their heading stays open -
+     the wave still shows through the dim layer below as it glides past. */
   .about-panel,
-  .projects-panel {
-    --safe-mask: linear-gradient(to bottom, black 0, black 7%, transparent 11%);
-  }
-
-  /* Open Contact's dot area up on mobile. Its text measures roughly
-     21-79% down the panel, so --safe-mask opens right up to just
-     outside that instead of the wider desktop margins, which left only
-     a sliver the wave rarely showed in. Placed here, after the panel's
-     own --safe-mask, so it wins on mobile only. */
+  .projects-panel,
   .contact-panel {
-    --safe-mask: linear-gradient(to bottom, black 0, black 15%, transparent 19%, transparent 81%, black 85%, black 100%);
+    --safe-mask: linear-gradient(to bottom, black 0, black 7%, transparent 11%);
   }
 
   /* Even opened up, those strips are far thinner than Home's, so the
@@ -2633,7 +2771,7 @@ html.printing *::after {
   .dot-grid,
   .panel::before,
   .hero-actions,
-  .copied-text {
+  .contact-email-actions {
     display: none !important;
   }
 
