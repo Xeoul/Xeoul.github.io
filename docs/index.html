@@ -52,7 +52,7 @@
     <!-- Applies a saved dark-mode preference before styles.css paints, so
          there's no flash of the light theme first. -->
     <script src="theme-init.js"></script>
-    <link rel="stylesheet" href="styles.css?v=745f201f27">
+    <link rel="stylesheet" href="styles.css?v=87624e0113">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -285,17 +285,25 @@
                     <h2 class="section-title" tabindex="-1">Projects</h2>
                 </div>
 
+                <!-- Every project is a card, all shown at once: Aegis as the
+                     wide featured card, the rest in a bento grid below it
+                     (see PROJECTS PANEL in styles.css for how it lays out at
+                     each width). A card's title links to its case study and
+                     covers the whole card. Each card's write-up, stack and
+                     links stay in the markup: printing shows them all. -->
                 <div class="projects-grid">
-                    <details class="project reveal" name="project" style="--i:1" data-repo="aegis" data-slug="aegis">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Aegis</h3>
-                                <span class="project-tagline">Just-in-time access with zero standing privilege</span>
-                            </span>
-                        </summary>
-                        <div class="project-body">
-                            <img class="project-preview" src="images/projects/aegis.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aegis demo: an SRE's request for admin on the production Kubernetes cluster, allowed by policy, cut from 6 hours to 2, and waiting for a second approver">
+                    <article class="project project-card project-featured reveal" style="--i:1" data-repo="aegis" data-slug="aegis">
+                        <div class="project-text">
+                            <p class="project-eyebrow">Featured &middot; Identity &amp; AI security</p>
+                            <h3 class="project-title"><a class="project-card-link" href="projects/aegis/">Aegis</a></h3>
+                            <p class="project-tagline">Just-in-time access with zero standing privilege</p>
                             <p class="project-description">A just-in-time access platform with zero standing privilege. People ask in plain English, Claude turns the request into structured fields, and Cedar policies decide on real user and resource attributes, so the model never makes the call. Restricted access needs MFA step-up and a second approver, the identity provider drives joiners, movers and leavers over SCIM 2.0, and approved grants become short-lived AWS STS credentials. Recertification campaigns and an audit trail with signed checkpoints cover the rest. Sign-in runs through Auth0, set up entirely as code, or Keycloak, and the live demo lets you sign in as each person through Auth0. 188 tests at 94% coverage.</p>
+                            <ul class="project-stats" aria-label="Aegis at a glance">
+                                <li><strong>188</strong> tests</li>
+                                <li><strong>94%</strong> coverage</li>
+                                <li><strong>Auth0</strong> MFA step-up</li>
+                                <li><strong>Cedar</strong> policies</li>
+                            </ul>
                             <div class="tech-tags">
                                 <span class="tech-tag">Python</span>
                                 <span class="tech-tag">FastAPI</span>
@@ -307,172 +315,142 @@
                                 <span class="tech-tag">Claude API</span>
                             </div>
                             <div class="project-links">
+                                <a class="project-demo" href="https://xeoul.github.io/aegis/" target="_blank" rel="noopener noreferrer">Try the live demo <span aria-hidden="true">&nearr;</span></a>
                                 <a href="projects/aegis/">Case study <span aria-hidden="true">&rarr;</span></a>
-                                <a href="https://xeoul.github.io/aegis/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
                                 <a href="https://github.com/Xeoul/aegis" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
                             </div>
                         </div>
-                    </details>
-
-                    <details class="project reveal" name="project" style="--i:2" data-repo="Installous" data-slug="installous">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Installous</h3>
-                                <span class="project-tagline">AI stock research app</span>
-                            </span>
-                        </summary>
-                        <div class="project-body">
+                        <img class="project-preview" src="images/projects/aegis.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aegis demo: an SRE's request for admin on the production Kubernetes cluster, allowed by policy, cut from 6 hours to 2, and waiting for a second approver">
+                    </article>
+                    <div class="project-bento">
+                        <article class="project project-card project-large reveal" style="--i:2" data-repo="Installous" data-slug="installous">
+                            <div class="project-text">
+                                <p class="project-eyebrow">AI &middot; Finance</p>
+                                <h3 class="project-title"><a class="project-card-link" href="projects/installous/">Installous</a></h3>
+                                <p class="project-tagline">AI stock research app</p>
+                                <p class="project-description">A personal investing assistant with prices that stream in every second, a five-factor stock score (value, quality, growth, momentum and analyst sentiment), Robinhood-style charts, and a Claude-powered advisor that calls live tools for quotes, fundamentals and news. Two paper-money experiments run on their own: a rules-only AI Fund against the S&amp;P 500, with a five-year backtest, and a live bot that trades SPX iron condors after each close on a 1-3-6 contract ladder, with every order and open position shown live.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-tag">TypeScript</span>
+                                    <span class="tech-tag">Next.js</span>
+                                    <span class="tech-tag">Claude API</span>
+                                    <span class="tech-tag">GitHub Actions</span>
+                                    <span class="tech-tag">Yahoo Finance</span>
+                                    <span class="tech-tag">WebSocket</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="projects/installous/">Case study <span aria-hidden="true">&rarr;</span></a>
+                                    <a href="https://xeoul.github.io/Installous/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
+                                    <a href="https://github.com/Xeoul/Installous" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
+                                </div>
+                            </div>
                             <img class="project-preview" src="images/projects/installous.webp" width="800" height="500" loading="lazy" decoding="async" alt="Installous stock page for Apple: price chart with the previous-close line, and the five-factor Installous score">
-                            <p class="project-description">A personal investing assistant with prices that stream in every second, a five-factor stock score (value, quality, growth, momentum and analyst sentiment), Robinhood-style charts, and a Claude-powered advisor that calls live tools for quotes, fundamentals and news. Two paper-money experiments run on their own: a rules-only AI Fund against the S&amp;P 500, with a five-year backtest, and a live bot that trades SPX iron condors after each close on a 1-3-6 contract ladder, with every order and open position shown live.</p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">TypeScript</span>
-                                <span class="tech-tag">Next.js</span>
-                                <span class="tech-tag">Claude API</span>
-                                <span class="tech-tag">GitHub Actions</span>
-                                <span class="tech-tag">Yahoo Finance</span>
-                                <span class="tech-tag">WebSocket</span>
+                        </article>
+                        <article class="project project-card project-wide reveal" style="--i:3" data-repo="nagare" data-slug="nagare">
+                            <div class="project-text">
+                                <p class="project-eyebrow">Language learning</p>
+                                <h3 class="project-title"><a class="project-card-link" href="projects/nagare/">Nagare</a></h3>
+                                <p class="project-tagline">Japanese reader that teaches as you read</p>
+                                <p class="project-description">Read from a library that runs from N5 graded readings to full Aozora Bunko novels, or search 10,500 more or import a .txt, .epub or .pdf, in a paged reader with furigana where you tap any word for its reading, meaning and JLPT level. Saved words come back as spaced-repetition flashcards and as quiz cards in a swipeable sentence feed, and any sentence can be read aloud. Text is tokenized in the browser with kuromoji.js against a JMdict-derived dictionary of 22k common words, with progress kept in IndexedDB.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-tag">TypeScript</span>
+                                    <span class="tech-tag">Next.js</span>
+                                    <span class="tech-tag">kuromoji.js</span>
+                                    <span class="tech-tag">IndexedDB</span>
+                                    <span class="tech-tag">JMdict</span>
+                                    <span class="tech-tag">Web Speech API</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="projects/nagare/">Case study <span aria-hidden="true">&rarr;</span></a>
+                                    <a href="https://xeoul.github.io/nagare/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
+                                    <a href="https://github.com/Xeoul/nagare" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
+                                </div>
                             </div>
-                            <div class="project-links">
-                                <a href="projects/installous/">Case study <span aria-hidden="true">&rarr;</span></a>
-                                <a href="https://xeoul.github.io/Installous/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
-                                <a href="https://github.com/Xeoul/Installous" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details class="project reveal" name="project" style="--i:3" data-repo="nagare" data-slug="nagare">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Nagare</h3>
-                                <span class="project-tagline">Japanese reader that teaches as you read</span>
-                            </span>
-                        </summary>
-                        <div class="project-body">
                             <img class="project-preview" src="images/projects/nagare.webp" width="800" height="500" loading="lazy" decoding="async" alt="Nagare's paged reader on page 2 of 坊っちゃん with furigana, and the word 親指 tapped to show its reading, N2 level and meaning">
-                            <p class="project-description">Read from a library that runs from N5 graded readings to full Aozora Bunko novels, or search 10,500 more or import a .txt, .epub or .pdf, in a paged reader with furigana where you tap any word for its reading, meaning and JLPT level. Saved words come back as spaced-repetition flashcards and as quiz cards in a swipeable sentence feed, and any sentence can be read aloud. Text is tokenized in the browser with kuromoji.js against a JMdict-derived dictionary of 22k common words, with progress kept in IndexedDB.</p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">TypeScript</span>
-                                <span class="tech-tag">Next.js</span>
-                                <span class="tech-tag">kuromoji.js</span>
-                                <span class="tech-tag">IndexedDB</span>
-                                <span class="tech-tag">JMdict</span>
-                                <span class="tech-tag">Web Speech API</span>
+                        </article>
+                        <article class="project project-card project-small reveal" style="--i:4" data-repo="privacyblocker" data-slug="privacy-blocker">
+                            <div class="project-text">
+                                <p class="project-eyebrow">Privacy</p>
+                                <h3 class="project-title"><a class="project-card-link" href="projects/privacy-blocker/">Privacy Blocker</a></h3>
+                                <p class="project-tagline">Get your personal data off data brokers</p>
+                                <p class="project-description">A local-first tool for California's data-broker opt-outs: an encrypted in-browser vault (AES-256-GCM), step-by-step tracking for about 40 people-search sites, CCPA request emails, and a scheduled GitHub Actions job that emails brokers for you.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">Web Crypto</span>
+                                    <span class="tech-tag">PWA</span>
+                                    <span class="tech-tag">GitHub Actions</span>
+                                    <span class="tech-tag">Python</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="projects/privacy-blocker/">Case study <span aria-hidden="true">&rarr;</span></a>
+                                    <a href="https://xeoul.github.io/privacyblocker/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
+                                    <a href="https://github.com/Xeoul/privacyblocker" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
+                                </div>
                             </div>
-                            <div class="project-links">
-                                <a href="projects/nagare/">Case study <span aria-hidden="true">&rarr;</span></a>
-                                <a href="https://xeoul.github.io/nagare/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
-                                <a href="https://github.com/Xeoul/nagare" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details class="project reveal" name="project" style="--i:4" data-repo="privacyblocker" data-slug="privacy-blocker">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Privacy Blocker</h3>
-                                <span class="project-tagline">Get your personal data off data brokers</span>
-                            </span>
-                        </summary>
-                        <div class="project-body">
                             <img class="project-preview" src="images/projects/privacy-blocker.webp" width="800" height="500" loading="lazy" decoding="async" alt="Privacy Blocker dashboard: the California DROP step and the opt-out checklist progress">
-                            <p class="project-description">A local-first tool for California's data-broker opt-outs: an encrypted in-browser vault (AES-256-GCM), step-by-step tracking for about 40 people-search sites, CCPA request emails, and a scheduled GitHub Actions job that emails brokers for you.</p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">Web Crypto</span>
-                                <span class="tech-tag">PWA</span>
-                                <span class="tech-tag">GitHub Actions</span>
-                                <span class="tech-tag">Python</span>
+                        </article>
+                        <article class="project project-card project-small reveal" style="--i:4" data-repo="sous-chef" data-slug="sous-chef">
+                            <div class="project-text">
+                                <p class="project-eyebrow">Everyday tools</p>
+                                <h3 class="project-title"><a class="project-card-link" href="projects/sous-chef/">Sous Chef</a></h3>
+                                <p class="project-tagline">Meal planner and shopping list</p>
+                                <p class="project-description">Plan the week's recipes and get one shopping list: servings scaling, US and metric conversion, a list sorted by aisle that skips your pantry, a day-by-day planner, a cook-along with timers, and AI helpers that import recipes and plan meals. Built as a Claude artifact, with a desktop layout and 273 browser checks.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">HTML/CSS</span>
+                                    <span class="tech-tag">AI parsing</span>
+                                    <span class="tech-tag">Unit conversion</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="projects/sous-chef/">Case study <span aria-hidden="true">&rarr;</span></a>
+                                    <a href="https://xeoul.github.io/sous-chef/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
+                                    <a href="https://github.com/Xeoul/sous-chef" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
+                                </div>
                             </div>
-                            <div class="project-links">
-                                <a href="projects/privacy-blocker/">Case study <span aria-hidden="true">&rarr;</span></a>
-                                <a href="https://xeoul.github.io/privacyblocker/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
-                                <a href="https://github.com/Xeoul/privacyblocker" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details class="project reveal" name="project" style="--i:4" data-repo="sous-chef" data-slug="sous-chef">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Sous Chef</h3>
-                                <span class="project-tagline">Meal planner and shopping list</span>
-                            </span>
-                        </summary>
-                        <div class="project-body">
                             <img class="project-preview" src="images/projects/sous-chef.webp" width="800" height="500" loading="lazy" decoding="async" alt="Sous Chef on a desktop: the combined shopping list sorted into produce, pantry, meat and dairy sections, with butter checked off">
-                            <p class="project-description">Plan the week's recipes and get one shopping list: servings scaling, US and metric conversion, a list sorted by aisle that skips your pantry, a day-by-day planner, a cook-along with timers, and AI helpers that import recipes and plan meals. Built as a Claude artifact, with a desktop layout and 273 browser checks.</p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">HTML/CSS</span>
-                                <span class="tech-tag">AI parsing</span>
-                                <span class="tech-tag">Unit conversion</span>
+                        </article>
+                        <article class="project project-card project-small reveal" style="--i:5" data-slug="iphone-backup">
+                            <div class="project-text">
+                                <p class="project-eyebrow">Home lab</p>
+                                <h3 class="project-title"><a class="project-card-link" href="/writing/iphone-backup/">Wireless iPhone Backup</a></h3>
+                                <p class="project-tagline">Weekly Wi-Fi backups to my NAS</p>
+                                <p class="project-description">A containerized service on my home NAS that backs up my iPhone over Wi-Fi every Sunday night, replacing manual USB backups. It finds the phone over mDNS with netmuxd and, if that fails, falls back to a direct connection with pymobiledevice3 that scans the subnet and matches the stored pairing record, so it needs no fixed IP and works on a Wi-Fi 7 MLO network. Backups are incremental, with retries, a lock file, a watchdog and a restart policy so it runs unattended, and each one also lands on a second disk through the NAS's nightly copy. I also tested backing up over cellular and found iOS refuses it over a VPN, and traced a Tailscale route that swallowed local traffic and a permissions crash loop.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-tag">Docker Compose</span>
+                                    <span class="tech-tag">Bash</span>
+                                    <span class="tech-tag">libimobiledevice</span>
+                                    <span class="tech-tag">mDNS</span>
+                                    <span class="tech-tag">pymobiledevice3</span>
+                                    <span class="tech-tag">Python (asyncio)</span>
+                                    <span class="tech-tag">Subnet scanning</span>
+                                    <span class="tech-tag">Tailscale</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="/writing/iphone-backup/">Write-up <span aria-hidden="true">&rarr;</span></a>
+                                </div>
                             </div>
-                            <div class="project-links">
-                                <a href="projects/sous-chef/">Case study <span aria-hidden="true">&rarr;</span></a>
-                                <a href="https://xeoul.github.io/sous-chef/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">&nearr;</span></a>
-                                <a href="https://github.com/Xeoul/sous-chef" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details class="project reveal" name="project" style="--i:5" data-slug="iphone-backup">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Wireless iPhone Backup</h3>
-                                <span class="project-tagline">Weekly Wi-Fi backups to my NAS</span>
-                            </span>
-                        </summary>
-                        <div class="project-body">
-                            <p class="project-description">A containerized service on my home NAS that backs up my iPhone over Wi-Fi every Sunday night, replacing manual USB backups. It finds the phone over mDNS with netmuxd and, if that fails, falls back to a direct connection with pymobiledevice3 that scans the subnet and matches the stored pairing record, so it needs no fixed IP and works on a Wi-Fi 7 MLO network. Backups are incremental, with retries, a lock file, a watchdog and a restart policy so it runs unattended, and each one also lands on a second disk through the NAS's nightly copy. I also tested backing up over cellular and found iOS refuses it over a VPN, and traced a Tailscale route that swallowed local traffic and a permissions crash loop.</p>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Docker Compose</span>
-                                <span class="tech-tag">Bash</span>
-                                <span class="tech-tag">libimobiledevice</span>
-                                <span class="tech-tag">mDNS</span>
-                                <span class="tech-tag">pymobiledevice3</span>
-                                <span class="tech-tag">Python (asyncio)</span>
-                                <span class="tech-tag">Subnet scanning</span>
-                                <span class="tech-tag">Tailscale</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="/writing/iphone-backup/">Write-up <span aria-hidden="true">&rarr;</span></a>
-                            </div>
-                        </div>
-                    </details>
+                        </article>
+                    </div>
                 </div>
-
-                <!-- Coursework from Sacramento State, kept in its own
-                     list under the current projects. Numbering carries
-                     on from the list above. -->
-                <h3 class="project-group-title reveal" style="--i:5">School projects</h3>
-                <div class="projects-grid school-projects">
-                    <details class="project reveal" name="project" style="--i:5" data-slug="wemu">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Project: W.E.M.U 2.0</h3>
-                                <span class="project-tagline">License and forms system for a state department</span>
-                            </span>
-                            <span class="project-badge secondary">Senior project</span>
-                        </summary>
-                        <div class="project-body">
+                <!-- Coursework from Sacramento State, as a plain list under
+                     the cards, like Writing below it. -->
+                <div class="school-list reveal" style="--i:5">
+                    <h3 class="project-group-title">School projects</h3>
+                    <ul>
+                        <li class="project" data-slug="wemu">
+                            <h4 class="project-title">Project: W.E.M.U 2.0</h4>
+                            <p class="project-tagline">License and forms system for a state department</p>
+                            <p class="project-eyebrow">Senior project</p>
                             <p class="project-description">Built for the Department of Consumer Affairs to manage 3.4 million licenses and forms, streamlining updates across test, development, and production.</p>
                             <div class="tech-tags">
                                 <span class="tech-tag">Database Management</span>
                                 <span class="tech-tag">Data Migration</span>
                                 <span class="tech-tag">Full-Stack</span>
                             </div>
-                        </div>
-                    </details>
-
-                    <details class="project reveal" name="project" style="--i:5" data-slug="movie-recommender">
-                        <summary class="project-summary">
-                            <span class="project-heading">
-                                <h3 class="project-title">Movie Recommendation Service</h3>
-                                <span class="project-tagline">REST API and web app</span>
-                            </span>
-                            <span class="project-badge secondary">Team project</span>
-                        </summary>
-                        <div class="project-body">
+                        </li>
+                        <li class="project" data-slug="movie-recommender">
+                            <h4 class="project-title">Movie Recommendation Service</h4>
+                            <p class="project-tagline">REST API and web app</p>
+                            <p class="project-eyebrow">Team project</p>
                             <p class="project-description">Full CRUD REST API and front-end movie recommendation app, built with a team using Scrum methodology.</p>
                             <div class="tech-tags">
                                 <span class="tech-tag">Java</span>
@@ -480,10 +458,9 @@
                                 <span class="tech-tag">Docker</span>
                                 <span class="tech-tag">MySQL</span>
                             </div>
-                        </div>
-                    </details>
+                        </li>
+                    </ul>
                 </div>
-
                 <!-- Longer write-ups about how something was built. -->
                 <div class="writing-list reveal" style="--i:5">
                     <h3 class="project-group-title">Writing</h3>
@@ -613,6 +590,6 @@
          readers via the live region. -->
     <div class="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=552e3bfad2" defer></script>
+    <script src="script.js?v=606d8c9173" defer></script>
 </body>
 </html>

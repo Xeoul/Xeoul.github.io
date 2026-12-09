@@ -1340,12 +1340,16 @@ header {
 
 /* ============================================================
    PROJECTS PANEL
-   An editorial list of rows rather than a card grid - each row
-   numbered, separated by a hairline.
+   Every project on show at once, as cards: Aegis as a wide featured
+   card, the rest in a bento grid under it - so nothing hides behind a
+   click. Each card keeps to a label, a name, one line and a picture,
+   with room around it; the whole card opens the case study, where the
+   rest lives. The full write-ups and stacks stay in the markup for
+   printing (see PRINT).
    ============================================================ */
 /* This panel's content is likewise full-width and vertically
    centered, so a vertical safe-zone like About's - kept wider, since
-   the catalog runs taller, most of all with a project expanded. */
+   the catalog runs taller than one screen. */
 .projects-panel {
   --safe-mask: linear-gradient(to bottom, black 0, black 4%, transparent 12%, transparent 88%, black 96%, black 100%);
 }
@@ -1353,12 +1357,10 @@ header {
 .projects-grid {
   display: flex;
   flex-direction: column;
-  counter-reset: project-count;
+  gap: 20px;
 }
 
-/* School projects - a second, smaller list under the current work,
-   headed like "More on GitHub". It keeps counting from the list above
-   (06, 07) rather than starting again. */
+/* Mono labels, like the ones over Writing and More on GitHub. */
 .project-group-title {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1369,270 +1371,334 @@ header {
   margin: 22px 0 8px 0;
 }
 
-.projects-grid.school-projects {
-  counter-reset: none;
-}
-
-/* Each project is a <details> row: the summary line (number, name,
-   one-line tagline, badge) is always shown, and tapping it opens the
-   description, stack and links underneath - so the whole catalog fits
-   on one screen with just one project expanded at a time (the shared
-   name="project" makes them an exclusive accordion). */
-.project {
+.project-card {
   position: relative;
-  counter-increment: project-count;
-  transition: opacity 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms),
-    transform 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms);
-}
-
-.project-summary {
-  display: grid;
-  grid-template-columns: 40px 1fr auto 14px;
-  align-items: baseline;
-  column-gap: 16px;
-  padding: 13px 0;
-  list-style: none;
-  cursor: pointer;
-}
-
-/* Row dividers belong to the rows, so they travel with them as rows
-   slide open and shut (see OPENING AND CLOSING A PROJECT in script.js):
-   a line above the first row of each list, under a closed row's summary,
-   and along the bottom edge of an open row's fold - which is the edge
-   that moves as the body is uncovered. None of them take up space, so
-   the layout doesn't change by a pixel as a row finishes closing. */
-.projects-grid > .project:first-child {
-  border-top: 1px solid var(--color-border);
-}
-
-.project:not([open]) > .project-summary,
-.project[open] > .project-body {
-  box-shadow: inset 0 -1px 0 var(--color-border);
-}
-
-.project-fold {
-  position: relative;
-}
-
-/* A closed row's body takes no space at all. The browser hides it, but
-   Safari still counted it as room to scroll, so every closed project
-   left an empty stretch at the bottom of the list on an iPhone. A row
-   folding shut stays [open] until its fold ends (see markFold), so this
-   never cuts the animation short. */
-.project:not([open]) > .project-fold {
-  display: none;
-}
-
-.project-fold::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--color-border);
-}
-
-/* While it moves, the fold clips the body. Only the part of the body
-   that's showing takes clicks - the fold itself reaches up over the
-   rows above while it's slid out of the way. */
-.project-fold.is-moving {
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.project-fold.is-moving > .project-body {
-  pointer-events: auto;
-}
-
-/* Folding shut: out of the flow, so the rows below can slide up over
-   the space it leaves. */
-.project-fold.is-folding {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-}
-
-.project-summary::-webkit-details-marker {
-  display: none;
-}
-
-.project-summary::before {
-  content: '0' counter(project-count);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-ink-soft);
-}
-
-/* Chevron, drawn from two borders so it follows the text colour. Kept
-   in the last column whether or not the row has a badge. */
-.project-summary::after {
-  content: '';
-  grid-column: -2;
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid var(--color-ink-soft);
-  border-bottom: 1.5px solid var(--color-ink-soft);
-  transform: translateY(-3px) rotate(45deg);
-  transition: transform 0.25s var(--ease-fluid);
-}
-
-.project[open] > .project-summary::after {
-  transform: translateY(0) rotate(-135deg);
-}
-
-/* Folding shut (see OPENING AND CLOSING A PROJECT in script.js): the
-   chevron and title turn back as the fold starts, not once it ends. */
-.project[data-closing] > .project-summary::after {
-  transform: translateY(-3px) rotate(45deg);
-}
-
-.project-heading {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 12px;
-  row-gap: 2px;
+  flex-direction: column;
+  gap: 22px;
   min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  overflow: hidden;
+  /* .reveal's entrance, plus the hover below. */
+  transition: opacity 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms),
+    transform 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms),
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
 }
 
 .project-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   color: var(--color-ink);
   transition: color 0.2s ease;
-}
-
-.project-summary:hover .project-title,
-.project[open] .project-title {
-  color: var(--color-accent);
-}
-
-.project[data-closing]:not(:hover) .project-title {
-  color: var(--color-ink);
 }
 
 .project-tagline {
-  font-size: 13px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
   color: var(--color-ink-soft);
 }
 
-.project-badge {
-  font-family: var(--font-mono);
-  color: var(--color-accent);
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+/* Shown in print only. */
+.project-description,
+.tech-tags {
+  display: none;
 }
 
-.project-badge.secondary {
-  color: var(--color-ink-soft);
+/* The title's link stretches over the whole card, so a tap anywhere on
+   it opens the case study; the card's own links sit above it. */
+.project-card-link {
+  color: inherit;
+  text-decoration: none;
 }
 
-.project-body {
-  padding: 0 30px 16px 56px;
+.project-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
-/* A screenshot of the app beside the text (below it on phones). It's
-   lazy-loaded, and a closed <details> isn't rendered, so no preview is
-   downloaded until its project is opened. */
-.project-body:has(.project-preview) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  column-gap: 24px;
-  align-items: start;
+.project-card-link:focus-visible {
+  outline: none;
 }
 
-.project-body:has(.project-preview) > :not(.project-preview) {
-  grid-column: 1;
+.project-card:has(.project-card-link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.project-preview {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface);
-}
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.07);
+  }
 
-/* Without the script (which unfolds the body instead) it fades in. */
-.project[open] > .project-body {
-  animation: projectOpen 0.3s var(--ease-fluid);
-}
-
-@keyframes projectOpen {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project[open] > .project-body {
-    animation: none;
+  .project-card:hover .project-card-link {
+    color: var(--color-accent);
   }
 }
 
-.project-description {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--color-ink-soft);
-  margin: 0 0 10px 0;
-  max-width: 640px;
+.project-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
 }
 
-.tech-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
+.project-large .project-preview,
+.project-wide .project-preview {
+  margin-top: auto;
 }
 
-.tech-tag {
-  font-family: var(--font-mono);
-  color: var(--color-ink-soft);
-  font-size: 11px;
-  font-weight: 400;
-  transition: color 0.2s ease;
-}
-
-.tech-tag:hover {
-  color: var(--color-accent);
-}
-
+/* Only Aegis shows its links on the card: a button for the live demo
+   and quieter links beside it. The other cards are links themselves. */
 .project-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 16px;
-  margin-top: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  display: none;
 }
 
-.project-links a {
+.project-featured .project-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.project-featured .project-links a {
   color: var(--color-accent);
   text-decoration: none;
 }
 
-.project-links a:hover,
-.project-copy-link:hover {
+.project-featured .project-links a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Added by script.js (see LINKS TO ONE PROJECT). Styled as a quieter
-   sibling of the links beside it. */
-.project-copy-link {
+/* Page-coloured text: the dark theme's accent is a light indigo. */
+.project-featured .project-links .project-demo {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.project-featured .project-links .project-demo:hover {
+  background: var(--color-accent-hover);
+  text-decoration: none;
+}
+
+/* Where a link to #projects/<slug> (a case study's back link) lands:
+   the card is outlined for a moment (see LINKS TO ONE PROJECT in
+   script.js). */
+.project-card.is-target {
+  animation: projectTarget 2.4s var(--ease-fluid);
+}
+
+.school-list .project.is-target .project-title {
+  color: var(--color-accent);
+}
+
+@keyframes projectTarget {
+  0%, 45% { box-shadow: 0 0 0 2px var(--color-accent); }
+  100% { box-shadow: 0 0 0 2px transparent; }
+}
+
+/* Aegis, the featured card: an accent wash, its numbers as chips, and
+   its screenshot beside the text on wide screens. */
+.project-featured {
+  background: linear-gradient(135deg, var(--color-accent-tint), transparent 55%), var(--color-surface);
+  border-color: rgba(var(--color-accent-rgb), 0.3);
+}
+
+.project-featured .project-title {
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -0.025em;
+}
+
+.project-featured .project-tagline {
+  font-size: 17px;
+  max-width: 440px;
+}
+
+.project-stats {
+  list-style: none;
+  margin: 10px 0 0 0;
   padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-stats li {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
   color: var(--color-ink-soft);
-  cursor: pointer;
+}
+
+.project-stats strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* The bento grid. On phones the two picture cards run full width and
+   the small ones go in pairs (the last on its own row, full width);
+   from tablets up the picture cards sit side by side over a row of
+   three small ones. */
+.project-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-large,
+.project-wide,
+.project-small:last-child {
+  grid-column: 1 / -1;
+}
+
+.project-small {
+  padding: 22px;
+  gap: 8px;
+}
+
+.project-small .project-title {
+  font-size: 19px;
+}
+
+.project-small .project-tagline {
+  font-size: 14px;
+}
+
+.project-small .project-preview {
+  display: none;
+}
+
+@media screen and (min-width: 641px) {
+  .project-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .project-large,
+  .project-wide {
+    grid-column: span 3;
+  }
+
+  .project-small,
+  .project-small:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .project-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 48px;
+    padding: 40px;
+  }
+
+  .project-card {
+    padding: 32px;
+  }
+
+  .project-small {
+    padding: 26px;
+  }
+}
+
+/* School projects: a plain list under the cards, like Writing below. */
+.school-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.school-list .project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.school-list .project-title {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.school-list .project-tagline {
+  font-size: 13px;
+}
+
+.school-list .project-eyebrow {
+  order: 3;
+  margin-left: auto;
+  color: var(--color-ink-soft);
+}
+
+@media screen and (max-width: 640px) {
+  .school-list .project {
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 0;
+  }
+
+  .school-list .project-title {
+    font-size: 13px;
+  }
+
+  .school-list .project-eyebrow {
+    order: 0;
+    margin-left: 0;
+  }
+
+  /* The demo button and the case study fit on one line; the code is a
+     link away on the case study. */
+  .project-featured .project-links a:last-child {
+    display: none;
+  }
 }
 
 /* Writing - the longer write-ups, one row each under the projects,
@@ -1988,49 +2054,6 @@ header {
     letter-spacing: 0;
   }
 
-  /* Phones: a narrower number column, the badge dropped (the tagline
-     says enough), and the tagline on its own line under the name. */
-  .project-summary {
-    grid-template-columns: 24px 1fr 12px;
-    column-gap: 10px;
-    padding: 11px 0;
-  }
-
-  .project-summary .project-badge {
-    display: none;
-  }
-
-  .project-heading {
-    flex-direction: column;
-  }
-
-  .project-title {
-    font-size: 16px;
-  }
-
-  .project-tagline {
-    font-size: 12px;
-  }
-
-  .project-body {
-    padding: 0 0 14px 34px;
-  }
-
-  .project-body:has(.project-preview) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-preview {
-    grid-column: 1;
-    grid-row: auto;
-    order: 1;
-    margin-top: 12px;
-  }
-
-  .project-description {
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
 }
 
 /* Keeps the status line to one line on the narrowest phones. */
@@ -2676,15 +2699,41 @@ html.printing *::after {
     break-after: avoid;
   }
 
-  .project,
+  .project-card,
+  .school-list .project,
   .skill-category,
   .contact-card,
   .more-repos {
     break-inside: avoid;
   }
 
-  .project-summary::after,
   .project-preview {
+    display: none;
+  }
+
+  /* Every project prints in full: write-up, stack and links. */
+  .project-description,
+  .tech-tags,
+  .project-links {
+    display: revert;
+  }
+
+  .project-stats {
+    display: none;
+  }
+
+  .project-bento,
+  .project-featured,
+  .project-wide {
+    display: block;
+  }
+
+  .project-card {
+    margin-bottom: 10px;
+    background: none;
+  }
+
+  .project-card-link::after {
     display: none;
   }
 
@@ -2703,8 +2752,7 @@ html.printing *::after {
   }
 
   .case-back,
-  .case-pager,
-  .project-copy-link {
+  .case-pager {
     display: none;
   }
 
@@ -2775,9 +2823,7 @@ header {
   .about-grid > .intro-text { max-width: 1000px; }
   .about-grid { column-gap: 80px; }
 
-  .project-body:has(.project-preview) { grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: repeat(3, auto) 1fr; column-gap: 56px; }
-  .project-preview { grid-row: 1 / span 4; }
-  .project-description { max-width: 820px; }
+  .project-featured .project-description { max-width: 820px; }
   .case-demo p { max-width: 820px; }
 
   .case-panel { --case-w: 1120px; }
@@ -2791,8 +2837,7 @@ header {
 
   .hero-title .name { font-size: 92px; }
 
-  .project-body:has(.project-preview) { grid-template-columns: minmax(0, 1fr) 520px; }
-  .project-description { max-width: 960px; }
+  .project-featured .project-description { max-width: 960px; }
   .case-demo p { max-width: 960px; }
 
   .case-panel { --case-w: 1280px; }

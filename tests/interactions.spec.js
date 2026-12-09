@@ -182,16 +182,18 @@ test.describe('navigation', () => {
     await expect(page.locator('#home .hero-title')).toBeFocused();
   });
 
-  test('a project row opens and closes from the keyboard', async ({ page, isMobile }) => {
+  test('a project card opens its case study from the keyboard', async ({ page, isMobile }) => {
     await page.goto('/');
     await navLink(page, isMobile, 'projects').click();
     await expectSettled(page, 'projects');
-    const summary = page.locator('details[data-repo="nagare"] summary');
-    await summary.focus();
+    // From the card before it, by keyboard, so the browser shows focus as it would for Tab.
+    await page.locator('.project-card[data-slug="installous"] .project-card-link').focus();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.project-card[data-slug="nagare"] .project-card-link')).toBeFocused();
+    // The whole card shows the focus ring.
+    await expect(page.locator('.project-card[data-slug="nagare"]')).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
-    await expect(page.locator('details[data-repo="nagare"]')).toHaveAttribute('open', '');
-    await page.keyboard.press(' ');
-    await expect(page.locator('details[data-repo="nagare"]')).not.toHaveAttribute('open', '');
+    await expect(page).toHaveURL(/\/projects\/nagare\/$/);
   });
 });
 
@@ -440,16 +442,16 @@ test.describe('command menu and shortcuts', () => {
 test.describe('project links, case studies and the contact card', () => {
   test.beforeEach(async ({ page }) => { await mockGitHub(page); });
 
-  const openSlugs = (page) => page.locator('details.project').evaluateAll((els) => els.filter((d) => d.open).map((d) => d.dataset.slug));
+  const openSlugs = (page) => page.locator('#projects .project.is-target').evaluateAll((els) => els.map((d) => d.dataset.slug));
 
-  test('a link to #projects/<slug> opens the catalog with that project expanded', async ({ page }) => {
+  test('a link to #projects/<slug> opens the catalog with that project scrolled to and outlined', async ({ page }) => {
     const errors = watchErrors(page);
     for (const slug of ['nagare', 'movie-recommender']) {
       await page.goto(`/#projects/${slug}`);
       await expectSettled(page, 'projects');
       expect(await openSlugs(page)).toEqual([slug]);
       // Scrolled into view, even at the bottom of a phone-length list.
-      const visible = await page.locator(`details[data-slug="${slug}"] summary`).evaluate((el) => {
+      const visible = await page.locator(`#projects .project[data-slug="${slug}"] .project-title`).evaluate((el) => {
         const r = el.getBoundingClientRect();
         const p = el.closest('.panel').getBoundingClientRect();
         return r.top >= p.top && r.bottom <= p.bottom;
@@ -457,226 +459,6 @@ test.describe('project links, case studies and the contact card', () => {
       expect(visible).toBe(true);
     }
     expect(errors).toEqual([]);
-  });
-
-  // The motion is slides and fades (see OPENING AND CLOSING A PROJECT in
-  // script.js): the body keeps its full height throughout, and how much
-  // of it shows is how far its fold's bottom edge sits below the summary.
-  // Each check freezes every part of the motion at one moment, so none of
-  // them depend on timing.
-  const FREEZE = `
-    window.motion = () => document.getAnimations().filter((a) => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition));
-    window.freeze = (share) => window.motion().forEach((a) => { a.pause(); a.currentTime = a.effect.getTiming().duration * share; });
-    window.entranceDone = () => !document.getAnimations().some((a) => a instanceof CSSTransition && a.playState === 'running');
-    window.shown = (d) => d.querySelector('.project-fold').getBoundingClientRect().bottom - d.querySelector('summary').getBoundingClientRect().bottom;
-  `;
-
-  test('closing a project folds it shut instead of snapping', async ({ page }) => {
-    const errors = watchErrors(page);
-    await page.addInitScript(FREEZE);
-    await page.goto('/#projects/aegis');
-    await expectSettled(page, 'projects');
-    const aegis = page.locator('details[data-slug="aegis"]');
-    const mid = await aegis.evaluate((d) => {
-      const body = d.querySelector('.project-body');
-      const full = body.offsetHeight;
-      d.querySelector('summary').click();
-      if (!window.motion().length) return { full, animated: false };
-      window.freeze(0.5);
-      const state = { full, animated: true, open: d.open, closing: 'closing' in d.dataset, shown: window.shown(d), height: body.offsetHeight, opacity: Number(getComputedStyle(body).opacity) };
-      window.motion().forEach((a) => a.play());
-      return state;
-    });
-    expect(mid).toMatchObject({ animated: true, open: true, closing: true });
-    expect(mid.shown).toBeGreaterThan(0);
-    expect(mid.shown).toBeLessThan(mid.full);
-    // Only uncovered, never resized.
-    expect(mid.height).toBe(mid.full);
-    expect(mid.opacity).toBeLessThan(1);
-    // ...then closed, with the address bar already back on the catalog.
-    await expect(aegis).not.toHaveAttribute('open', '');
-    await expect(aegis).not.toHaveAttribute('data-closing', '');
-    await expect(page).toHaveURL(/#projects$/);
-    expect(await aegis.getAttribute('name')).toBe('project');
-    expect(errors).toEqual([]);
-  });
-
-  test('opening a project unfolds it instead of jumping open', async ({ page }) => {
-    const errors = watchErrors(page);
-    await page.addInitScript(FREEZE);
-    await page.goto('/#projects');
-    await expectSettled(page, 'projects');
-    // The rows ease into place as the panel arrives; the edges are only
-    // measured against each other once they've settled.
-    await page.waitForFunction(() => window.entranceDone());
-    const nagare = page.locator('details[data-slug="nagare"]');
-    const mid = await nagare.evaluate((d) => {
-      const body = d.querySelector('.project-body');
-      const below = document.querySelector('details[data-slug="privacy-blocker"]');
-      d.querySelector('summary').click();
-      const motion = window.motion();
-      if (!motion.length) return { animated: false };
-      const duration = Math.min(...motion.map((a) => a.effect.getTiming().duration));
-      window.freeze(0.5);
-      const half = {
-        animated: true,
-        duration,
-        open: d.open,
-        shown: window.shown(d),
-        opacity: Number(getComputedStyle(body).opacity),
-        // The next row rides the fold's bottom edge down.
-        gap: below.getBoundingClientRect().top - d.querySelector('.project-fold').getBoundingClientRect().bottom,
-      };
-      motion.forEach((a) => a.finish());
-      return { ...half, full: body.offsetHeight };
-    });
-    expect(mid).toMatchObject({ animated: true, open: true });
-    // Slow enough that it doesn't read as a snap.
-    expect(mid.duration).toBeGreaterThanOrEqual(400);
-    expect(mid.shown).toBeGreaterThan(0);
-    expect(mid.shown).toBeLessThan(mid.full);
-    expect(Math.abs(mid.gap)).toBeLessThan(1);
-    expect(mid.opacity).toBeGreaterThan(0);
-    expect(mid.opacity).toBeLessThan(1);
-    await expect(page).toHaveURL(/#projects\/nagare$/);
-    expect(errors).toEqual([]);
-  });
-
-  test('closing a project while it opens folds it back from where it got to', async ({ page }) => {
-    await page.addInitScript(FREEZE);
-    await page.goto('/#projects');
-    await expectSettled(page, 'projects');
-    const result = await page.evaluate(() => {
-      const d = document.querySelector('details[data-slug="aegis"]');
-      const summary = d.querySelector('summary');
-      summary.click(); // opens, unfolding
-      window.freeze(0.4);
-      const partial = window.shown(d);
-      const unfolding = window.motion();
-      summary.click(); // changes its mind
-      return {
-        partial,
-        startsAt: window.shown(d),
-        unfoldCancelled: unfolding.every((a) => a.playState === 'idle'),
-        closing: 'closing' in d.dataset,
-      };
-    });
-    expect(result.unfoldCancelled).toBe(true);
-    expect(result.closing).toBe(true);
-    expect(result.partial).toBeGreaterThan(0);
-    expect(result.startsAt).toBeCloseTo(result.partial, 0);
-    await expect(page.locator('details[data-slug="aegis"]')).not.toHaveAttribute('open', '');
-  });
-
-  test('opening another project folds the open one, and a second click cancels a fold', async ({ page }) => {
-    await page.goto('/#projects/nagare');
-    await expectSettled(page, 'projects');
-    const nagare = page.locator('details[data-slug="nagare"]');
-    const sous = page.locator('details[data-slug="sous-chef"]');
-    // Checked in the same task as the click, so the fold can't have finished yet.
-    const atClick = await page.evaluate(() => {
-      const n = document.querySelector('details[data-slug="nagare"]');
-      const s = document.querySelector('details[data-slug="sous-chef"]');
-      s.querySelector('summary').click();
-      return { sousOpen: s.open, nagareOpen: n.open, nagareClosing: 'closing' in n.dataset };
-    });
-    expect(atClick).toEqual({ sousOpen: true, nagareOpen: true, nagareClosing: true });
-    await expect(nagare).not.toHaveAttribute('open', '');
-    await expect(page).toHaveURL(/#projects\/sous-chef$/);
-    // Clicking a row again mid-fold keeps it open.
-    const cancelled = await page.evaluate(() => {
-      const s = document.querySelector('details[data-slug="sous-chef"]');
-      s.querySelector('summary').click(); // starts folding
-      const folding = 'closing' in s.dataset;
-      s.querySelector('summary').click(); // changes its mind
-      return { folding, open: s.open, closing: 'closing' in s.dataset };
-    });
-    expect(cancelled).toEqual({ folding: true, open: true, closing: false });
-    await page.waitForTimeout(500);
-    await expect(sous).toHaveAttribute('open', '');
-    await expect(page).toHaveURL(/#projects\/sous-chef$/);
-  });
-
-  test('reclaiming a row mid-fold folds away the row that replaced it', async ({ page }) => {
-    await page.goto('/#projects/nagare');
-    await expectSettled(page, 'projects');
-    const state = await page.evaluate(() => {
-      const nagare = document.querySelector('details[data-slug="nagare"]');
-      const sous = document.querySelector('details[data-slug="sous-chef"]');
-      sous.querySelector('summary').click(); // sous opens, nagare folds
-      // A moment later, with some of sous showing...
-      document.getAnimations().filter((a) => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition)).forEach((a) => { a.currentTime = 100; });
-      nagare.querySelector('summary').click(); // ...nagare is wanted after all
-      return {
-        nagare: { open: nagare.open, closing: 'closing' in nagare.dataset },
-        sous: { open: sous.open, closing: 'closing' in sous.dataset },
-      };
-    });
-    expect(state).toEqual({ nagare: { open: true, closing: false }, sous: { open: true, closing: true } });
-    await expect(page.locator('details[data-slug="sous-chef"]')).not.toHaveAttribute('open', '');
-    await expect.poll(() => page.locator('details.project[open]').evaluateAll((els) => els.map((d) => d.dataset.slug))).toEqual(['nagare']);
-    await expect(page).toHaveURL(/#projects\/nagare$/);
-  });
-
-  test('Copy link on a row that is folding shut keeps it open', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } });
-    });
-    await page.goto('/#projects/nagare');
-    await expectSettled(page, 'projects');
-    const state = await page.evaluate(() => {
-      const nagare = document.querySelector('details[data-slug="nagare"]');
-      const sous = document.querySelector('details[data-slug="sous-chef"]');
-      sous.querySelector('summary').click(); // nagare starts folding
-      document.getAnimations().filter((a) => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition)).forEach((a) => { a.currentTime = 100; });
-      nagare.querySelector('.project-copy-link').click();
-      return { nagareClosing: 'closing' in nagare.dataset, sousClosing: 'closing' in sous.dataset };
-    });
-    expect(state).toEqual({ nagareClosing: false, sousClosing: true });
-    await expect(page).toHaveURL(/#projects\/nagare$/);
-    await expect.poll(() => page.locator('details.project[open]').evaluateAll((els) => els.map((d) => d.dataset.slug))).toEqual(['nagare']);
-  });
-
-  test('Copy link on a row that is folding shut brings the address bar back to it', async ({ page, context, browserName }) => {
-    test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only here');
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/#projects/nagare');
-    await expectSettled(page, 'projects');
-    await page.locator('details[data-slug="sous-chef"] summary').click(); // nagare starts folding
-    await expect(page).toHaveURL(/#projects\/sous-chef$/);
-    await page.evaluate(() => document.getAnimations().filter((a) => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition)).forEach((a) => a.pause()));
-    await page.locator('details[data-slug="nagare"] .project-copy-link').click();
-    await expect(page.locator('.toast')).toHaveText('Link copied');
-    await expect(page).toHaveURL(/#projects\/nagare$/);
-    await page.evaluate(() => document.getAnimations().forEach((a) => a.playState === 'paused' && a.play()));
-    await expect.poll(() => page.locator('details.project[open]').evaluateAll((els) => els.map((d) => d.dataset.slug))).toEqual(['nagare']);
-  });
-
-  test('a late clipboard refusal leaves the address bar alone once the row is closing', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'clipboard', {
-        value: { writeText: () => new Promise((_, reject) => setTimeout(() => reject(new Error('denied')), 150)) },
-      });
-    });
-    await page.goto('/#projects/nagare');
-    await expectSettled(page, 'projects');
-    await page.evaluate(() => {
-      document.querySelector('details[data-slug="nagare"] .project-copy-link').click();
-      // Moves on before the refusal arrives.
-      document.querySelector('details[data-slug="sous-chef"] summary').click();
-    });
-    await expect(page.locator('.toast')).toHaveText("Couldn't copy the link");
-    await expect(page).toHaveURL(/#projects\/sous-chef$/);
-    await expect(page.locator('details[data-slug="nagare"]')).not.toHaveAttribute('open', '');
-  });
-
-  test('with reduced motion a project closes at once', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/#projects/aegis');
-    await expectSettled(page, 'projects');
-    const aegis = page.locator('details[data-slug="aegis"]');
-    await aegis.locator('summary').click();
-    expect(await aegis.evaluate((d) => d.open)).toBe(false);
   });
 
   test('an About timeline entry opens on click to show what was done, and closes on a second click', async ({ page }) => {
@@ -708,7 +490,7 @@ test.describe('project links, case studies and the contact card', () => {
     expect(await page.locator('#about').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('none');
   });
 
-  test('an unknown project still opens the catalog, with nothing expanded', async ({ page }) => {
+  test('an unknown project still opens the catalog, with nothing outlined', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/#projects/not-a-project');
     await expectSettled(page, 'projects');
@@ -720,63 +502,36 @@ test.describe('project links, case studies and the contact card', () => {
     expect(errors).toEqual([]);
   });
 
-  test('opening and closing a project keeps the address bar in step', async ({ page, isMobile }) => {
+  test('following a link out of a card points the address bar at it', async ({ page, isMobile, context }) => {
     await page.goto('/');
     await navLink(page, isMobile, 'projects').click();
     await expectSettled(page, 'projects');
     const historyLength = await page.evaluate(() => history.length);
-    await page.locator('details[data-slug="nagare"] summary').click();
-    await expect(page).toHaveURL(/#projects\/nagare$/);
-    await page.locator('details[data-slug="sous-chef"] summary').click();
-    await expect(page).toHaveURL(/#projects\/sous-chef$/);
-    await page.locator('details[data-slug="sous-chef"] summary').click();
-    await expect(page).toHaveURL(/#projects$/);
+    const [tab] = await Promise.all([
+      context.waitForEvent('page'),
+      page.locator('.project-card[data-slug="aegis"] .project-demo').click(),
+    ]);
+    await tab.close();
+    await expect(page).toHaveURL(/#projects\/aegis$/);
     // Replaced, not pushed: Back still steps through panels.
     expect(await page.evaluate(() => history.length)).toBe(historyLength);
   });
 
-  test('Back returns to the project that was open', async ({ page, isMobile }) => {
+  test('Back returns to the project that was linked', async ({ page, isMobile }) => {
     await page.goto('/#projects/privacy-blocker');
     await expectSettled(page, 'projects');
     await navLink(page, isMobile, 'contact').click();
     await expectSettled(page, 'contact');
-    await page.locator('details[data-slug="privacy-blocker"]').evaluate((d) => { d.open = false; });
     await page.goBack();
     await expectSettled(page, 'projects');
     expect(await openSlugs(page)).toEqual(['privacy-blocker']);
-  });
-
-  test('Copy link copies a link to the project', async ({ page, context, browserName }) => {
-    test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only here');
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/#projects/nagare');
-    await expectSettled(page, 'projects');
-    const button = page.locator('details[data-slug="nagare"] .project-copy-link');
-    await expect(button).toHaveAccessibleName('Copy link to Nagare');
-    await button.click();
-    await expect(page.locator('.toast')).toHaveText('Link copied');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('http://127.0.0.1:4173/#projects/nagare');
-    // Every project gets one, including those without links of their own.
-    await expect(page.locator('.project-copy-link')).toHaveCount(8);
-  });
-
-  test('Copy link falls back to the address bar when the clipboard is refused', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } });
-    });
-    await page.goto('/#projects');
-    await expectSettled(page, 'projects');
-    await page.locator('details[data-slug="wemu"] summary').click();
-    await page.locator('details[data-slug="wemu"] .project-copy-link').click();
-    await expect(page.locator('.toast')).toHaveText('Copy the link from the address bar');
-    await expect(page).toHaveURL(/#projects\/wemu$/);
   });
 
   test('each case-study link opens its page, and its back link reopens the project', async ({ page, isMobile }) => {
     const errors = watchErrors(page);
     await page.goto('/#projects/sous-chef');
     await expectSettled(page, 'projects');
-    await page.locator('details[data-slug="sous-chef"] .project-links a', { hasText: 'Case study' }).click();
+    await page.locator('.project-card[data-slug="sous-chef"] .project-card-link').click();
     await expect(page).toHaveURL(/\/projects\/sous-chef\/$/);
     await expect(page).toHaveTitle('Sous Chef case study - Vincent Lam');
     await expect(page.locator('h1.case-title')).toHaveText('Sous Chef');
@@ -1094,7 +849,6 @@ test.describe('accessibility scan', () => {
         await page.goto(`/#${id}`);
         await expectSettled(page, id);
         await page.waitForTimeout(300);
-        if (id === 'projects') await page.locator('details[data-repo="Installous"] summary').click();
         const results = await new AxeBuilder({ page })
           .include(`#${id}`)
           .include('header')
@@ -1183,19 +937,9 @@ test(`stress: ${STRESS_STEPS} random actions leave the page consistent`, async (
       await page.keyboard.press(rand(2) ? 'Enter' : 'Escape');
     },
     async () => {
-      const summaries = page.locator('#projects.active details.project summary');
-      const n = await summaries.count();
-      if (!n) return;
-      const index = rand(n);
-      // Read without waiting: the panel may already be sliding away.
-      trail.push(`click ${await page.evaluate((i) => document.querySelectorAll('#projects details.project')[i]?.dataset.slug, index)}`);
-      await summaries.nth(index).click({ timeout: 3000 }).catch(() => {}); // the panel may slide away first
-    },
-    async () => {
-      const button = page.locator('#projects.active details.project[open] .project-copy-link');
-      if (!(await button.count())) return;
-      trail.push(`copy link ${await page.evaluate(() => document.querySelector('#projects details.project[open]')?.dataset.slug)}`);
-      await button.first().click({ timeout: 3000 }).catch(() => {});
+      const slug = ['aegis', 'nagare', 'sous-chef', 'wemu', 'not-a-project'][rand(5)];
+      trail.push(`link ${slug}`);
+      await page.evaluate((s) => { history.pushState(null, '', `#projects/${s}`); window.dispatchEvent(new PopStateEvent('popstate')); }, slug);
     },
     async () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))),
     // Back only within the site: from the first entry (no hash yet) it
@@ -1204,7 +948,7 @@ test(`stress: ${STRESS_STEPS} random actions leave the page consistent`, async (
   ];
   // What was just done, for the failure message.
   const trail = [];
-  const ACTION_NAMES = ['nav', 'key', 'theme', 'print', 'resize', 'menu', 'row', 'copy', 'visibility', 'back'];
+  const ACTION_NAMES = ['nav', 'key', 'theme', 'print', 'resize', 'menu', 'link', 'visibility', 'back'];
   for (let step = 0; step < STRESS_STEPS; step++) {
     const which = rand(actions.length);
     trail.push(`${step}: ${ACTION_NAMES[which]}`);
@@ -1212,13 +956,14 @@ test(`stress: ${STRESS_STEPS} random actions leave the page consistent`, async (
     if (step % 10 === 9) {
       await expect(page.locator('dialog.cmdk')).toBeHidden();
       await expectSettled(page);
-      expect(await page.locator('details.project[open]:not([data-closing])').count()).toBeLessThanOrEqual(1);
-      // A #projects/<slug> address always shows that project open.
+      expect(await page.locator('#projects .project.is-target').count()).toBeLessThanOrEqual(1);
+      // A #projects/<slug> address always shows that project outlined.
       const linked = await page.evaluate(() => {
         const m = location.hash.match(/^#projects\/(.+)$/);
-        const ok = m && document.querySelector('#projects.active') ? document.querySelector(`details[data-slug="${m[1]}"]`).open : true;
-        const rows = [...document.querySelectorAll('details.project')].filter((d) => d.open).map((d) => d.dataset.slug + ('closing' in d.dataset ? ' (folding)' : ''));
-        return { ok, hash: location.hash, open: rows };
+        const card = m && document.querySelector(`#projects .project[data-slug="${m[1]}"]`);
+        const ok = card && document.querySelector('#projects.active') ? card.classList.contains('is-target') : true;
+        const marked = [...document.querySelectorAll('#projects .project.is-target')].map((d) => d.dataset.slug);
+        return { ok, hash: location.hash, marked };
       });
       expect(linked.ok, `after step ${step}: ${JSON.stringify(linked)}\n${trail.slice(-16).join('\n')}`).toBe(true);
       await expect(page.locator('html')).not.toHaveClass(/printing/);
