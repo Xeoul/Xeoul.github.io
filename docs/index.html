@@ -52,7 +52,7 @@
     <!-- Applies a saved dark-mode preference before styles.css paints, so
          there's no flash of the light theme first. -->
     <script src="theme-init.js"></script>
-    <link rel="stylesheet" href="styles.css?v=cd7079f04b">
+    <link rel="stylesheet" href="styles.css?v=b3f6da54d7">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -152,6 +152,14 @@
         <!-- HOME -->
         <section id="home" class="panel hero-panel active">
             <div class="hero-content">
+                <!-- The featured project, small enough to leave the wave
+                     its space (see HOME PANEL in styles.css). -->
+                <a class="hero-pill reveal init-pending" style="--i:0" href="https://xeoul.github.io/aegis/" target="_blank" rel="noopener noreferrer">
+                    <span class="hero-pill-tag">Featured</span>
+                    <span class="hero-pill-text">Aegis: just-in-time access<span class="hero-pill-more">, decided by policy</span></span>
+                    <span class="hero-pill-go">Live demo <span aria-hidden="true">&nearr;</span></span>
+                </a>
+
                 <p class="hero-status reveal init-pending" style="--i:0">
                     <span class="status-dot" aria-hidden="true"></span>
                     Open to full-time roles<span class="status-where"> · California / Remote</span>
@@ -159,11 +167,11 @@
 
                 <h1 class="hero-title reveal init-pending" style="--i:0" tabindex="-1">
                     <span class="name">Vincent Lam</span>
-                    <span class="role">Software Engineer</span>
+                    <span class="role">Software Engineer &middot; <em>Identity &amp; AI security</em></span>
                 </h1>
 
                 <p class="hero-description reveal init-pending" style="--i:1">
-                    Identity and access management, AI agents and LLM security.
+                    I build access systems and AI agents that stay safe when the model gets it wrong.
                 </p>
 
                 <div class="hero-actions reveal init-pending" style="--i:2">
