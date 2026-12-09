@@ -33,26 +33,29 @@ function syncThemeToggle() {
 }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeToggle);
 
-// CLICK-TO-COPY EMAIL
-// Progressive enhancement over the plain mailto: link - if the Clipboard
-// API is available, copy the address instead of leaving the page for a
-// mail client and show a brief inline confirmation. Falls straight
-// through to the normal mailto: navigation on older/unsupported
-// browsers, or if the copy itself is rejected (e.g. no user-activation
-// in some embedded contexts).
+// COPY EMAIL
+// Contact's Copy button puts the address on the clipboard and reads
+// "Copied" for a moment (announced via its live region). Where the
+// Clipboard API is missing, or the copy is rejected (e.g. no
+// user-activation in some embedded contexts), it opens the mail client
+// instead, like the Send email link next to it.
 const emailCard = document.getElementById('email-card');
-if (emailCard && navigator.clipboard && navigator.clipboard.writeText) {
+if (emailCard) {
     let copiedTimeout;
-    emailCard.addEventListener('click', (e) => {
-        e.preventDefault();
+    const copiedText = emailCard.querySelector('.copied-text');
+    emailCard.addEventListener('click', () => {
         const email = emailCard.getAttribute('data-email');
+        const fallback = () => { window.location.href = `mailto:${email}`; };
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
         navigator.clipboard.writeText(email).then(() => {
             emailCard.classList.add('copied');
+            copiedText.textContent = 'Copied';
             clearTimeout(copiedTimeout);
-            copiedTimeout = setTimeout(() => emailCard.classList.remove('copied'), 1800);
-        }).catch(() => {
-            window.location.href = `mailto:${email}`;
-        });
+            copiedTimeout = setTimeout(() => {
+                emailCard.classList.remove('copied');
+                copiedText.textContent = '';
+            }, 1800);
+        }, fallback);
     });
 }
 
