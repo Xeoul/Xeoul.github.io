@@ -209,9 +209,8 @@ function showPanel(id, updateHash = true, animate = true) {
     }
 }
 
-// The project screenshots are lazy-loaded, and a closed row's isn't
-// rendered, so each was only fetched and decoded as its row first
-// opened - a hitch right in the middle of the unfold. Once Projects is
+// The project screenshots are lazy-loaded, so the ones further down the
+// catalog were only fetched as they scrolled into view. Once Projects is
 // shown they're fetched and decoded in the background instead, after
 // the panel has finished sliding in.
 let projectPreviewsWarmed = false;
@@ -477,8 +476,7 @@ function panelWaveCanvas(panel) {
 // sliding its inner layer rather than repositioning a background: a
 // slide is left to the graphics card, where the old way restyled every
 // element in the panel and repainted the whole screen of dots on each
-// tick - work that made the project rows stutter as they opened and
-// closed. The outer layer holds the panel's --safe-mask still while
+// tick - work that made the project rows stutter as they moved. The outer layer holds the panel's --safe-mask still while
 // the dots move under it.
 function panelDotGrid(panel) {
     let grid = panel.querySelector(':scope > .dot-grid');
@@ -1098,324 +1096,52 @@ if (moreRepos || lastUpdated) {
         .catch(() => {});
 }
 
-// PRINTING THE PROJECT CATALOG
-// Collapsed projects would print as just their one-line summary, so every
-// one is opened for printing and put back afterwards. The shared name
-// that makes them an accordion is lifted first - otherwise opening each
-// one would close the one before it.
-const projectDetails = [...document.querySelectorAll('details.project')];
-let projectsBeforePrint = null;
-window.addEventListener('beforeprint', () => {
-    projectsBeforePrint = projectDetails.map(d => ({ open: d.open, name: d.getAttribute('name') }));
-    projectDetails.forEach(d => {
-        d.removeAttribute('name');
-        d.open = true;
-    });
-});
-window.addEventListener('afterprint', () => {
-    if (!projectsBeforePrint) return;
-    projectDetails.forEach((d, i) => { d.open = projectsBeforePrint[i].open; });
-    projectDetails.forEach((d, i) => {
-        if (projectsBeforePrint[i].name) d.setAttribute('name', projectsBeforePrint[i].name);
-    });
-    projectsBeforePrint = null;
-});
-
 // LINKS TO ONE PROJECT
-// A hash is either "#panel" or "#projects/<slug>", which opens that
-// project in the catalog - what each project's Copy link button shares.
-// Opening or closing a project by hand keeps the address bar in step
-// (replaced, not pushed, so Back still steps through panels rather than
-// every project you peeked at).
+// A hash is either "#panel" or "#projects/<slug>", which shows the
+// catalog with that project's card scrolled into view and briefly
+// outlined - where a case study's back link returns to. Following a
+// link out of a card first points the address bar at the card (replaced,
+// not pushed), so Back from the page it opens lands on it again.
+const projectCards = [...document.querySelectorAll('#projects .project[data-slug]')];
+
 function parseHash() {
     const [panel, project] = window.location.hash.slice(1).split('/');
     return { panel: panel || 'home', project: project || null };
 }
 
+function markProject(slug) {
+    const card = projectCards.find(c => c.dataset.slug === slug) || null;
+    projectCards.forEach(c => c.classList.toggle('is-target', c === card));
+    return card;
+}
+
 function openProject(slug) {
-    const details = projectDetails.find(d => d.dataset.slug === slug);
-    if (!details) return;
-    reclaimProject(details);
-    details.open = true;
-    // The catalog scrolls on its own on phones. Measured by hand rather
-    // than scrollIntoView(), which would also scroll the view sideways
+    const card = markProject(slug);
+    if (!card) return;
+    // The catalog scrolls on its own. Measured by hand rather than
+    // scrollIntoView(), which would also scroll the view sideways
     // toward a panel that's still sliding in.
-    const panel = details.closest('.panel');
-    const top = details.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-    if (top < 0 || top + details.offsetHeight > panel.clientHeight) panel.scrollTop += top - 16;
+    const panel = card.closest('.panel');
+    const top = card.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    if (top < 0 || top + card.offsetHeight > panel.clientHeight) panel.scrollTop += top - 16;
 }
 
 function showFromHash(animate) {
     const { panel, project } = parseHash();
     showPanel(panel, false, animate);
     if (panel === 'projects' && project) openProject(project);
+    else markProject(null);
 }
 
-projectDetails.forEach(details => {
-    const slug = details.dataset.slug;
-    if (!slug) return;
-
-    // Runs before the <details> toggles, so .open is still the old state.
-    details.querySelector('summary').addEventListener('click', () => {
-        if (parseHash().panel !== 'projects') return;
-        // A click on a row that's mid-fold keeps it open (see OPENING AND CLOSING A PROJECT).
-        const closing = details.open && !('closing' in details.dataset);
-        const hash = closing ? '#projects' : `#projects/${slug}`;
-        if (window.location.hash !== hash) history.replaceState(null, '', hash);
-    });
-
-    // Added here rather than in the markup since it needs the script.
-    let links = details.querySelector('.project-links');
-    if (!links) {
-        links = document.createElement('div');
-        links.className = 'project-links';
-        details.querySelector('.project-body').appendChild(links);
-    }
-    const title = details.querySelector('.project-title').textContent;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'project-copy-link';
-    button.append('Copy link');
-    const hidden = document.createElement('span');
-    hidden.className = 'visually-hidden';
-    hidden.textContent = ` to ${title}`;
-    button.appendChild(hidden);
-    button.addEventListener('click', () => {
-        const hash = `#projects/${slug}`;
-        // Copying the link to a row that's folding shut means it's wanted -
-        // and the address bar, which had moved on to whichever row opened
-        // in its place, comes back to it.
-        if (closingProjects.has(details)) {
-            reclaimProject(details);
-            if (parseHash().panel === 'projects') history.replaceState(null, '', hash);
-        }
-        const url = `${window.location.origin}${window.location.pathname}${hash}`;
-        const fallback = () => {
-            // The clipboard can refuse a moment later, by which time the
-            // visitor may have closed this row or left Projects - then the
-            // address bar isn't this row's to change.
-            const stillHere = details.open && !('closing' in details.dataset) && parseHash().panel === 'projects';
-            if (!stillHere) {
-                showToast('Couldn\'t copy the link');
-                return;
-            }
-            history.replaceState(null, '', hash);
-            showToast('Copy the link from the address bar');
-        };
-        if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
-        navigator.clipboard.writeText(url).then(() => showToast('Link copied'), fallback);
-    });
-    links.appendChild(button);
-});
-
-// OPENING AND CLOSING A PROJECT
-// A <details> element shows or hides its contents the instant it's
-// toggled, so the row would jump open and slam shut. Instead a row
-// unfolds when opened and folds away when closed - clicking an open row,
-// or opening another while one is open (the shared name makes them an
-// accordion). The row being closed keeps data-closing while it folds.
-//
-// The page's layout changes only once, at the start: the rows then slide
-// from where they were to where they now belong, and the body is
-// uncovered from the top down (or covered back up), its bottom edge
-// keeping pace with the row below. Everything that moves is a slide or a
-// fade, which the graphics card can do on its own; growing the body's
-// height instead meant laying out and repainting the whole catalog every
-// frame, which stuttered on slower machines. To make this work:
-// - Each .project-body sits in a .project-fold, which clips it. The fold
-//   is slid up out of the way while the body is slid down by the same
-//   amount, so the body stays put and only the clip's edge moves.
-// - A row folding shut is closed as far as the layout goes - its fold is
-//   taken out of the flow (.is-folding) - and only really closes once
-//   the fold ends.
-// - Row dividers are drawn on the rows themselves (see .project in
-//   styles.css), so they travel with them.
-// - Every change starts every moving part afresh on one shared timeline
-//   from wherever it had got to, so the edges keep lining up however
-//   quickly rows are clicked.
-const PROJECT_MOTION_MS = 420;
-const PROJECT_EASING = 'cubic-bezier(0.4, 0, 0.2, 1)';
-const closingProjects = new Map(); // row -> finishes closing it
-const projectTargets = new Map();  // row -> 1 while unfolding, 0 while folding
-const projectReveals = new Map();  // row -> its fold's two animations
-let projectSlides = [];
-
-projectDetails.forEach(details => {
-    const body = details.querySelector('.project-body');
-    if (!body) return;
-    const fold = document.createElement('div');
-    fold.className = 'project-fold';
-    body.before(fold);
-    fold.appendChild(body);
-});
-
-// How much of a row's body is showing: 0 closed, 1 fully open.
-function projectReveal(details) {
-    if (!details.open) return 0;
-    const reveal = projectReveals.get(details);
-    if (!reveal) return 1;
-    const progress = reveal[0].effect.getComputedTiming().progress;
-    return progress === null ? reveal.to : reveal.from + (reveal.to - reveal.from) * progress;
-}
-
-function stopProjectReveal(details) {
-    const reveal = projectReveals.get(details);
-    if (reveal) reveal.forEach(animation => animation.cancel());
-    projectReveals.delete(details);
-    projectTargets.delete(details);
-    const fold = details.querySelector('.project-fold');
-    if (fold) fold.classList.remove('is-moving');
-}
-
-function revealProject(details, from, to) {
-    const fold = details.querySelector('.project-fold');
-    const body = fold.querySelector('.project-body');
-    const finish = () => {
-        stopProjectReveal(details);
-        if (to === 0) closingProjects.get(details)?.();
-    };
-    const height = fold.offsetHeight;
-    if (from === to || !height) {
-        finish();
-        return;
-    }
-    const timing = { duration: PROJECT_MOTION_MS, easing: PROJECT_EASING };
-    const hidden = (share) => (1 - share) * height;
-    fold.classList.add('is-moving');
-    const reveal = [
-        fold.animate([{ translate: `0 ${-hidden(from)}px` }, { translate: `0 ${-hidden(to)}px` }], timing),
-        body.animate([
-            { translate: `0 ${hidden(from)}px`, opacity: from },
-            { translate: `0 ${hidden(to)}px`, opacity: to },
-        ], timing),
-    ];
-    reveal.from = from;
-    reveal.to = to;
-    projectReveals.set(details, reveal);
-    reveal[0].onfinish = () => {
-        if (projectReveals.get(details) === reveal) finish();
-    };
-}
-
-// Runs change() - which marks rows to fold or unfold - and animates
-// everything from where it was to where it now belongs.
-function moveProjects(change) {
-    const content = projectDetails[0].closest('.panel-content');
-    const moving = [...content.querySelectorAll('.panel-header, .project, .project-group-title, .writing-list, .more-repos')];
-    const before = moving.map(el => el.getBoundingClientRect().top);
-    const shown = new Map(projectDetails.map(d => [d, projectReveal(d)]));
-    projectSlides.forEach(animation => animation.cancel());
-    projectSlides = [];
-    [...projectReveals.keys()].forEach(d => {
-        const to = projectTargets.get(d);
-        stopProjectReveal(d);
-        projectTargets.set(d, to);
-    });
-    change();
-    moving.forEach((el, i) => {
-        const offset = before[i] - el.getBoundingClientRect().top;
-        if (Math.abs(offset) < 0.5) return;
-        projectSlides.push(el.animate(
-            [{ translate: `0 ${offset}px` }, { translate: '0 0' }],
-            { duration: PROJECT_MOTION_MS, easing: PROJECT_EASING },
-        ));
-    });
-    [...projectTargets].forEach(([d, to]) => revealProject(d, shown.get(d), to));
-}
-
-// Marks a row to fold shut. Out of the accordion while it folds, so
-// opening the next row doesn't close this one early.
-function markFold(details) {
-    if (!details.open || projectTargets.get(details) === 0) return;
-    const name = details.getAttribute('name');
-    details.removeAttribute('name');
-    details.dataset.closing = '';
-    details.querySelector('.project-fold').classList.add('is-folding');
-    projectTargets.set(details, 0);
-    const done = () => {
-        closingProjects.delete(details);
-        delete details.dataset.closing;
-        stopProjectReveal(details);
-        details.querySelector('.project-fold').classList.remove('is-folding');
-        details.open = false;
-        if (name) details.setAttribute('name', name);
-    };
-    done.group = name;
-    closingProjects.set(details, done);
-}
-
-// Marks a row to unfold, including one that's part way through folding.
-// Any other open row in its group must be marked to fold first.
-function markUnfold(details) {
-    const closing = closingProjects.get(details);
-    if (closing) {
-        closingProjects.delete(details);
-        delete details.dataset.closing;
-        details.querySelector('.project-fold').classList.remove('is-folding');
-        if (closing.group) details.setAttribute('name', closing.group);
-    }
-    details.open = true;
-    projectTargets.set(details, 1);
-}
-
-function foldOthers(details, group) {
-    projectDetails
-        .filter(other => other !== details && other.open && group && other.getAttribute('name') === group)
-        .forEach(markFold);
-}
-
-// Keeps a row that's folding shut open after all. Whichever row opened in
-// its place folds away first: rejoining the accordion while another row is
-// open would make the browser close this one instead.
-function reclaimProject(details) {
-    const closing = closingProjects.get(details);
-    if (!closing) return;
-    moveProjects(() => {
-        foldOthers(details, closing.group);
-        markUnfold(details);
-    });
-}
-
-projectDetails.forEach(details => {
-    details.querySelector('summary').addEventListener('click', (e) => {
-        if (closingProjects.has(details)) {
-            // Clicked again mid-fold: stay open.
-            e.preventDefault();
-            reclaimProject(details);
-            return;
-        }
-        if (reducedMotionQuery.matches) {
-            // Shown and hidden at once; the browser's own toggle, with any
-            // other open row in the group closed by the accordion.
-            return;
-        }
-        e.preventDefault();
-        if (details.open) {
-            moveProjects(() => markFold(details));
-        } else {
-            moveProjects(() => {
-                foldOthers(details, details.getAttribute('name'));
-                markUnfold(details);
-            });
-        }
-    });
-    // Closed some other way mid-move (a link to another project, which
-    // the accordion answers by closing this one at once): drop the rest.
-    details.addEventListener('toggle', () => {
-        if (details.open) return;
-        stopProjectReveal(details);
-        closingProjects.get(details)?.();
+projectCards.forEach(card => {
+    card.querySelectorAll('a[href]').forEach(link => {
+        link.addEventListener('click', () => {
+            if (parseHash().panel !== 'projects') return;
+            const hash = `#projects/${card.dataset.slug}`;
+            if (window.location.hash !== hash) history.replaceState(null, '', hash);
+        });
     });
 });
-
-// Printing opens every project; anything mid-fold finishes closing
-// first, and anything moving jumps to where it was headed.
-window.addEventListener('beforeprint', () => {
-    closingProjects.forEach(done => done());
-    [...projectReveals.keys()].forEach(stopProjectReveal);
-    projectSlides.forEach(animation => animation.cancel());
-    projectSlides = [];
-}, { capture: true });
 
 // LEAVING PRINT
 // The print layout (see PRINT in styles.css) lays every panel out in
