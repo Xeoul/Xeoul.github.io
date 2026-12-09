@@ -461,20 +461,15 @@ test.describe('project links, case studies and the contact card', () => {
     expect(errors).toEqual([]);
   });
 
-  test('an About timeline entry opens on click to show what was done, and closes on a second click', async ({ page }) => {
+  test('every About role shows what was done there, with nothing to open', async ({ page }) => {
     await page.goto('/#about');
     await expectSettled(page, 'about');
     const item = page.locator('#about .timeline-item').nth(2);
-    const toggle = item.locator('.timeline-toggle');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(item.locator('.timeline-more')).toHaveCSS('grid-template-rows', /^0px|none/);
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(item).toHaveClass(/is-open/);
-    await expect(item.locator('.timeline-more-inner')).toContainText('Power Automate');
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(item).not.toHaveClass(/is-open/);
+    await expect(item.locator('.timeline-body')).toContainText('Power Automate');
+    await expect(item.locator('.timeline-body li').first()).toBeVisible();
+    await expect(page.locator('#about button')).toHaveCount(0);
+    // The three areas, each a card.
+    await expect(page.locator('#about .focus-card h4')).toHaveText(['Identity & access', 'AI & agents', 'Security']);
   });
 
   test('the About timeline lists each role with the current one first', async ({ page }) => {

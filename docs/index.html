@@ -52,7 +52,7 @@
     <!-- Applies a saved dark-mode preference before styles.css paints, so
          there's no flash of the light theme first. -->
     <script src="theme-init.js"></script>
-    <link rel="stylesheet" href="styles.css?v=87624e0113">
+    <link rel="stylesheet" href="styles.css?v=7cbe3141f6">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -179,105 +179,86 @@
                 <div class="panel-header reveal" style="--i:0">
                     <h2 class="section-title" tabindex="-1">About</h2>
                 </div>
-
-                <div class="about-grid reveal" style="--i:1">
-                    <p class="intro-text">
-                        I build identity and AI-agent systems where policy, not the model, makes the
-                        security decisions.
-                    </p>
-
-                    <div class="about-block">
-                        <h3>Experience &amp; education</h3>
-                        <ol class="timeline">
-                            <li class="timeline-item is-current">
-                                <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="tl-olc">
-                                    <span class="timeline-date">Sep 2026 – Present</span>
-                                    <span class="timeline-role">Office Technician</span>
-                                    <span class="timeline-org">Office of Legislative Counsel</span>
-                                    <span class="timeline-chevron" aria-hidden="true"></span>
-                                </button>
-                                <div class="timeline-more" id="tl-olc">
-                                    <div class="timeline-more-inner">
-                                        <ul>
-                                            <li>Produce and publish legislation in document-workflow systems on a 5-person team, delivering finals through secure channels.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="timeline-item is-education">
-                                <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="tl-csus">
-                                    <span class="timeline-date">Aug 2025</span>
-                                    <span class="timeline-role">B.S. Computer Science</span>
-                                    <span class="timeline-org">Sacramento State University</span>
-                                    <span class="timeline-chevron" aria-hidden="true"></span>
-                                </button>
-                                <div class="timeline-more" id="tl-csus">
-                                    <div class="timeline-more-inner">
-                                        <p>Coursework: Computer System Attacks &amp; Countermeasures, Computer Networks, Operating Systems, Databases, Data Mining.</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="timeline-item">
-                                <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="tl-dhcs">
-                                    <span class="timeline-date">Nov 2022 – Apr 2024 &middot; Jan – Jun 2025</span>
-                                    <span class="timeline-role">Student Assistant</span>
-                                    <span class="timeline-org">California Department of Health Care Services</span>
-                                    <span class="timeline-chevron" aria-hidden="true"></span>
-                                </button>
-                                <div class="timeline-more" id="tl-dhcs">
-                                    <div class="timeline-more-inner">
-                                        <ul>
-                                            <li><strong>Payments (2025).</strong> Reconciled thousands of claims and financial reports per cycle for state and federal reimbursement programs, catching and resolving discrepancies before payment release.</li>
-                                            <li><strong>SharePoint (2022 – 24).</strong> Helped build a Power Automate flow that replaced manual document sends, and built a staff landing page on the Outlook Global Address List.</li>
-                                            <li>Resolved access issues and broken links, and checked accuracy, metadata and accessibility.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="timeline-item">
-                                <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="tl-calhfa">
-                                    <span class="timeline-date">May – Oct 2022</span>
-                                    <span class="timeline-role">Student Assistant</span>
-                                    <span class="timeline-org">California Housing Finance Agency</span>
-                                    <span class="timeline-chevron" aria-hidden="true"></span>
-                                </button>
-                                <div class="timeline-more" id="tl-calhfa">
-                                    <div class="timeline-more-inner">
-                                        <ul>
-                                            <li>Sped up loan-data review by adding features to 3+ existing Python and R data-validation scripts.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </li>
-                        </ol>
-                        <a class="timeline-resume" href="Vincent_Lam_Resume.pdf" download>Full resume (PDF) <span aria-hidden="true">&darr;</span></a>
+                <!-- What I do in one sentence, then the three areas, then
+                     the roles with everything showing - no clicks needed
+                     (see ABOUT PANEL in styles.css). -->
+                <div class="about-lead reveal" style="--i:1">
+                    <p class="about-statement">I build identity and AI-agent systems where <em>policy, not the model,</em> makes the security decisions.</p>
+                    <div class="about-meta">
+                        <span class="about-status"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles &middot; California / Remote</span>
+                        <a class="timeline-resume" href="Vincent_Lam_Resume.pdf" download>Download resume <span aria-hidden="true">&darr;</span></a>
                     </div>
-
-                    <div class="about-block">
-                        <h3>Skills</h3>
-                        <dl class="skills-list">
-                            <div class="skill-category">
-                                <dt>Identity &amp; access</dt>
-                                <dd>Zero&nbsp;standing&nbsp;privilege, ABAC&nbsp;/&nbsp;RBAC, OIDC, SCIM, MFA, AWS&nbsp;STS, Cedar</dd>
+                </div>
+                <div class="about-focus reveal" style="--i:2">
+                    <h3 class="about-label">What I work on</h3>
+                    <ul class="focus-cards">
+                        <li class="focus-card">
+                            <span class="focus-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                            </span>
+                            <h4>Identity &amp; access</h4>
+                            <p>Zero standing privilege, ABAC&nbsp;/&nbsp;RBAC, OIDC, SCIM, MFA, AWS&nbsp;STS and Cedar policies.</p>
+                        </li>
+                        <li class="focus-card">
+                            <span class="focus-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+                            </span>
+                            <h4>AI &amp; agents</h4>
+                            <p>The Claude API, tool use and prompt engineering, with prompt&#8209;injection defense built in.</p>
+                        </li>
+                        <li class="focus-card">
+                            <span class="focus-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
+                            </span>
+                            <h4>Security</h4>
+                            <p>Threat modeling (STRIDE), NIST&nbsp;800&#8209;53&nbsp;/&nbsp;SOC&nbsp;2, audit logging and SIEM.</p>
+                        </li>
+                    </ul>
+                    <p class="about-stack"><span>Stack</span> Python &middot; TypeScript &middot; SQL &middot; FastAPI &middot; Next.js &middot; GitHub&nbsp;Actions &middot; Power&nbsp;Automate</p>
+                </div>
+                <div class="about-history reveal" style="--i:3">
+                    <h3 class="about-label">Experience &amp; education</h3>
+                    <ol class="timeline">
+                        <li class="timeline-item is-current">
+                            <span class="timeline-date">Sep 2026 – Present</span>
+                            <div class="timeline-body">
+                                <span class="timeline-role">Office Technician <span class="timeline-now">Now</span></span>
+                                <span class="timeline-org">Office of Legislative Counsel</span>
+                                <p>Produce and publish legislation in document-workflow systems on a 5-person team, delivering finals through secure channels.</p>
                             </div>
-                            <div class="skill-category">
-                                <dt>AI &amp; agents</dt>
-                                <dd>Claude&nbsp;API, tool&nbsp;use, prompt&nbsp;engineering, prompt&#8209;injection&nbsp;defense</dd>
+                        </li>
+                        <li class="timeline-item is-education">
+                            <span class="timeline-date">Aug 2025</span>
+                            <div class="timeline-body">
+                                <span class="timeline-role">B.S. Computer Science</span>
+                                <span class="timeline-org">Sacramento State University</span>
+                                <p>Coursework: Computer System Attacks &amp; Countermeasures, Computer Networks, Operating Systems, Databases, Data Mining.</p>
                             </div>
-                            <div class="skill-category">
-                                <dt>Security</dt>
-                                <dd>Threat&nbsp;modeling&nbsp;(STRIDE), NIST&nbsp;800&#8209;53&nbsp;/&nbsp;SOC&nbsp;2, audit&nbsp;logging, SIEM</dd>
+                        </li>
+                        <li class="timeline-item">
+                            <span class="timeline-date">Nov 2022 – Apr 2024 &middot; Jan – Jun 2025</span>
+                            <div class="timeline-body">
+                                <span class="timeline-role">Student Assistant</span>
+                                <span class="timeline-org">California Department of Health Care Services</span>
+                                <ul>
+                                    <li><strong>Payments (2025).</strong> Reconciled thousands of claims and financial reports per cycle for state and federal reimbursement programs, catching and resolving discrepancies before payment release.</li>
+                                    <li><strong>SharePoint (2022 – 24).</strong> Helped build a Power Automate flow that replaced manual document sends, and built a staff landing page on the Outlook Global Address List.</li>
+                                    <li>Resolved access issues and broken links, and checked accuracy, metadata and accessibility.</li>
+                                </ul>
                             </div>
-                            <div class="skill-category">
-                                <dt>Stack</dt>
-                                <dd>Python, TypeScript, SQL, FastAPI, Next.js, GitHub&nbsp;Actions, Power&nbsp;Automate</dd>
+                        </li>
+                        <li class="timeline-item">
+                            <span class="timeline-date">May – Oct 2022</span>
+                            <div class="timeline-body">
+                                <span class="timeline-role">Student Assistant</span>
+                                <span class="timeline-org">California Housing Finance Agency</span>
+                                <p>Sped up loan-data review by adding features to 3+ existing Python and R data-validation scripts.</p>
                             </div>
-                        </dl>
-                    </div>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
-
         <!-- PROJECTS -->
         <section id="projects" class="panel projects-panel">
             <div class="panel-content">
@@ -590,6 +571,6 @@
          readers via the live region. -->
     <div class="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=606d8c9173" defer></script>
+    <script src="script.js?v=10e44fb141" defer></script>
 </body>
 </html>
