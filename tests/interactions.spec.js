@@ -624,12 +624,9 @@ test.describe('project links, case studies and the contact card', () => {
     expect(pdf.toString('latin1')).not.toMatch(/425.?5938/);
     await page.goto('/');
     let download;
-    // Home's buttons are desktop-only (phones have the tab bar); Contact has it everywhere.
-    if (!isMobile) {
-      download = page.waitForEvent('download');
-      await page.locator('.hero-actions a', { hasText: 'Resume' }).click();
-      expect((await download).suggestedFilename()).toBe('Vincent_Lam_Resume.pdf');
-    }
+    download = page.waitForEvent('download');
+    await page.locator('.hero-actions a', { hasText: 'Resume' }).click();
+    expect((await download).suggestedFilename()).toBe('Vincent_Lam_Resume.pdf');
     await navLink(page, isMobile, 'contact').click();
     await expectSettled(page, 'contact');
     download = page.waitForEvent('download');
