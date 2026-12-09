@@ -52,7 +52,7 @@
     <!-- Applies a saved dark-mode preference before styles.css paints, so
          there's no flash of the light theme first. -->
     <script src="theme-init.js"></script>
-    <link rel="stylesheet" href="styles.css?v=0cc11fe621">
+    <link rel="stylesheet" href="styles.css?v=cd7079f04b">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -174,7 +174,7 @@
         </section>
 
         <!-- ABOUT -->
-        <section id="about" class="panel about-panel">
+        <section id="about" class="panel about-panel" tabindex="0">
             <div class="panel-content">
                 <div class="panel-header reveal" style="--i:0">
                     <h2 class="section-title" tabindex="-1">About</h2>
@@ -184,10 +184,6 @@
                      (see ABOUT PANEL in styles.css). -->
                 <div class="about-lead reveal" style="--i:1">
                     <p class="about-statement">I build identity and AI-agent systems where <em>policy, not the model,</em> makes the security decisions.</p>
-                    <div class="about-meta">
-                        <span class="about-status"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles &middot; California / Remote</span>
-                        <a class="timeline-resume" href="Vincent_Lam_Resume.pdf" download>Download resume <span aria-hidden="true">&darr;</span></a>
-                    </div>
                 </div>
                 <div class="about-focus reveal" style="--i:2">
                     <h3 class="about-label">What I work on</h3>
@@ -278,7 +274,7 @@
                             <p class="project-eyebrow">Featured &middot; Identity &amp; AI security</p>
                             <h3 class="project-title"><a class="project-card-link" href="projects/aegis/">Aegis</a></h3>
                             <p class="project-tagline">Just-in-time access with zero standing privilege</p>
-                            <p class="project-description">A just-in-time access platform with zero standing privilege. People ask in plain English, Claude turns the request into structured fields, and Cedar policies decide on real user and resource attributes, so the model never makes the call. Restricted access needs MFA step-up and a second approver, the identity provider drives joiners, movers and leavers over SCIM 2.0, and approved grants become short-lived AWS STS credentials. Recertification campaigns and an audit trail with signed checkpoints cover the rest. Sign-in runs through Auth0, set up entirely as code, or Keycloak, and the live demo lets you sign in as each person through Auth0. 188 tests at 94% coverage.</p>
+                            <p class="project-description">People ask for access in plain English, Claude turns the request into structured fields, and Cedar policies decide on real user and resource attributes, so the model never makes the call. Restricted access needs MFA step-up and a second approver, the identity provider drives joiners, movers and leavers over SCIM 2.0, and approved grants become short-lived AWS STS credentials. Recertification campaigns and an audit trail with signed checkpoints cover the rest. Sign-in runs through Auth0, set up entirely as code, or Keycloak, and the live demo lets you sign in as each person through Auth0. 188 tests at 94% coverage.</p>
                             <ul class="project-stats" aria-label="Aegis at a glance">
                                 <li><strong>188</strong> tests</li>
                                 <li><strong>94%</strong> coverage</li>
