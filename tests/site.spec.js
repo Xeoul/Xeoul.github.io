@@ -4,7 +4,7 @@
 // files, the project catalog, and the 404 page.
 const { test, expect } = require('@playwright/test');
 
-const { mockGitHub, watchErrors, navLink } = require('./helpers');
+const { mockGitHub, watchErrors, navLink, expectSettled } = require('./helpers');
 
 test.beforeEach(async ({ page }) => {
   await mockGitHub(page);
@@ -96,6 +96,8 @@ test('the catalog shows every project as a card at once, previews loaded', async
 test('a tap anywhere on a card opens its case study', async ({ page, isMobile }) => {
   await page.goto('/');
   await navLink(page, isMobile, 'projects').click();
+  // Measured mid-slide, the card's box is off where it ends up.
+  await expectSettled(page, 'projects');
   const card = page.locator('.project-card[data-slug="privacy-blocker"]');
   await card.scrollIntoViewIfNeeded();
   // Not on the title itself: the title's link covers the whole card.
