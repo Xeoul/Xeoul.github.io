@@ -480,7 +480,8 @@ test.describe('project links, case studies and the contact card', () => {
     await expect(items.first()).toHaveClass(/is-current/);
     await expect(items.first().locator('.timeline-date')).toHaveText(/Present/);
     await expect(page.locator('#about .timeline-item.is-education .timeline-role')).toHaveText('B.S. Computer Science');
-    await expect(page.locator('#about .timeline-resume')).toHaveAttribute('href', 'Vincent_Lam_Resume.pdf');
+    // The open-to-work line and resume live on Home and Contact, not repeated here.
+    await expect(page.locator('#about .about-status, #about a[href="Vincent_Lam_Resume.pdf"]')).toHaveCount(0);
     // Landing straight on #about never draws a focus ring around the panel.
     expect(await page.locator('#about').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('none');
   });
