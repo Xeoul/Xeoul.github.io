@@ -76,6 +76,48 @@ function panelIndex(id) {
     return panels.findIndex(p => p.id === id);
 }
 
+// ON SCROLL
+// In a panel taller than the screen, the blocks that start below the
+// fold are held back (.below-fold, see ON SCROLL in styles.css) and rise
+// in as they're scrolled to; several arriving together come in one after
+// another. A case study's sections do the same.
+const scrollReveal = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries, observer) => {
+        let order = 0;
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            observer.unobserve(el);
+            el.style.transitionDelay = `${order++ * 90}ms`;
+            el.classList.remove('below-fold');
+            setTimeout(() => { el.style.transitionDelay = ''; }, 1200);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' })
+    : null;
+
+// Top of el within the scrolling box, ignoring transforms (a panel is
+// mid-slide when this runs).
+function offsetWithin(el, box) {
+    let top = 0;
+    for (let node = el; node && node !== box; node = node.offsetParent) top += node.offsetTop;
+    return top;
+}
+
+function holdBelowFold(box, items) {
+    if (!scrollReveal) return;
+    const fold = box.scrollTop + box.clientHeight - 40;
+    items.forEach(el => {
+        scrollReveal.unobserve(el);
+        el.style.transitionDelay = '';
+        const below = !el.classList.contains('init-pending') && offsetWithin(el, box) > fold;
+        el.classList.toggle('below-fold', below);
+        if (below) scrollReveal.observe(el);
+    });
+}
+
+const caseScroll = document.querySelector('.case-scroll');
+if (caseScroll) holdBelowFold(caseScroll, caseScroll.querySelectorAll('.case-section, .case-pager'));
+
 // Tab title per panel, so history entries and the tab itself say
 // where you are. Home keeps the page's original <title>.
 const PANEL_TITLES = {
@@ -151,6 +193,7 @@ function showPanel(id, updateHash = true, animate = true) {
                         current.classList.remove('active', ...TRANSITION_CLASSES);
                         current.classList.add(exitClass);
                         next.classList.remove(entryClass);
+                        holdBelowFold(next, next.querySelectorAll('.reveal'));
                         next.classList.add('active');
                         pendingFrame = null;
                     });
@@ -167,6 +210,7 @@ function showPanel(id, updateHash = true, animate = true) {
                 next.classList.add('no-transition');
                 void next.offsetWidth;
                 current.classList.remove('active');
+                holdBelowFold(next, next.querySelectorAll('.reveal'));
                 next.classList.add('active');
                 void next.offsetWidth;
                 current.classList.remove('no-transition');
@@ -174,6 +218,7 @@ function showPanel(id, updateHash = true, animate = true) {
             }
         } else {
             next.classList.remove(...TRANSITION_CLASSES);
+            holdBelowFold(next, next.querySelectorAll('.reveal'));
             next.classList.add('active');
         }
     }
@@ -1100,10 +1145,10 @@ if (moreRepos || lastUpdated) {
 }
 
 // CARD LIGHT
-// A soft glow under the pointer on cards (see FLUID LAYER in styles.css):
-// the pointer's spot inside the card goes into --mx/--my. Mouse and pen
+// A soft glow under the pointer on cards (see CARDS in styles.css): the
+// pointer's spot inside the card goes into --mx/--my. Mouse and pen
 // only - a finger has no hover to follow.
-document.querySelectorAll('.focus-card, .project-card, .contact-card, .contact-email').forEach(card => {
+document.querySelectorAll('.focus-card, .project-card, .contact-card, .contact-email, .case-pager a').forEach(card => {
     card.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
         const box = card.getBoundingClientRect();

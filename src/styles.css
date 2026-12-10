@@ -31,6 +31,22 @@
      either the panel push or the reveal - the burst itself was the
      problem, so both now use this instead. */
   --ease-fluid: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Overshoots a touch, then settles - for small things like a lift or
+     a press, never for the panel push. */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  /* Long, gentle settle for entrances and fades. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Frosted surfaces (the tab bar, the nav capsule) and card shadows. */
+  --glass-bg: rgba(250, 250, 249, 0.72);
+  --glass-border: rgba(20, 20, 26, 0.08);
+  --lift-shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 8px 24px -8px rgba(40, 30, 120, 0.12), 0 24px 48px -24px rgba(40, 30, 120, 0.18);
+  --rest-shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 4px 12px -6px rgba(20, 20, 40, 0.06);
+  /* The two drifting glows behind every page (AURORA), and the
+     gradients on the name and the accent words. */
+  --aurora-a: rgba(var(--color-accent-rgb), 0.16);
+  --aurora-b: rgba(168, 85, 247, 0.11);
+  --name-fade: color-mix(in srgb, var(--color-ink) 62%, var(--color-accent));
+  --role-end: #a855f7;
 }
 
 /* DARK THEME
@@ -53,6 +69,13 @@
     --color-border: #232328;
     --color-border-strong: #5f5f64;
     --color-status: #4ade80;
+    --glass-bg: rgba(13, 13, 16, 0.66);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
+    --rest-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --aurora-b: rgba(192, 132, 252, 0.1);
+    --name-fade: color-mix(in srgb, var(--color-ink) 55%, var(--color-accent));
+    --role-end: #c084fc;
   }
 }
 
@@ -68,6 +91,13 @@
   --color-border: #232328;
   --color-border-strong: #5f5f64;
   --color-status: #4ade80;
+  --glass-bg: rgba(13, 13, 16, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
+  --rest-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --aurora-b: rgba(192, 132, 252, 0.1);
+  --name-fade: color-mix(in srgb, var(--color-ink) 55%, var(--color-accent));
+  --role-end: #c084fc;
 }
 
 /* ============================================================
@@ -139,13 +169,47 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+/* AURORA: two blurred accent glows drifting slowly behind every panel,
+   under the dots and the header. On phones they sit top and bottom,
+   clear of the text column. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 45% at 72% 52%, var(--aurora-a), transparent 70%),
+    radial-gradient(35% 40% at 88% 22%, var(--aurora-b), transparent 70%);
+  animation: auroraDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(3%, -2%, 0) scale(0.97); }
+}
+
+@media screen and (max-width: 899px) {
+  body::before {
+    background:
+      radial-gradient(70% 30% at 70% 88%, var(--aurora-a), transparent 70%),
+      radial-gradient(60% 25% at 20% 10%, var(--aurora-b), transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
 /* Fades the theme switch across the page's big surfaces instead of
    letting them snap instantly - most interactive elements already
    transition color/background for their own hover states, so this
    only needs to cover the plain surfaces that don't. */
 header,
-.tab-bar,
-.focus-card {
+.tab-bar {
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
@@ -174,10 +238,31 @@ a {
    mouse click, so this doesn't add a ring to every tap - just gives
    keyboard users a visible, on-brand indicator (the same indigo used
    everywhere else) instead of each browser's own default outline
-   color, which doesn't match either theme. */
+   color, which doesn't match either theme. The ring follows each
+   element's own rounding and settles in from a little further out. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* Only controls: headings take focus too, and they have their own
+   entrance animation this would replace. */
+a:focus-visible:not(.reveal),
+button:focus-visible,
+summary:focus-visible {
+  animation: focusIn 0.25s var(--ease-out-soft);
+}
+
+@keyframes focusIn {
+  from { outline-offset: 7px; outline-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a:focus-visible:not(.reveal),
+  button:focus-visible,
+  summary:focus-visible {
+    animation: none;
+  }
 }
 
 :focus:not(:focus-visible) {
@@ -186,9 +271,11 @@ a {
 
 /* ============================================================
    HEADER / NAV BAR
-   Flat, hairline-bordered, opaque - no frosted glass. Name and
-   nav links on the left (the links move to the bottom tab bar on
-   phones), theme, command menu and GitHub on the right.
+   Open on desktop - no bar or hairline (nothing scrolls under it), so
+   the aurora runs to the top edge, with the nav links in a frosted
+   capsule in the middle. Name on the left, theme, command menu and
+   GitHub on the right. Phones keep a solid bar, since the wave's haze
+   starts right under it, and the links move to the bottom tab bar.
    ============================================================ */
 header {
   display: flex;
@@ -200,10 +287,15 @@ header {
   width: 100%;
   height: var(--nav-height);
   padding: 0 28px;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  background: transparent;
   z-index: 100;
   box-sizing: border-box;
+}
+
+@media screen and (max-width: 899px) {
+  header {
+    background: var(--color-bg);
+  }
 }
 
 /* The pixel pet (PIXEL PET in script.js): it walks along the bottom of the
@@ -455,25 +547,26 @@ header {
 }
 
 .in-menu a.active {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .in-menu a.active svg {
   opacity: 1;
 }
 
-/* Sliding pill that tracks whichever link is active (or hovered) -
+/* Raised pill that springs to whichever link is active (or hovered) -
    positioned/sized by script.js reading the target link's own
    geometry, so it stays correct at any width without hardcoding
    per-link offsets. Sits behind the link text (z-index: 0 vs. 1). */
 .nav-indicator {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 0;
-  height: 100%;
-  border-radius: var(--radius);
-  background: var(--color-accent-tint);
-  transition: transform 0.4s var(--ease-fluid), width 0.4s var(--ease-fluid);
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: var(--color-bg);
+  box-shadow: 0 1px 2px rgba(20, 20, 40, 0.08), 0 2px 8px -2px rgba(20, 20, 40, 0.1), 0 0 0 1px var(--glass-border);
+  transition: transform 0.5s var(--ease-spring), width 0.5s var(--ease-spring);
   pointer-events: none;
   z-index: 0;
 }
@@ -492,7 +585,15 @@ header {
    MOBILE TAB BAR: primary navigation below 900px, replacing the old
    off-canvas drawer - every destination is a fixed, always-visible,
    thumb-reachable tap target instead of hidden behind a menu button.
+   It floats as a frosted capsule a little above the screen's edge
+   (::before), with a tinted pill under the active tab.
    ============================================================ */
+@media screen and (max-width: 899px) {
+  :root {
+    --tab-bar-height: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .tab-bar {
   position: fixed;
   left: 0;
@@ -501,13 +602,25 @@ header {
   height: var(--tab-bar-height);
   z-index: 100;
   display: flex;
-  background: var(--color-bg);
-  border-top: 1px solid var(--color-border);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding: 10px calc(16px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
   box-sizing: border-box;
 }
 
+.tab-bar::before {
+  content: '';
+  position: absolute;
+  inset: 6px calc(12px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--lift-shadow);
+  pointer-events: none;
+}
+
 .tab-link {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -515,26 +628,29 @@ header {
   justify-content: center;
   gap: 2px;
   padding: 6px 4px;
+  border-radius: 999px;
   color: var(--color-ink-soft);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.3s ease;
 }
 
 .tab-link svg {
   opacity: 0.7;
-  transition: opacity 0.2s ease, transform 0.2s var(--ease-fluid);
+  transition: opacity 0.2s ease, transform 0.35s var(--ease-spring);
 }
 
 .tab-link.active {
   color: var(--color-accent);
+  background: var(--color-accent-tint);
 }
 
 .tab-link.active svg {
   opacity: 1;
+  transform: translateY(-1px) scale(1.08);
 }
 
 .tab-link:active svg {
@@ -584,17 +700,23 @@ header {
    used elsewhere: at full-viewport distance, an ease-out's instant
    top-speed start read as "too fast" right at the moment of the
    click/swipe no matter how gently it was tuned to decelerate
-   afterward. A push this size needs an actual ramp-up. */
+   afterward. A push this size needs an actual ramp-up.
+   For depth, a panel off to either side also sits a little smaller and
+   faded out, so the leaving one recedes as it goes and the arriving one
+   grows and brightens into place - still one seam, never two panels
+   over each other. Scaling from the left edge keeps every resting panel
+   exactly one screen away. */
 .panel {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   padding: 28px 28px;
-  opacity: 1;
-  transform: translateX(100%);
+  opacity: 0;
+  transform: translateX(100%) scale(0.94);
+  transform-origin: 0 50%;
   pointer-events: none;
-  transition: transform 0.6s var(--ease-fluid);
+  transition: transform 0.6s var(--ease-fluid), opacity 0.5s var(--ease-out-soft);
   overflow-y: auto;
   z-index: 1;
 }
@@ -609,15 +731,16 @@ header {
 }
 
 .panel.active {
+  opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
   z-index: 2;
 }
 
-.panel.enter-from-right { transform: translateX(100%); }
-.panel.enter-from-left { transform: translateX(-100%); }
-.panel.exit-to-left { transform: translateX(-100%); }
-.panel.exit-to-right { transform: translateX(100%); }
+.panel.enter-from-right { transform: translateX(100%) scale(0.94); }
+.panel.enter-from-left { transform: translateX(-100%) scale(0.94); }
+.panel.exit-to-left { transform: translateX(-100%) scale(0.94); }
+.panel.exit-to-right { transform: translateX(100%) scale(0.94); }
 
 /* .panel's own transition is unconditional, so just adding an entry
    class would itself animate from wherever it currently sits out to
@@ -641,26 +764,25 @@ header {
    script at all the text never appeared). script.js drops the class
    once each element's animation ends, handing it back to the
    .panel.active transition for every later visit.
-   Uses --ease-fluid (see :root) rather than a front-loaded ease-out -
-   an ease-out's instant top-speed start (no ramp-up, straight to full
-   speed then decelerating) read as too abrupt for entrances this size;
-   wanted a gradual "waking up" feel instead, which needs an actual
-   slow start. The small scale adds a touch of depth to the settle. */
+   Content rises in out of a soft blur, so it reads as coming into
+   focus; the small scale adds a touch of depth to the settle. */
 .reveal {
   opacity: 0;
-  transform: translateY(14px) scale(0.98);
-  transition: opacity 0.65s var(--ease-fluid), transform 0.65s var(--ease-fluid);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transform: translateY(22px) scale(0.985);
+  filter: blur(8px);
+  transition: opacity 0.8s var(--ease-out-soft), transform 0.9s var(--ease-out-soft), filter 0.8s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
 
 .panel.active .reveal {
   opacity: 1;
   transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
 @keyframes revealIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 @keyframes revealFade {
@@ -669,7 +791,19 @@ header {
 }
 
 .panel.active .reveal.init-pending {
-  animation: revealIn 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms) both;
+  animation: revealIn 0.9s var(--ease-out-soft) calc(var(--i, 0) * 80ms) both;
+}
+
+/* ON SCROLL: in the panels that run taller than the screen (About,
+   Projects, Contact on phones), blocks further down wait below the
+   fold and rise in as they're scrolled to. script.js marks them
+   .below-fold when the panel opens and drops it as each one comes into
+   view; without the script nothing is ever held back. */
+.panel.active .reveal.below-fold {
+  opacity: 0;
+  transform: translateY(32px) scale(0.985);
+  filter: blur(8px);
+  transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -698,8 +832,10 @@ header {
     transform: none;
   }
 
-  .reveal {
+  .reveal,
+  .panel.active .reveal.below-fold {
     transform: none;
+    filter: none;
     transition-delay: 0s;
   }
 }
@@ -722,7 +858,7 @@ header {
 .section-title {
   font-size: clamp(24px, 3.4vw, 34px);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   color: var(--color-ink);
 }
 
@@ -1000,11 +1136,9 @@ header {
   padding: 5px 14px 5px 5px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
   font-size: 13px;
   color: var(--color-ink);
   text-decoration: none;
-  transition: border-color 0.2s ease;
 }
 
 .hero-pill:hover {
@@ -1045,12 +1179,18 @@ header {
   line-height: 1.05;
 }
 
+/* The name fades from ink into the accent toward its foot. */
 .hero-title .name {
   display: block;
-  font-size: clamp(38px, 6.4vw, 68px);
+  font-size: clamp(44px, 7.2vw, 84px);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--color-ink);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, var(--color-ink) 35%, var(--name-fade));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-title .role {
@@ -1061,9 +1201,16 @@ header {
   margin-top: 6px;
 }
 
-.hero-title .role em {
+/* The accent words (the specialty here, and in About's and Contact's
+   statements) run accent to violet. */
+.hero-title .role em,
+.about-statement em,
+.contact-statement em {
   font-style: normal;
-  color: var(--color-accent);
+  background: linear-gradient(90deg, var(--color-accent), var(--role-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-description {
@@ -1088,33 +1235,17 @@ header {
   text-decoration: none;
   font-weight: 500;
   font-size: 15px;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-fluid);
 }
 
-.cta-primary:active, .cta-secondary:active {
-  transform: scale(0.96);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cta-primary:active, .cta-secondary:active {
-    transform: none;
-  }
-}
-
-/* Accent and rounded, like the buttons on Contact. */
+/* Accent and rounded, like the buttons on Contact (their surfaces and
+   motion are shared - see BUTTONS under SURFACES AND MOTION). */
 .cta-primary {
-  background: var(--color-accent);
   color: var(--color-bg);
   padding: 13px 24px;
   border-radius: 999px;
 }
 
-.cta-primary:hover {
-  background: var(--color-accent-hover);
-}
-
 .cta-secondary {
-  background: none;
   color: var(--color-ink);
   padding: 13px 24px;
   border: 1px solid var(--color-border-strong);
@@ -1173,14 +1304,9 @@ header {
   max-width: 900px;
   font-size: clamp(26px, 3.6vw, 44px);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
   color: var(--color-ink);
-}
-
-.about-statement em {
-  font-style: normal;
-  color: var(--color-accent);
 }
 
 /* The open-to-work line under Contact's statement. */
@@ -1209,8 +1335,7 @@ header {
   gap: 10px;
   padding: 26px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
 }
 
 .focus-icon {
@@ -1425,13 +1550,13 @@ header {
   min-width: 0;
   padding: 28px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   overflow: hidden;
-  /* .reveal's entrance, plus the hover below. */
-  transition: opacity 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms),
-    transform 0.65s var(--ease-fluid) calc(var(--i, 0) * 70ms),
-    border-color 0.2s ease, box-shadow 0.2s ease;
+  /* .reveal's entrance, plus the hover (CARDS, under SURFACES AND MOTION). */
+  transition: opacity 0.8s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
+    transform 0.9s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
+    filter 0.8s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
+    border-color 0.25s ease, box-shadow 0.4s var(--ease-out-soft);
 }
 
 .project-text {
@@ -1499,11 +1624,6 @@ header {
 }
 
 @media (hover: hover) {
-  .project-card:hover {
-    border-color: var(--color-border-strong);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.07);
-  }
-
   .project-card:hover .project-card-link {
     color: var(--color-accent);
   }
@@ -1909,14 +2029,9 @@ header {
   max-width: 860px;
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.12;
   color: var(--color-ink);
-}
-
-.contact-statement em {
-  font-style: normal;
-  color: var(--color-accent);
 }
 
 /* Mono label above each value ("Email", "LinkedIn" ...). */
@@ -1951,8 +2066,6 @@ header {
   gap: 20px;
   padding: 30px 32px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--color-accent-tint), transparent 60%), var(--color-surface);
 }
 
 .contact-email-info {
@@ -1996,21 +2109,14 @@ header {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .contact-send {
-  background: var(--color-accent);
   color: var(--color-bg);
-}
-
-.contact-send:hover {
-  background: var(--color-accent-hover);
 }
 
 .contact-copy {
   border-color: var(--color-border);
-  background: var(--color-bg);
   color: var(--color-ink);
 }
 
@@ -2054,22 +2160,9 @@ header {
   min-width: 0;
   padding: 20px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.2s ease, transform 0.25s var(--ease-fluid);
-}
-
-.contact-card:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-card:hover {
-    transform: none;
-  }
 }
 
 .contact-text {
@@ -2151,12 +2244,21 @@ header {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 4px;
-    margin-left: 40px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    box-shadow: var(--rest-shadow);
   }
 
   .in-menu a {
-    padding: 8px 12px;
+    padding: 7px 16px;
+    border-radius: 999px;
     font-size: 14px;
   }
 
@@ -2558,9 +2660,58 @@ html.printing *::after {
   color: var(--color-accent);
 }
 
+/* Same ink-to-accent fade as the name on Home. */
 .case-title {
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.15;
+  font-size: clamp(32px, 5.4vw, 52px);
+  line-height: 1.1;
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, var(--color-ink) 35%, var(--name-fade));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The intro and the preview rise in on load, like a panel's content
+   on Home; the sections further down rise in as they're scrolled to
+   (ON SCROLL, with .below-fold set by script.js). */
+.case-intro,
+.case-study > picture,
+.case-demo {
+  animation: revealIn 0.9s var(--ease-out-soft) both;
+}
+
+.case-study > picture {
+  animation-delay: 0.12s;
+}
+
+.case-demo {
+  animation-delay: 0.24s;
+}
+
+.case-section,
+.case-pager {
+  transition: opacity 0.8s var(--ease-out-soft), transform 0.9s var(--ease-out-soft), filter 0.8s var(--ease-out-soft);
+}
+
+.case-section.below-fold,
+.case-pager.below-fold {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-intro,
+  .case-study > picture,
+  .case-demo {
+    animation-name: revealFade;
+  }
+
+  .case-section.below-fold,
+  .case-pager.below-fold {
+    transform: none;
+    filter: none;
+  }
 }
 
 .case-lede {
@@ -2617,22 +2768,24 @@ html.printing *::after {
   height: auto;
   margin-bottom: 8px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 16px;
   background: var(--color-surface);
+  box-shadow: var(--lift-shadow);
 }
 
+/* Tinted like the email card on Contact. */
 .case-demo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: 20px;
-  padding: 16px 18px;
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-accent);
-  border-radius: var(--radius);
-  background: var(--color-accent-tint);
+  gap: 14px 24px;
+  margin-top: 24px;
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-accent-tint), transparent 60%), var(--color-surface);
+  box-shadow: var(--rest-shadow);
 }
 
 .case-demo > div {
@@ -2654,20 +2807,16 @@ html.printing *::after {
   color: var(--color-accent);
 }
 
+/* A primary button, like "View my work" (BUTTONS). */
 .case-demo-link {
   flex: none;
-  padding: 9px 14px;
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-bg);
   text-decoration: none;
   white-space: nowrap;
-}
-
-.case-demo-link:hover {
-  background: var(--color-accent);
-  color: var(--color-bg);
 }
 
 .case-section {
@@ -2719,7 +2868,8 @@ html.printing *::after {
   padding: 14px 16px;
   overflow-x: auto;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 14px;
+  background: var(--color-surface);
   font-size: 13.5px;
   line-height: 1.55;
 }
@@ -2732,23 +2882,26 @@ html.printing *::after {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-top: 48px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
+  margin-top: 56px;
 }
 
+/* Previous / next as cards (CARDS); a missing side leaves its cell empty. */
 .case-pager a {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
   font-weight: 600;
   text-decoration: none;
   color: var(--color-ink);
-  transition: color 0.2s ease;
 }
 
-.case-pager a:hover {
-  color: var(--color-accent);
+@media (hover: hover) {
+  .case-pager a:hover {
+    color: var(--color-accent);
+  }
 }
 
 .case-pager a[rel="next"] {
@@ -2786,231 +2939,21 @@ html.printing *::after {
 }
 
 /* ============================================================
-   FLUID LAYER
-   The finish over everything above: a glass capsule for the nav (a
-   floating one for the phone tab bar), a slow accent aurora behind
-   the dots, text that sharpens out of a blur as it rises in, gradient
-   headings, and cards and buttons that lift on a slight spring and
-   press back in when tapped. A soft light follows the pointer across
-   cards (--mx/--my, set by CARD LIGHT in script.js).
-   It only restyles; layout, the panel slide and the wave are left as
-   they are above.
+   SURFACES AND MOTION
+   The finish shared by every panel's buttons and cards, kept in one
+   place instead of repeated per panel: the primary buttons glow a
+   little in the accent, the others are frosted, and both lift on a
+   slight spring on hover and press back in when tapped. Cards are
+   rounder, softly shadowed and lit by a light that follows the pointer
+   (--mx/--my, set by CARD LIGHT in script.js). Each element's own
+   section above keeps its layout and colors of text.
    ============================================================ */
-:root {
-  /* Overshoots a touch, then settles - for small things like a lift or
-     a press, never for the panel push. */
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --glass-bg: rgba(250, 250, 249, 0.72);
-  --glass-border: rgba(20, 20, 26, 0.08);
-  --lift-shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 8px 24px -8px rgba(40, 30, 120, 0.12), 0 24px 48px -24px rgba(40, 30, 120, 0.18);
-  --rest-shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 4px 12px -6px rgba(20, 20, 40, 0.06);
-  --aurora-a: rgba(var(--color-accent-rgb), 0.16);
-  --aurora-b: rgba(168, 85, 247, 0.11);
-  --name-fade: color-mix(in srgb, var(--color-ink) 62%, var(--color-accent));
-  --role-end: #a855f7;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --glass-bg: rgba(13, 13, 16, 0.66);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
-    --rest-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-    --aurora-a: rgba(var(--color-accent-rgb), 0.16);
-    --aurora-b: rgba(192, 132, 252, 0.1);
-    --name-fade: color-mix(in srgb, var(--color-ink) 55%, var(--color-accent));
-    --role-end: #c084fc;
-  }
-}
-
-:root[data-theme="dark"] {
-  --glass-bg: rgba(13, 13, 16, 0.66);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
-  --rest-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-  --aurora-a: rgba(var(--color-accent-rgb), 0.16);
-  --aurora-b: rgba(192, 132, 252, 0.1);
-  --name-fade: color-mix(in srgb, var(--color-ink) 55%, var(--color-accent));
-  --role-end: #c084fc;
-}
-
-/* AURORA: two blurred accent glows drifting slowly behind every panel,
-   under the dots and the glass header. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: -20%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 45% at 72% 52%, var(--aurora-a), transparent 70%),
-    radial-gradient(35% 40% at 88% 22%, var(--aurora-b), transparent 70%);
-  animation: auroraDrift 28s ease-in-out infinite alternate;
-}
-
-@keyframes auroraDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-4%, 3%, 0) scale(1.06); }
-  100% { transform: translate3d(3%, -2%, 0) scale(0.97); }
-}
-
-@media@media screen and (max-width: 899px) {
-  body::before {
-    background:
-      radial-gradient(70% 30% at 70% 88%, var(--aurora-a), transparent 70%),
-      radial-gradient(60% 25% at 20% 10%, var(--aurora-b), transparent 70%);
-  }
-}
-
-/* OPEN HEADER: no bar or hairline (nothing scrolls under it), so the
-   aurora runs to the top edge; the links sit in a frosted capsule in
-   the middle, with a raised pill under the active one. */
-header {
-  background: transparent;
-  border-bottom-color: transparent;
-}
-
-/* Phones keep a solid bar: the wave's haze starts right under it. */
-@media screen and (max-width: 899px) {
-  header {
-    background: var(--color-bg);
-  }
-}
-
-@media screen and (min-width: 900px) {
-  .in-menu {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin-left: 0;
-    gap: 2px;
-    padding: 4px;
-    border: 1px solid var(--glass-border);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
-    box-shadow: var(--rest-shadow);
-  }
-
-  .in-menu a {
-    padding: 7px 16px;
-    border-radius: 999px;
-  }
-
-  .nav-indicator {
-    top: 4px;
-    height: calc(100% - 8px);
-    border-radius: 999px;
-    background: var(--color-bg);
-    box-shadow: 0 1px 2px rgba(20, 20, 40, 0.08), 0 2px 8px -2px rgba(20, 20, 40, 0.1), 0 0 0 1px var(--glass-border);
-    transition: transform 0.5s var(--ease-spring), width 0.5s var(--ease-spring);
-  }
-
-  .in-menu a.active {
-    color: var(--color-ink);
-  }
-}
-
-/* FLOATING TAB BAR (phones): a glass capsule a little above the edge. */
-@media screen and (max-width: 899px) {
-  :root {
-    --tab-bar-height: calc(62px + env(safe-area-inset-bottom, 0px));
-  }
-
-  html .tab-bar {
-    background: none;
-    border-top: none;
-    padding: 10px calc(16px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
-  }
-
-  .tab-bar::before {
-    content: '';
-    position: absolute;
-    inset: 6px calc(12px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
-    border: 1px solid var(--glass-border);
-    border-radius: 999px;
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: var(--lift-shadow);
-    pointer-events: none;
-  }
-
-  .tab-link {
-    position: relative;
-    border-radius: 999px;
-    transition: color 0.2s ease, background-color 0.3s ease;
-  }
-
-  .tab-link.active {
-    background: var(--color-accent-tint);
-  }
-
-  .tab-link svg {
-    transition: opacity 0.2s ease, transform 0.35s var(--ease-spring);
-  }
-
-  .tab-link.active svg {
-    transform: translateY(-1px) scale(1.08);
-  }
-}
-
-/* ENTRANCE: content rises in out of a soft blur, a bit slower and
-   further than before, so it reads as coming into focus. */
-.reveal {
-  transform: translateY(22px) scale(0.985);
-  filter: blur(8px);
-  transition: opacity 0.8s var(--ease-out-soft), transform 0.9s var(--ease-out-soft), filter 0.8s var(--ease-out-soft);
-  transition-delay: calc(var(--i, 0) * 80ms);
-}
-
-.panel.active .reveal {
-  filter: blur(0);
-}
-
-@keyframes revealIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(8px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.panel.active .reveal.init-pending {
-  animation: revealIn 0.9s var(--ease-out-soft) calc(var(--i, 0) * 80ms) both;
-}
-
-/* HEADINGS: the name fades from ink into the accent toward its foot,
-   and the specialty runs accent to violet. */
-.hero-title .name {
-  font-size: clamp(44px, 7.2vw, 84px);
-  letter-spacing: -0.045em;
-  line-height: 1;
-  padding-bottom: 0.06em;
-  background: linear-gradient(180deg, var(--color-ink) 35%, var(--name-fade));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-title .role em,
-.about-statement em,
-.contact-statement em {
-  background: linear-gradient(90deg, var(--color-accent), var(--role-end));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.section-title,
-.about-statement,
-.contact-statement {
-  letter-spacing: -0.035em;
-}
-
-/* BUTTONS: the primary one glows a little in the accent and lifts on
-   hover; both press in on a spring. */
+/* BUTTONS */
 .cta-primary,
 .cta-secondary,
 .contact-send,
+.case-demo-link,
 .contact-copy,
 .hero-pill {
   transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease,
@@ -3018,7 +2961,8 @@ header {
 }
 
 .cta-primary,
-.contact-send {
+.contact-send,
+.case-demo-link {
   background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 88%, white), var(--color-accent));
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 6px 20px -6px rgba(var(--color-accent-rgb), 0.6);
 }
@@ -3032,7 +2976,8 @@ header {
 
 @media (hover: hover) {
   .cta-primary:hover,
-  .contact-send:hover {
+  .contact-send:hover,
+  .case-demo-link:hover {
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 80%, white), var(--color-accent));
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 12px 28px -8px rgba(var(--color-accent-rgb), 0.7);
     transform: translateY(-2px);
@@ -3044,22 +2989,19 @@ header {
     transform: translateY(-2px);
     box-shadow: var(--lift-shadow);
   }
-
-  .cta-secondary:hover::after {
-    transform: translateX(3px);
-  }
 }
 
 .cta-primary:active,
 .cta-secondary:active,
 .contact-send:active,
+.case-demo-link:active,
 .contact-copy:active,
 .hero-pill:active {
   transform: scale(0.96);
   transition-duration: 0.12s;
 }
 
-/* The featured pill gets the same glass and a slow shine across it. */
+/* The featured pill is frosted too, with a slow shine across it. */
 .hero-pill {
   position: relative;
   overflow: hidden;
@@ -3083,42 +3025,40 @@ header {
   30%, 100% { transform: translateX(100%); }
 }
 
-/* CARDS: rounder, softly shadowed, lit by the pointer, lifting on a
-   spring and pressing in when tapped. */
+/* CARDS. The pointer light is the top background layer; the email card
+   and Aegis's featured card keep their accent wash under it. */
 .focus-card,
 .project-card,
 .contact-card,
+.case-pager a,
 .contact-email {
   border-radius: 22px;
   box-shadow: var(--rest-shadow);
   background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(var(--color-accent-rgb), 0.09), transparent 60%);
 }
 
-.contact-email {
+.contact-email,
+.project-featured {
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(var(--color-accent-rgb), 0.1), transparent 60%),
     linear-gradient(135deg, var(--color-accent-tint), transparent 60%), var(--color-surface);
 }
 
 .focus-card,
-.contact-card {
-  transition: border-color 0.25s ease, box-shadow 0.4s var(--ease-out-soft), transform 0.45s var(--ease-spring);
-}
-
-.project-card {
-  transition: opacity 0.8s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
-    transform 0.9s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
-    filter 0.8s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
-    border-color 0.25s ease, box-shadow 0.4s var(--ease-out-soft);
+.contact-card,
+.case-pager a {
+  transition: background-color 0.35s ease, border-color 0.25s ease, box-shadow 0.4s var(--ease-out-soft), transform 0.45s var(--ease-spring);
 }
 
 @media (hover: hover) {
   .focus-card:hover,
-  .contact-card:hover {
-    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
-    box-shadow: var(--lift-shadow);
+  .contact-card:hover,
+  .case-pager a:hover {
     transform: translateY(-4px);
   }
 
+  .focus-card:hover,
+  .contact-card:hover,
+  .case-pager a:hover,
   .project-card:hover {
     border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
     box-shadow: var(--lift-shadow);
@@ -3134,35 +3074,26 @@ header {
 }
 
 .contact-card:active,
+.case-pager a:active,
 .focus-card:active {
   transform: scale(0.98);
   transition-duration: 0.12s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
   .hero-pill::after {
     animation: none;
   }
 
-  .reveal,
-  .panel.active .reveal {
-    filter: none;
-  }
-
-  @keyframes revealIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
   .cta-primary:hover, .cta-secondary:hover, .contact-send:hover, .contact-copy:hover,
-  .hero-pill:hover, .focus-card:hover, .contact-card:hover,
+  .hero-pill:hover, .focus-card:hover, .contact-card:hover, .case-pager a:hover, .case-demo-link:hover,
   .cta-primary:active, .cta-secondary:active, .contact-send:active, .contact-copy:active,
-  .hero-pill:active, .focus-card:active, .contact-card:active,
+  .hero-pill:active, .focus-card:active, .contact-card:active, .case-pager a:active, .case-demo-link:active,
   .project-card:hover .project-preview {
     transform: none;
   }
 }
+
 
 /* ============================================================
    PRINT / SAVE AS PDF
@@ -3196,10 +3127,6 @@ header {
   body::before,
   .hero-pill::after {
     display: none;
-  }
-
-  .reveal {
-    filter: none !important;
   }
 
   .hero-title .name,
@@ -3247,6 +3174,7 @@ header {
     display: block;
     padding: 0;
     overflow: visible;
+    opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
@@ -3258,9 +3186,11 @@ header {
   }
 
   .reveal,
-  .panel .reveal {
+  .panel .reveal,
+  .below-fold {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 
@@ -3379,10 +3309,7 @@ header {
   padding-right: calc(28px + env(safe-area-inset-right, 0px));
 }
 
-.tab-bar {
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
-}
+/* The tab bar's own padding already steps in from the sides (MOBILE TAB BAR). */
 
 @media screen and (max-width: 640px) {
   header {
