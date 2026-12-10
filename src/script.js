@@ -1204,24 +1204,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // PIXEL PET
-// A small golden-brown pixel chihuahua that lives on the bottom edge of the
-// header. It is drawn on a canvas from the character maps below ('.' empty,
-// c fur, s ear tip, m muzzle and chest, e eye, n nose); the
-// dark outline is added around whatever is filled.
+// A small golden-brown pixel chihuahua that walks along the bottom of the
+// screen (on top of the tab bar on phones). It is drawn on a canvas from
+// the character maps below ('.' empty, c fur, s ear tip, m muzzle and
+// chest, e eye, n nose); the dark outline is added around whatever is filled.
 //   - It follows the pointer along the x axis: a run when the pointer is far,
 //     a walk when it is closer, and it sits and wags when it has arrived. On a
 //     touch screen it runs to wherever you last tapped.
 //   - With nothing happening it wanders, then lies down and sleeps; any
 //     movement wakes it.
 //   - Clicking or tapping it makes it jump and bark.
-//   - Bring the pointer up into the header, next to him, and he plays: he
+//   - Bring the pointer down by the ground, next to him, and he plays: he
 //     jumps at it, higher the higher it is, and snaps at it at the top of
 //     each jump.
 // It never takes clicks itself (the page decides from the click position),
 // stops when the tab is hidden, and with reduced motion it only sits.
 (() => {
-    const header = document.querySelector('header');
-    if (!header) return;
+    // The strip it walks in, fixed along the bottom of the screen (see .pet-ground).
+    const ground = document.createElement('div');
+    ground.className = 'pet-ground';
+    ground.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ground);
     const W = 16, H = 10, PX = 2, SIZE = (W + 2) * PX;
     const TOP = [
         '..........s...s.',
@@ -1280,17 +1283,17 @@ document.addEventListener('DOMContentLoaded', () => {
     pet.style.width = SIZE + 'px';
     pet.style.height = (H + 2) * PX + 'px';
     pet.setAttribute('aria-hidden', 'true');
-    header.appendChild(pet);
+    ground.appendChild(pet);
     const bubble = document.createElement('span');
     bubble.className = 'pixel-pet-bubble';
     bubble.setAttribute('aria-hidden', 'true');
-    header.appendChild(bubble);
+    ground.appendChild(bubble);
     const ctx = pet.getContext('2d');
     let shown = '';
     const draw = name => { if (name === shown) return; shown = name; ctx.clearRect(0, 0, pet.width, pet.height); ctx.drawImage(frames[name], 0, 0); };
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const maxX = () => Math.max(8, header.clientWidth - SIZE - 8);
+    const maxX = () => Math.max(8, ground.clientWidth - SIZE - 8);
     const clamp = v => Math.min(maxX(), Math.max(8, v));
     let x = Math.min(40, maxX()), dir = 1, mode = 'idle', until = 0, last = 0, stepAt = 0, step = false, wagAt = 0, wag = false;
     let target = null, lastInput = 0, jumpAt = 0, jumpMs = 450, jumpH = 12, barkUntil = 0, sleeping = false, pointerY = 9999, playing = false;
@@ -1335,16 +1338,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
         if (document.hidden || reduce.matches) return;
         const idleFor = now - lastInput;
-        const headerBottom = header.getBoundingClientRect().bottom;
-        playing = target !== null && idleFor < FOLLOW_MS && pointerY <= headerBottom + 6 && Math.abs(target - x) < 90;
+        const groundTop = ground.getBoundingClientRect().top;
+        playing = target !== null && idleFor < FOLLOW_MS && pointerY >= groundTop - 6 && Math.abs(target - x) < 90;
         if (playing) {
-            // Close to the pointer up in the header: jump at it (higher when it is higher), snap at the top, then go again.
+            // Close to the pointer down by the ground: jump at it (higher when it is higher), snap at the top, then go again.
             const petTop = pet.getBoundingClientRect().bottom - (H + 2) * PX;
             if (Math.abs(target - x) > 6) dir = target > x ? 1 : -1;
             x = clamp(x + (target - x) * Math.min(1, 6 * dt));
             const air = now - jumpAt < jumpMs;
             if (!air && now - jumpAt > jumpMs + 140) {
-                jumpAt = now; jumpMs = 520; jumpH = Math.max(12, Math.min(header.clientHeight - 28, petTop - pointerY + 8));
+                jumpAt = now; jumpMs = 520; jumpH = Math.max(12, Math.min(ground.clientHeight - 28, petTop - pointerY + 8));
             }
             const p = (now - jumpAt) / jumpMs;
             draw(air && p > 0.35 && p < 0.7 ? 'chomp' : air ? 'stepA' : 'stand');

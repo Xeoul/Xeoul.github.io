@@ -206,8 +206,31 @@ header {
   box-sizing: border-box;
 }
 
-/* The pixel pet (PIXEL PET in script.js): it walks along the bottom edge
-   of the header, in front of the bar but never in the way of clicks. */
+/* The pixel pet (PIXEL PET in script.js): it walks along the bottom of the
+   screen, in front of the page but never in the way of clicks. On phones
+   the strip sits on the tab bar, so it stands on the capsule's top edge. */
+.pet-ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 101;
+}
+
+@media screen and (max-width: 899px) {
+  .pet-ground {
+    bottom: calc(var(--tab-bar-height) - 7px);
+  }
+}
+
+@media print {
+  .pet-ground {
+    display: none;
+  }
+}
+
 .pixel-pet {
   position: absolute;
   left: 0;
