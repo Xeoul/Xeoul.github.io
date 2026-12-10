@@ -1273,8 +1273,71 @@ header {
   text-decoration-color: var(--color-accent);
 }
 
+.hero-now-body {
+  min-width: 0;
+}
+
+.hero-now-body p {
+  margin: 0;
+  max-width: none;
+  font: inherit;
+  color: inherit;
+}
+
 .hero-now-date {
   white-space: nowrap;
+}
+
+/* The latest commits, under the Now line: smaller, and fading out
+   row by row so they read as background to the line above. The fade
+   steps the colour down to --color-ink-soft rather than lowering
+   opacity, so even the last row keeps readable contrast. */
+.hero-activity {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.hero-activity li + li {
+  margin-top: 4px;
+}
+
+.hero-activity li:nth-child(1) { --row-ink: color-mix(in srgb, var(--color-ink) 55%, var(--color-ink-soft)); }
+.hero-activity li:nth-child(2) { --row-ink: color-mix(in srgb, var(--color-ink) 25%, var(--color-ink-soft)); }
+
+.hero-now .hero-activity a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--row-ink, var(--color-ink-soft));
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hero-now .hero-activity a:hover {
+  color: var(--color-ink);
+}
+
+.hero-activity-repo {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.hero-activity-message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-activity time {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
 
 .hero-now[hidden] {

@@ -1137,6 +1137,7 @@ if (cmdk && typeof cmdk.showModal === 'function') {
 const GITHUB_CACHE_MS = 10 * 60 * 1000;
 const isCount = (n) => Number.isInteger(n) && n >= 0;
 const isGitHubUrl = (url) => typeof url === 'string' && url.startsWith('https://github.com/');
+const daysSince = (date) => Math.max(0, Math.floor((Date.now() - date.getTime()) / (24 * 60 * 60 * 1000)));
 
 function fetchGitHub(path, summarize) {
     // v4: the repos summary now also carries the "Now" repo's last push
@@ -1186,20 +1187,33 @@ function fetchGitHub(path, summarize) {
 // once the repo has gone quiet for NOW_STALE_MS the line is hidden rather
 // than claim old work is current. If GitHub can't be reached it stays,
 // just undated.
+// ACTIVITY: under that line, the newest commit on each of the few most
+// recently pushed repos ("aegis  README: 188 tests  1d"), so new work
+// shows on Home without editing the page. Featured projects count here -
+// they're the work to show - but the site's own repo doesn't. Merge
+// commits and dependency bumps say nothing, so the newest commit that
+// isn't one is used. One request per repo, cached like the rest; fails
+// closed (the list stays hidden).
 const REPO_LIMIT = 6;
+const ACTIVITY_LIMIT = 3;
+const NOISE_COMMIT = /^(Merge (pull request|branch)|Bump |chore\(deps)/i;
 const REPO_STALE_MS = 365 * 24 * 60 * 60 * 1000;
 const NOW_STALE_MS = 60 * 24 * 60 * 60 * 1000;
 const moreRepos = document.querySelector('.more-repos[data-github-user]');
 const lastUpdated = document.querySelector('.last-updated');
 const heroNow = document.querySelector('.hero-now[data-now-repo]');
+const activity = heroNow && heroNow.querySelector('.hero-activity');
 if (moreRepos || lastUpdated || heroNow) {
     const username = (moreRepos || document.querySelector('[data-github-user]')).getAttribute('data-github-user');
     const siteRepo = `${username}.github.io`.toLowerCase();
     // Repos already featured in the catalog above aren't listed twice,
     // and any named in data-exclude aren't listed at all.
+    const excluded = (moreRepos ? moreRepos.getAttribute('data-exclude') || '' : '').toLowerCase().split(/[\s,]+/).filter(Boolean);
     const featured = new Set([...document.querySelectorAll('.project[data-repo]')]
         .map(el => el.getAttribute('data-repo').toLowerCase())
-        .concat((moreRepos ? moreRepos.getAttribute('data-exclude') || '' : '').toLowerCase().split(/[\s,]+/).filter(Boolean)));
+        .concat(excluded));
+    const ownRepo = r => !r.fork && !r.archived && r.name.toLowerCase() !== siteRepo
+        && r.name.toLowerCase() !== username.toLowerCase() && Date.now() - new Date(r.pushed_at) < REPO_STALE_MS;
     const reposData = fetchGitHub(`/users/${username}/repos?sort=pushed&per_page=30`, repos => {
         const site = repos.find(r => r.name.toLowerCase() === siteRepo);
         const nowName = heroNow ? heroNow.getAttribute('data-now-repo').toLowerCase() : null;
@@ -1207,10 +1221,13 @@ if (moreRepos || lastUpdated || heroNow) {
         return {
             updated: site ? site.pushed_at : null,
             nowPushed: nowRepo ? nowRepo.pushed_at : null,
+            active: repos
+                .filter(r => ownRepo(r) && !excluded.includes(r.name.toLowerCase())
+                    && Date.now() - new Date(r.pushed_at) < NOW_STALE_MS)
+                .slice(0, ACTIVITY_LIMIT)
+                .map(r => r.name),
             repos: repos
-                .filter(r => !r.fork && !r.archived && r.name.toLowerCase() !== siteRepo
-                    && r.name.toLowerCase() !== username.toLowerCase() && !featured.has(r.name.toLowerCase())
-                    && Date.now() - new Date(r.pushed_at) < REPO_STALE_MS)
+                .filter(r => ownRepo(r) && !featured.has(r.name.toLowerCase()))
                 .slice(0, REPO_LIMIT)
                 .map(r => ({ name: r.name, url: r.html_url, language: r.language, stars: r.stargazers_count })),
         };
@@ -1236,7 +1253,7 @@ if (moreRepos || lastUpdated || heroNow) {
                 heroNow.hidden = true;
                 return;
             }
-            const days = Math.max(0, Math.floor(age / (24 * 60 * 60 * 1000)));
+            const days = daysSince(date);
             const ago = days < 14
                 ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-days, 'day')
                 : new Intl.RelativeTimeFormat('en').format(-Math.floor(days / 7), 'week');
@@ -1245,6 +1262,50 @@ if (moreRepos || lastUpdated || heroNow) {
             label.title = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             label.hidden = false;
         }).catch(() => {});
+    }
+
+    if (activity) {
+        reposData
+            .then(({ active }) => Promise.all((Array.isArray(active) ? active : []).filter(name => typeof name === 'string')
+                .map(name => fetchGitHub(`/repos/${username}/${encodeURIComponent(name)}/commits?per_page=10`, commits => {
+                    const commit = commits.find(c => c && c.commit && !NOISE_COMMIT.test(c.commit.message));
+                    return commit && {
+                        repo: name,
+                        // First line only, without the "(#45)" PR number.
+                        message: commit.commit.message.split('\n')[0].replace(/\s*\(#\d+\)$/, ''),
+                        url: commit.html_url,
+                        date: commit.commit.committer.date,
+                    };
+                }).catch(() => null))))
+            .then(items => {
+                items = items
+                    .filter(item => item && typeof item.repo === 'string' && typeof item.message === 'string'
+                        && isGitHubUrl(item.url) && !Number.isNaN(new Date(item.date).getTime()))
+                    .sort((a, b) => new Date(b.date) - new Date(a.date));
+                if (!items.length) return;
+                items.forEach(item => {
+                    const li = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = item.url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    const repo = document.createElement('span');
+                    repo.className = 'hero-activity-repo';
+                    repo.textContent = item.repo;
+                    const message = document.createElement('span');
+                    message.className = 'hero-activity-message';
+                    message.textContent = item.message;
+                    const time = document.createElement('time');
+                    time.dateTime = item.date;
+                    const days = daysSince(new Date(item.date));
+                    time.textContent = days < 1 ? 'today' : days < 14 ? `${days}d` : days < 60 ? `${Math.floor(days / 7)}w` : `${Math.floor(days / 30)}mo`;
+                    link.append(repo, message, time);
+                    li.appendChild(link);
+                    activity.appendChild(li);
+                });
+                activity.hidden = false;
+            })
+            .catch(() => {});
     }
 
     if (moreRepos) reposData

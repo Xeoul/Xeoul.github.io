@@ -15,7 +15,22 @@ const GITHUB_FIXTURES = {
     // Not pushed to in over a year, so left off the list.
     { name: 'old-stuff', fork: false, archived: false, html_url: 'https://github.com/Xeoul/old-stuff', language: 'C++', stargazers_count: 1, pushed_at: '2021-03-10T02:59:40Z' },
   ],
+  // Newest first, as GitHub lists them; the Home activity list skips
+  // the merge and the bump.
+  commits: {
+    Installous: [commit('Installous', 'Add a fund button', 1)],
+    aegis: [commit('aegis', 'Merge pull request #46 from Xeoul/x', 0), commit('aegis', 'Bump cedar from 4.1 to 4.2', 0), commit('aegis', 'README: 188 tests (#45)\n\nLonger body.', 0)],
+    'side-project': [commit('side-project', 'First commit', 20)],
+  },
 };
+
+function commit(repo, message, daysAgo) {
+  return {
+    sha: `${repo}${daysAgo}${message.length}`,
+    html_url: `https://github.com/Xeoul/${repo}/commit/${message.length}`,
+    commit: { message, committer: { date: new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000).toISOString() } },
+  };
+}
 
 // status: answer every GitHub call with this HTTP status instead (e.g.
 // 403 to simulate the rate limit). Returns a counter of calls made.
@@ -26,7 +41,10 @@ async function mockGitHub(page, { status = 200 } = {}) {
     if (status !== 200) {
       return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ message: 'API rate limit exceeded' }) });
     }
-    const body = route.request().url().includes('/repos') ? GITHUB_FIXTURES.repos : { message: 'Not Found' };
+    const url = new URL(route.request().url());
+    const commits = url.pathname.match(/^\/repos\/Xeoul\/([^/]+)\/commits$/);
+    const body = commits ? GITHUB_FIXTURES.commits[decodeURIComponent(commits[1])] || []
+      : url.pathname.endsWith('/repos') ? GITHUB_FIXTURES.repos : { message: 'Not Found' };
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
   // The visitor counter (script.js) is the other outside request; answer it too so tests never reach the network.
