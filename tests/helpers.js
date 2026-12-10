@@ -32,10 +32,25 @@ function commit(repo, message, daysAgo) {
   };
 }
 
+// The nightly copy of the same answers (docs/github.json), keyed by the
+// exact paths the page requests.
+const GITHUB_SNAPSHOT = {
+  responses: {
+    '/users/Xeoul/repos?sort=pushed&per_page=30': GITHUB_FIXTURES.repos,
+    ...Object.fromEntries(Object.entries(GITHUB_FIXTURES.commits)
+      .map(([repo, list]) => [`/repos/Xeoul/${encodeURIComponent(repo)}/commits?per_page=10`, list])),
+  },
+};
+
 // status: answer every GitHub call with this HTTP status instead (e.g.
 // 403 to simulate the rate limit). Returns a counter of calls made.
-async function mockGitHub(page, { status = 200 } = {}) {
+// snapshot: what /github.json answers with when the API fails; by
+// default it's missing (404), so only the live API is tested.
+async function mockGitHub(page, { status = 200, snapshot = null } = {}) {
   const calls = { count: 0 };
+  await page.route('**/github.json', (route) => (snapshot
+    ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(snapshot) })
+    : route.fulfill({ status: 404, body: '' })));
   await page.route('https://api.github.com/**', (route) => {
     calls.count++;
     if (status !== 200) {
@@ -109,4 +124,4 @@ async function expectSettled(page, activeId) {
   }
 }
 
-module.exports = { GITHUB_FIXTURES, mockGitHub, watchErrors, navLink, panelOffsets, expectSettled };
+module.exports = { GITHUB_FIXTURES, GITHUB_SNAPSHOT, mockGitHub, watchErrors, navLink, panelOffsets, expectSettled };

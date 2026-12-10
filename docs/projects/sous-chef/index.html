@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=739fb5b269">
+    <link rel="stylesheet" href="/styles.css?v=88c05fa8da">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -144,6 +144,14 @@
 
                     <section class="case-section" aria-labelledby="build">
                         <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">One page</span> <span class="flow-note">plain JavaScript, no dependencies</span></li>
+                                <li><span class="flow-name">Storage</span> <span class="flow-note">the artifact's database in Claude, localStorage elsewhere</span></li>
+                                <li><span class="flow-name">AI helpers</span> <span class="flow-note">a model with web search, inside Claude only</span></li>
+                            </ol>
+                            <figcaption>One page, saved wherever it runs.</figcaption>
+                        </figure>
                         <p>A single self-contained HTML page of plain JavaScript, with no dependencies. It's built as a Claude artifact: run inside Claude, recipes and the week's plan sync through the artifact's database, and the AI helpers use a model plus web search and fetch. Anywhere else, including the live demo, it saves to localStorage and everything but the AI works the same.</p>
                         <p>The live demo is built from the same artifact source by a short Python script, which wraps it in a page with the site's icons and a small script that adds a few sample recipes the first time it opens with nothing saved; a GitHub Actions workflow publishes it to GitHub Pages. Four Playwright suites drive the app in a real browser with the artifact's database and AI mocked, 273 checks in all, including phone and desktop layouts and one that fails if the sync fix below is removed.</p>
                     </section>
@@ -176,6 +184,6 @@
         </section>
     </main>
 
-    <script src="/script.js?v=65e2efc2d0" defer></script>
+    <script src="/script.js?v=f46200d27e" defer></script>
 </body>
 </html>

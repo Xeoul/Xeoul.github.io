@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=739fb5b269">
+    <link rel="stylesheet" href="/styles.css?v=88c05fa8da">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -143,6 +143,15 @@
 
                     <section class="case-section" aria-labelledby="build">
                         <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Schedule</span> <span class="flow-note">GitHub Actions</span></li>
+                                <li><span class="flow-name">Autopilot</span> <span class="flow-note">Python, standard library only</span></li>
+                                <li><span class="flow-name">Gmail</span> <span class="flow-note">sends over SMTP, reads replies over IMAP</span></li>
+                                <li><span class="flow-name">Brokers</span> <span class="flow-note">about 25 deletion requests</span></li>
+                            </ol>
+                            <figcaption>The email autopilot, the half that runs on its own.</figcaption>
+                        </figure>
                         <p>Plain HTML, CSS and JavaScript modules, with no build step and no third-party code. It installs to a phone's home screen as a PWA, and a GitHub Actions workflow runs the tests and publishes it to GitHub Pages.</p>
                         <p>The autopilot is a Python script that uses only the standard library, talking to Gmail over IMAP and SMTP, and runs on a schedule in GitHub Actions. Both halves are tested: the app with Node's built-in test runner, the autopilot with unittest.</p>
                     </section>
@@ -173,6 +182,6 @@
         </section>
     </main>
 
-    <script src="/script.js?v=65e2efc2d0" defer></script>
+    <script src="/script.js?v=f46200d27e" defer></script>
 </body>
 </html>

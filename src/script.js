@@ -1167,7 +1167,25 @@ function fetchGitHub(path, summarize) {
                 // Not cached this time - still shown.
             }
             return data;
-        });
+        }, () => fromSnapshot(path).then(summarize));
+}
+
+// When the API can't be reached (above all the 60-an-hour limit), the
+// same answers come from /github.json, a copy saved every night by
+// .github/workflows/snapshot.yml. It's fetched at most once a page load
+// and goes through the same checks as a live answer. Not cached in
+// localStorage, so the live API is tried again on the next visit.
+let snapshot = null;
+function fromSnapshot(path) {
+    snapshot = snapshot || fetch('/github.json').then(res => {
+        if (!res.ok) throw new Error(`Snapshot error ${res.status}`);
+        return res.json();
+    });
+    return snapshot.then(({ responses }) => {
+        const json = responses && responses[path];
+        if (!Array.isArray(json)) throw new Error(`Not in the snapshot: ${path}`);
+        return json;
+    });
 }
 
 // MORE ON GITHUB: the most recently updated public repos under

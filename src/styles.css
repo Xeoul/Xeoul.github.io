@@ -3312,6 +3312,81 @@ html.morph-in .case-study > picture {
   font-size: inherit;
 }
 
+/* "How it's built" diagrams on case studies: the parts a request or a
+   file passes through, as boxes joined by arrows - a row on wider
+   screens, a column on a phone. It's an ordered list, so it reads in
+   order without the picture; the arrows are drawn by CSS and given
+   empty alt text so screen readers skip them. */
+.flow {
+  margin: 18px 0 22px;
+}
+
+.flow-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 28px;
+  list-style: none;
+}
+
+.case-section .flow-steps {
+  padding: 0;
+}
+
+.case-section .flow-steps li {
+  position: relative;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  background: var(--color-surface);
+  line-height: 1.4;
+}
+
+.case-section .flow-steps li + li::before {
+  content: "\2192" / "";
+  position: absolute;
+  top: 50%;
+  left: -21px;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: var(--color-accent);
+}
+
+.flow-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.flow-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.case-section .flow figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+@media screen and (max-width: 640px) {
+  .flow-steps {
+    grid-auto-flow: row;
+    gap: 22px;
+  }
+
+  .case-section .flow-steps li + li::before {
+    content: "\2193" / "";
+    top: -19px;
+    left: 18px;
+    transform: none;
+  }
+}
+
 .case-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;

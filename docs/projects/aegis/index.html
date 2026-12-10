@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=739fb5b269">
+    <link rel="stylesheet" href="/styles.css?v=88c05fa8da">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -223,6 +223,16 @@
 
                     <section class="case-section" aria-labelledby="build">
                         <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Sign-in</span> <span class="flow-note">JWT from Auth0, Keycloak, Okta or Entra ID</span></li>
+                                <li><span class="flow-name">Parser</span> <span class="flow-note">Claude with structured outputs, keyword fallback</span></li>
+                                <li><span class="flow-name">Cedar policy</span> <span class="flow-note">allow, deny or needs approval</span></li>
+                                <li><span class="flow-name">Grant</span> <span class="flow-note">time-limited, through the AWS broker</span></li>
+                                <li><span class="flow-name">Audit chain</span> <span class="flow-note">each decision recorded</span></li>
+                            </ol>
+                            <figcaption>How an access request moves through Aegis.</figcaption>
+                        </figure>
                         <p>A FastAPI service on SQLite through SQLAlchemy 2, with Pydantic v2 models and an APScheduler job that sweeps for expired grants and stale approvals every minute. Requests are parsed by Claude with structured outputs, so every reply validates against the policy schema; without an API key, a keyword parser takes over. Decisions come from Cedar, the policy language behind AWS Verified Permissions, with policies checked against a schema at startup. Sign-in is by JWT: Aegis can issue its own tokens for local use, or verify tokens from an external identity provider (Keycloak, Okta, Entra ID, Auth0) against its published keys, with the dashboard signing in through the authorization code flow and PKCE. An Auth0 tenant is set up entirely as code: one script creates the API, the dashboard's client, MFA, a login Action and the demo people through Auth0's Management API, and is safe to re-run.</p>
                         <p>A pytest suite of 188 tests (94% coverage) covers the policy rules, the approval workflow, MFA, SCIM, authentication, the audit chain and the AWS broker (against a mocked AWS), including tests that hijack the parser to prove the policy still holds. CI also runs Ruff, mypy, Bandit, pip-audit and CodeQL, and signs in to the dashboard through a real Keycloak server, with a password and a one-time code, on every push.</p>
                     </section>
@@ -262,6 +272,6 @@
         </section>
     </main>
 
-    <script src="/script.js?v=65e2efc2d0" defer></script>
+    <script src="/script.js?v=f46200d27e" defer></script>
 </body>
 </html>
