@@ -1294,14 +1294,9 @@ header {
    opacity, so even the last row keeps readable contrast. */
 .hero-activity {
   list-style: none;
-  margin: 10px 0 0;
+  margin: 7px 0 0;
   padding: 0;
   font-size: 12.5px;
-  line-height: 1.4;
-}
-
-.hero-activity li + li {
-  margin-top: 4px;
 }
 
 .hero-activity li:nth-child(1) { --row-ink: color-mix(in srgb, var(--color-ink) 55%, var(--color-ink-soft)); }
@@ -1311,6 +1306,9 @@ header {
   display: flex;
   align-items: baseline;
   gap: 8px;
+  /* 18px line + 3px above and below = a 24px tap target per row. */
+  padding: 3px 0;
+  line-height: 18px;
   color: var(--row-ink, var(--color-ink-soft));
   text-decoration: none;
   transition: color 0.2s ease;
