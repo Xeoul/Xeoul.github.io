@@ -46,7 +46,8 @@
   --aurora-a: rgba(var(--color-accent-rgb), 0.16);
   --aurora-b: rgba(168, 85, 247, 0.11);
   --name-fade: color-mix(in srgb, var(--color-ink) 62%, var(--color-accent));
-  --role-end: #a855f7;
+  /* Dark enough for small text on the light background (5:1). */
+  --role-end: #9333ea;
 }
 
 /* DARK THEME
@@ -701,24 +702,38 @@ header {
    top-speed start read as "too fast" right at the moment of the
    click/swipe no matter how gently it was tuned to decelerate
    afterward. A push this size needs an actual ramp-up.
-   For depth, a panel off to either side also sits a little smaller and
-   faded out, so the leaving one recedes as it goes and the arriving one
-   grows and brightens into place - still one seam, never two panels
-   over each other. Scaling from the left edge keeps every resting panel
-   exactly one screen away. */
+   For depth, the content of a panel off to either side sits a little
+   smaller and faded out, so the leaving one recedes as it goes and the
+   arriving one grows and brightens into place. Only the content: the
+   dots and the wave behind it (.dot-grid, .wave-canvas) slide at full
+   size, so they still meet at the seam as one continuous field. */
 .panel {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   padding: 28px 28px;
-  opacity: 0;
-  transform: translateX(100%) scale(0.94);
-  transform-origin: 0 50%;
+  opacity: 1;
+  transform: translateX(100%);
   pointer-events: none;
-  transition: transform 0.6s var(--ease-fluid), opacity 0.5s var(--ease-out-soft);
+  transition: transform 0.6s var(--ease-fluid);
   overflow-y: auto;
   z-index: 1;
+}
+
+.panel > :not(.dot-grid, .wave-canvas) {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: transform 0.6s var(--ease-fluid), opacity 0.5s var(--ease-out-soft);
+}
+
+.panel.active > :not(.dot-grid, .wave-canvas) {
+  opacity: 1;
+  transform: none;
+}
+
+.panel.no-transition > * {
+  transition: none !important;
 }
 
 /* Chrome makes a panel that scrolls (About and Projects on short
@@ -731,16 +746,15 @@ header {
 }
 
 .panel.active {
-  opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
   z-index: 2;
 }
 
-.panel.enter-from-right { transform: translateX(100%) scale(0.94); }
-.panel.enter-from-left { transform: translateX(-100%) scale(0.94); }
-.panel.exit-to-left { transform: translateX(-100%) scale(0.94); }
-.panel.exit-to-right { transform: translateX(100%) scale(0.94); }
+.panel.enter-from-right { transform: translateX(100%); }
+.panel.enter-from-left { transform: translateX(-100%); }
+.panel.exit-to-left { transform: translateX(-100%); }
+.panel.exit-to-right { transform: translateX(100%); }
 
 /* .panel's own transition is unconditional, so just adding an entry
    class would itself animate from wherever it currently sits out to
@@ -774,15 +788,17 @@ header {
   transition-delay: calc(var(--i, 0) * 80ms);
 }
 
+/* At rest: none rather than blur(0) and a zero transform, which would
+   keep every block on its own graphics layer long after it arrived. */
 .panel.active .reveal {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
+  transform: none;
+  filter: none;
 }
 
 @keyframes revealIn {
   from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(8px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
 @keyframes revealFade {
@@ -818,6 +834,12 @@ header {
 
   .panel.active {
     opacity: 1;
+  }
+
+  .panel > :not(.dot-grid, .wave-canvas) {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .panel.active .reveal.init-pending {
@@ -2967,11 +2989,12 @@ html.printing *::after {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 6px 20px -6px rgba(var(--color-accent-rgb), 0.6);
 }
 
+/* Mostly opaque rather than frosted: a backdrop blur over the wave would
+   be recomputed every time the wave is redrawn behind it, 30 times a
+   second, for a look the plain tint all but matches. */
 .cta-secondary,
 .contact-copy {
-  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
 }
 
 @media (hover: hover) {
@@ -3001,13 +3024,11 @@ html.printing *::after {
   transition-duration: 0.12s;
 }
 
-/* The featured pill is frosted too, with a slow shine across it. */
+/* The featured pill is tinted the same way, with a slow shine across it. */
 .hero-pill {
   position: relative;
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-bg) 65%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--color-bg) 80%, transparent);
 }
 
 .hero-pill::after {
@@ -3174,6 +3195,12 @@ html.printing *::after {
     display: block;
     padding: 0;
     overflow: visible;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .panel > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
