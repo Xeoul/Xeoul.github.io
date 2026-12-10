@@ -828,6 +828,32 @@ test.describe('layout and motion', () => {
     expect(await shift()).toBe(a);
     expect(errors).toEqual([]);
   });
+
+  // Blocks below the fold rise in as they're scrolled to (ON SCROLL). Every
+  // block on screen has to end up shown - including one resting at the very
+  // bottom of a panel that can't scroll any further.
+  test('blocks below the fold are held back and shown once scrolled to', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    const hiddenOnScreen = () => page.evaluate(() => {
+      const panel = document.querySelector('.panel.active');
+      const box = panel.getBoundingClientRect();
+      return [...panel.querySelectorAll('.reveal')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > box.top + 10 && r.top < box.bottom - 10 && getComputedStyle(el).opacity !== '1';
+      }).length;
+    });
+    await page.goto('/#projects');
+    await expectSettled(page, 'projects');
+    await expect.poll(() => page.locator('#projects .below-fold').count()).toBeGreaterThan(0);
+    await page.evaluate(() => { const p = document.querySelector('#projects'); p.scrollTop = p.scrollHeight; });
+    await expect.poll(hiddenOnScreen, { timeout: 10000 }).toBe(0);
+    await page.goto('/#contact');
+    await expectSettled(page, 'contact');
+    await expect.poll(hiddenOnScreen, { timeout: 10000 }).toBe(0);
+    await page.goto('/projects/nagare/');
+    await page.locator('.case-pager').scrollIntoViewIfNeeded();
+    await expect(page.locator('.case-pager')).toHaveCSS('opacity', '1', { timeout: 5000 });
+  });
 });
 
 // ---------------------------------------------------------------- accessibility
