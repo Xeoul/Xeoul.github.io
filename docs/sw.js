@@ -12,9 +12,9 @@
 // VERSION, STYLES and SCRIPT are written by `npm run build` (see
 // scripts/build.mjs), so each build gets a fresh cache and the old one
 // is cleared out.
-const VERSION = 'f9a0d1100a';
-const STYLES = '/styles.css?v=4cf1933395';
-const SCRIPT = '/script.js?v=81e4120cbf';
+const VERSION = '90fd7a2082';
+const STYLES = '/styles.css?v=728f1864b6';
+const SCRIPT = '/script.js?v=1be2a1e0fa';
 const CACHE = `portfolio-${VERSION}`;
 
 // Pages and files to have on hand from the first visit, so the whole
