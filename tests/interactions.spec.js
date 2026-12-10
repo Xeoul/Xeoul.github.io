@@ -8,7 +8,7 @@ const { GITHUB_FIXTURES, mockGitHub, watchErrors, navLink, panelOffsets, expectS
 const PANELS = ['home', 'about', 'projects', 'contact'];
 const CASE_STUDIES = ['aegis', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'];
 // Each write-up, and where its back link goes.
-const WRITE_UPS = [['cedar-in-the-browser', /\/projects\/aegis\/$/], ['ai-agent-on-my-nas', /\/#projects$/], ['iphone-backup', /\/#projects$/]];
+const WRITE_UPS = [['cedar-in-the-browser', /\/projects\/aegis\/$/], ['ai-agent-on-my-nas', /\/#projects$/], ['iphone-backup', /\/#projects$/], ['homelab', /\/#projects$/]];
 
 // ---------------------------------------------------------------- print
 
@@ -633,8 +633,8 @@ test.describe('project links, case studies and the contact card', () => {
     const errors = watchErrors(page);
     await page.goto(`/writing/${slug}/`);
     await expect(page.locator('.case-section h2').first()).toBeVisible();
-    // The iphone-backup write-up has no code samples; the others do.
-    if (slug !== 'iphone-backup') expect(await page.locator('.case-section pre').count()).toBeGreaterThan(0);
+    // The iphone-backup write-up and the homelab page have no code samples; the others do.
+    if (!['iphone-backup', 'homelab'].includes(slug)) expect(await page.locator('.case-section pre').count()).toBeGreaterThan(0);
     const overflow = await page.evaluate(() => ({
       page: document.documentElement.scrollWidth > window.innerWidth,
       article: document.querySelector('.case-scroll').scrollWidth > document.querySelector('.case-scroll').clientWidth,

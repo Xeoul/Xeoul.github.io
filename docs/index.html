@@ -52,7 +52,7 @@
     <!-- Applies a saved dark-mode preference before styles.css paints, so
          there's no flash of the light theme first. -->
     <script src="theme-init.js"></script>
-    <link rel="stylesheet" href="styles.css?v=3f871f8a75">
+    <link rel="stylesheet" href="styles.css?v=739fb5b269">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -184,9 +184,23 @@
                 <div class="hero-now reveal init-pending" style="--i:3" data-now-repo="passkey-lab">
                     <span class="hero-now-label">Now</span>
                     <div class="hero-now-body">
-                        <p>Building a <a href="https://github.com/Xeoul/passkey-lab" target="_blank" rel="noopener noreferrer">passkey sign-in lab</a> (WebAuthn) from scratch<span class="hero-now-date" hidden></span></p>
+                        <p>Building a <a href="https://github.com/Xeoul/passkey-lab" target="_blank" rel="noopener noreferrer">passkey sign-in lab</a> (WebAuthn) from scratch<span class="hero-now-date" hidden></span> <a class="hero-now-try" href="https://xeoul.github.io/passkey-lab/" target="_blank" rel="noopener noreferrer">Try it<span class="visually-hidden"> (the passkey sign-in lab)</span> <span aria-hidden="true">&nearr;</span></a></p>
                         <ul class="hero-activity" aria-label="Latest commits on GitHub" hidden></ul>
                     </div>
+                </div>
+
+                <!-- Where I am on the DevOps path, updated by hand: move
+                     class="done" and aria-current="step" along. -->
+                <div class="hero-learning reveal init-pending" style="--i:4">
+                    <span class="hero-now-label">Learning</span>
+                    <ol class="hero-learning-steps" aria-label="DevOps learning path">
+                        <li class="done"><span class="visually-hidden">Done: </span>Linux</li>
+                        <li class="done"><span class="visually-hidden">Done: </span>Git</li>
+                        <li aria-current="step"><span class="visually-hidden">Now: </span>Bash</li>
+                        <li>Docker</li>
+                        <li>CI/CD</li>
+                        <li>Terraform</li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -460,6 +474,12 @@
                 <div class="writing-list reveal" style="--i:5">
                     <h3 class="project-group-title">Writing</h3>
                     <ul>
+                        <li>
+                            <a class="writing-link" href="/writing/homelab/">
+                                <span class="writing-title">Homelab: what runs at home and what I build with</span>
+                                <span class="writing-meta">Uses &middot; Dec 2026</span>
+                            </a>
+                        </li>
                         <li>
                             <a class="writing-link" href="/writing/ai-agent-on-my-nas/">
                                 <span class="writing-title">AI agent on a NAS</span>
