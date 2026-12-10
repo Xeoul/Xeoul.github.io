@@ -1099,6 +1099,23 @@ if (moreRepos || lastUpdated) {
         .catch(() => {});
 }
 
+// CARD LIGHT
+// A soft glow under the pointer on cards (see FLUID LAYER in styles.css):
+// the pointer's spot inside the card goes into --mx/--my. Mouse and pen
+// only - a finger has no hover to follow.
+document.querySelectorAll('.focus-card, .project-card, .contact-card, .contact-email').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+        card.style.setProperty('--my', `${e.clientY - box.top}px`);
+    });
+    card.addEventListener('pointerleave', () => {
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+    });
+});
+
 // LINKS TO ONE PROJECT
 // A hash is either "#panel" or "#projects/<slug>", which shows the
 // catalog with that project's card scrolled into view and briefly

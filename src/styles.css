@@ -2763,6 +2763,385 @@ html.printing *::after {
 }
 
 /* ============================================================
+   FLUID LAYER
+   The finish over everything above: a glass capsule for the nav (a
+   floating one for the phone tab bar), a slow accent aurora behind
+   the dots, text that sharpens out of a blur as it rises in, gradient
+   headings, and cards and buttons that lift on a slight spring and
+   press back in when tapped. A soft light follows the pointer across
+   cards (--mx/--my, set by CARD LIGHT in script.js).
+   It only restyles; layout, the panel slide and the wave are left as
+   they are above.
+   ============================================================ */
+:root {
+  /* Overshoots a touch, then settles - for small things like a lift or
+     a press, never for the panel push. */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-bg: rgba(250, 250, 249, 0.72);
+  --glass-border: rgba(20, 20, 26, 0.08);
+  --lift-shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 8px 24px -8px rgba(40, 30, 120, 0.12), 0 24px 48px -24px rgba(40, 30, 120, 0.18);
+  --rest-shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 4px 12px -6px rgba(20, 20, 40, 0.06);
+  --aurora-a: rgba(var(--color-accent-rgb), 0.16);
+  --aurora-b: rgba(168, 85, 247, 0.11);
+  --name-fade: color-mix(in srgb, var(--color-ink) 62%, var(--color-accent));
+  --role-end: #a855f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-bg: rgba(13, 13, 16, 0.66);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
+    --rest-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --aurora-a: rgba(var(--color-accent-rgb), 0.16);
+    --aurora-b: rgba(192, 132, 252, 0.1);
+    --name-fade: color-mix(in srgb, var(--color-ink) 55%, var(--color-accent));
+    --role-end: #c084fc;
+  }
+}
+
+:root[data-theme="dark"] {
+  --glass-bg: rgba(13, 13, 16, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
+  --rest-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --aurora-a: rgba(var(--color-accent-rgb), 0.16);
+  --aurora-b: rgba(192, 132, 252, 0.1);
+  --name-fade: color-mix(in srgb, var(--color-ink) 55%, var(--color-accent));
+  --role-end: #c084fc;
+}
+
+/* AURORA: two blurred accent glows drifting slowly behind every panel,
+   under the dots and the glass header. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 45% at 72% 52%, var(--aurora-a), transparent 70%),
+    radial-gradient(35% 40% at 88% 22%, var(--aurora-b), transparent 70%);
+  animation: auroraDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(3%, -2%, 0) scale(0.97); }
+}
+
+@media@media screen and (max-width: 899px) {
+  body::before {
+    background:
+      radial-gradient(70% 30% at 70% 88%, var(--aurora-a), transparent 70%),
+      radial-gradient(60% 25% at 20% 10%, var(--aurora-b), transparent 70%);
+  }
+}
+
+/* OPEN HEADER: no bar or hairline (nothing scrolls under it), so the
+   aurora runs to the top edge; the links sit in a frosted capsule in
+   the middle, with a raised pill under the active one. */
+header {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Phones keep a solid bar: the wave's haze starts right under it. */
+@media screen and (max-width: 899px) {
+  header {
+    background: var(--color-bg);
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .in-menu {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-left: 0;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    box-shadow: var(--rest-shadow);
+  }
+
+  .in-menu a {
+    padding: 7px 16px;
+    border-radius: 999px;
+  }
+
+  .nav-indicator {
+    top: 4px;
+    height: calc(100% - 8px);
+    border-radius: 999px;
+    background: var(--color-bg);
+    box-shadow: 0 1px 2px rgba(20, 20, 40, 0.08), 0 2px 8px -2px rgba(20, 20, 40, 0.1), 0 0 0 1px var(--glass-border);
+    transition: transform 0.5s var(--ease-spring), width 0.5s var(--ease-spring);
+  }
+
+  .in-menu a.active {
+    color: var(--color-ink);
+  }
+}
+
+/* FLOATING TAB BAR (phones): a glass capsule a little above the edge. */
+@media screen and (max-width: 899px) {
+  :root {
+    --tab-bar-height: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html .tab-bar {
+    background: none;
+    border-top: none;
+    padding: 10px calc(16px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  }
+
+  .tab-bar::before {
+    content: '';
+    position: absolute;
+    inset: 6px calc(12px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: var(--lift-shadow);
+    pointer-events: none;
+  }
+
+  .tab-link {
+    position: relative;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.3s ease;
+  }
+
+  .tab-link.active {
+    background: var(--color-accent-tint);
+  }
+
+  .tab-link svg {
+    transition: opacity 0.2s ease, transform 0.35s var(--ease-spring);
+  }
+
+  .tab-link.active svg {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+/* ENTRANCE: content rises in out of a soft blur, a bit slower and
+   further than before, so it reads as coming into focus. */
+.reveal {
+  transform: translateY(22px) scale(0.985);
+  filter: blur(8px);
+  transition: opacity 0.8s var(--ease-out-soft), transform 0.9s var(--ease-out-soft), filter 0.8s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.panel.active .reveal {
+  filter: blur(0);
+}
+
+@keyframes revealIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.panel.active .reveal.init-pending {
+  animation: revealIn 0.9s var(--ease-out-soft) calc(var(--i, 0) * 80ms) both;
+}
+
+/* HEADINGS: the name fades from ink into the accent toward its foot,
+   and the specialty runs accent to violet. */
+.hero-title .name {
+  font-size: clamp(44px, 7.2vw, 84px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, var(--color-ink) 35%, var(--name-fade));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title .role em,
+.about-statement em,
+.contact-statement em {
+  background: linear-gradient(90deg, var(--color-accent), var(--role-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-title,
+.about-statement,
+.contact-statement {
+  letter-spacing: -0.035em;
+}
+
+/* BUTTONS: the primary one glows a little in the accent and lifts on
+   hover; both press in on a spring. */
+.cta-primary,
+.cta-secondary,
+.contact-send,
+.contact-copy,
+.hero-pill {
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease,
+    box-shadow 0.35s var(--ease-out-soft), transform 0.4s var(--ease-spring);
+}
+
+.cta-primary,
+.contact-send {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 88%, white), var(--color-accent));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 6px 20px -6px rgba(var(--color-accent-rgb), 0.6);
+}
+
+.cta-secondary,
+.contact-copy {
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (hover: hover) {
+  .cta-primary:hover,
+  .contact-send:hover {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 80%, white), var(--color-accent));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 12px 28px -8px rgba(var(--color-accent-rgb), 0.7);
+    transform: translateY(-2px);
+  }
+
+  .cta-secondary:hover,
+  .contact-copy:hover,
+  .hero-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lift-shadow);
+  }
+
+  .cta-secondary:hover::after {
+    transform: translateX(3px);
+  }
+}
+
+.cta-primary:active,
+.cta-secondary:active,
+.contact-send:active,
+.contact-copy:active,
+.hero-pill:active {
+  transform: scale(0.96);
+  transition-duration: 0.12s;
+}
+
+/* The featured pill gets the same glass and a slow shine across it. */
+.hero-pill {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.hero-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(var(--color-accent-rgb), 0.14) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: pillShine 6s var(--ease-fluid) 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes pillShine {
+  0% { transform: translateX(-100%); }
+  30%, 100% { transform: translateX(100%); }
+}
+
+/* CARDS: rounder, softly shadowed, lit by the pointer, lifting on a
+   spring and pressing in when tapped. */
+.focus-card,
+.project-card,
+.contact-card,
+.contact-email {
+  border-radius: 22px;
+  box-shadow: var(--rest-shadow);
+  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(var(--color-accent-rgb), 0.09), transparent 60%);
+}
+
+.contact-email {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(var(--color-accent-rgb), 0.1), transparent 60%),
+    linear-gradient(135deg, var(--color-accent-tint), transparent 60%), var(--color-surface);
+}
+
+.focus-card,
+.contact-card {
+  transition: border-color 0.25s ease, box-shadow 0.4s var(--ease-out-soft), transform 0.45s var(--ease-spring);
+}
+
+.project-card {
+  transition: opacity 0.8s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
+    transform 0.9s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
+    filter 0.8s var(--ease-out-soft) calc(var(--i, 0) * 80ms),
+    border-color 0.25s ease, box-shadow 0.4s var(--ease-out-soft);
+}
+
+@media (hover: hover) {
+  .focus-card:hover,
+  .contact-card:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    box-shadow: var(--lift-shadow);
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    box-shadow: var(--lift-shadow);
+  }
+
+  .project-card:hover .project-preview {
+    transform: scale(1.025);
+  }
+}
+
+.project-preview {
+  transition: transform 0.7s var(--ease-out-soft);
+}
+
+.contact-card:active,
+.focus-card:active {
+  transform: scale(0.98);
+  transition-duration: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .hero-pill::after {
+    animation: none;
+  }
+
+  .reveal,
+  .panel.active .reveal {
+    filter: none;
+  }
+
+  @keyframes revealIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .cta-primary:hover, .cta-secondary:hover, .contact-send:hover, .contact-copy:hover,
+  .hero-pill:hover, .focus-card:hover, .contact-card:hover,
+  .cta-primary:active, .cta-secondary:active, .contact-send:active, .contact-copy:active,
+  .hero-pill:active, .focus-card:active, .contact-card:active,
+  .project-card:hover .project-preview {
+    transform: none;
+  }
+}
+
+/* ============================================================
    PRINT / SAVE AS PDF
    The screen layout is one fixed-height view showing a single panel,
    which would print as just that panel. For print every panel is laid
@@ -2788,6 +3167,32 @@ html.printing *::after {
 
   @page {
     margin: 14mm 16mm;
+  }
+
+  /* No aurora, glow or blur on paper; gradient text prints as plain ink. */
+  body::before,
+  .hero-pill::after {
+    display: none;
+  }
+
+  .reveal {
+    filter: none !important;
+  }
+
+  .hero-title .name,
+  .hero-title .role em,
+  .about-statement em,
+  .contact-statement em {
+    background: none;
+    color: var(--color-ink);
+  }
+
+  .focus-card,
+  .project-card,
+  .contact-card,
+  .contact-email {
+    box-shadow: none;
+    background-image: none;
   }
 
   html,
