@@ -309,7 +309,7 @@ test.describe('GitHub data', () => {
     // The demos elsewhere on xeoul.github.io share this storage, so the
     // cache is checked like any other input.
     await page.addInitScript(() => {
-      const put = (path, data) => localStorage.setItem(`github-v3:${path}`, JSON.stringify({ time: Date.now(), data }));
+      const put = (path, data) => localStorage.setItem(`github-v4:${path}`, JSON.stringify({ time: Date.now(), data }));
       put('/users/Xeoul/repos?sort=pushed&per_page=30', {
         updated: null,
         repos: [
@@ -324,6 +324,32 @@ test.describe('GitHub data', () => {
     await expect(page.locator('.repo-link')).toHaveCount(1);
     await expect(page.locator('.repo-link')).toHaveAttribute('href', 'https://github.com/Xeoul/real');
     await expect(page.locator('.repo-link .repo-meta')).toHaveCount(0);
+  });
+
+  test('the Now line dates itself from its repo and hides once it goes quiet', async ({ page }) => {
+    const daysAgo = (n) => new Date(Date.now() - n * 24 * 60 * 60 * 1000).toISOString();
+    let pushed = daysAgo(3);
+    await mockGitHub(page);
+    // Registered last, so it answers before mockGitHub's route.
+    await page.route('https://api.github.com/**', (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify([...GITHUB_FIXTURES.repos, { name: 'passkey-lab', fork: false, archived: false, html_url: 'https://github.com/Xeoul/passkey-lab', language: 'TypeScript', stargazers_count: 0, pushed_at: pushed }]),
+    }));
+    await page.goto('/');
+    await expect(page.locator('#home .hero-now-date')).toHaveText('· updated 3 days ago');
+    await expect(page.locator('#home .hero-now')).toBeVisible();
+
+    pushed = daysAgo(90);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await expect(page.locator('#home .hero-now')).toBeHidden();
+  });
+
+  test('the Now line stays, undated, when GitHub is down', async ({ page }) => {
+    await mockGitHub(page, { status: 403 });
+    await page.goto('/');
+    await expect(page.locator('#home .hero-now')).toHaveCSS('opacity', '1');
+    await expect(page.locator('#home .hero-now-date')).toBeHidden();
   });
 });
 

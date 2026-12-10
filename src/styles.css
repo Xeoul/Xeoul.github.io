@@ -1277,6 +1277,10 @@ header {
   white-space: nowrap;
 }
 
+.hero-now[hidden] {
+  display: none;
+}
+
 .cta-primary, .cta-secondary {
   display: inline-flex;
   align-items: center;

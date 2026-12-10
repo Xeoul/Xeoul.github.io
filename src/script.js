@@ -1139,10 +1139,10 @@ const isCount = (n) => Number.isInteger(n) && n >= 0;
 const isGitHubUrl = (url) => typeof url === 'string' && url.startsWith('https://github.com/');
 
 function fetchGitHub(path, summarize) {
-    // v3: the repos summary now leaves out repos gone quiet (see MORE
-    // ON GITHUB), so summaries cached in an older shape are ignored
-    // rather than shown unfiltered.
-    const key = `github-v3:${path}`;
+    // v4: the repos summary now also carries the "Now" repo's last push
+    // (see NOW), so summaries cached in an older shape are ignored
+    // rather than shown without it.
+    const key = `github-v4:${path}`;
     try {
         const cached = JSON.parse(localStorage.getItem(key));
         if (cached && Date.now() - cached.time < GITHUB_CACHE_MS) {
@@ -1181,11 +1181,18 @@ function fetchGitHub(path, summarize) {
 // The same response also says when this site's own repo was last pushed
 // to, which the Contact footer shows as "Updated <date>" - so that line
 // costs no request of its own.
+// NOW: the same goes for the Home "Now" line's repo (data-now-repo). Its
+// last push is shown as "· updated 3 days ago", so the line dates itself;
+// once the repo has gone quiet for NOW_STALE_MS the line is hidden rather
+// than claim old work is current. If GitHub can't be reached it stays,
+// just undated.
 const REPO_LIMIT = 6;
 const REPO_STALE_MS = 365 * 24 * 60 * 60 * 1000;
+const NOW_STALE_MS = 60 * 24 * 60 * 60 * 1000;
 const moreRepos = document.querySelector('.more-repos[data-github-user]');
 const lastUpdated = document.querySelector('.last-updated');
-if (moreRepos || lastUpdated) {
+const heroNow = document.querySelector('.hero-now[data-now-repo]');
+if (moreRepos || lastUpdated || heroNow) {
     const username = (moreRepos || document.querySelector('[data-github-user]')).getAttribute('data-github-user');
     const siteRepo = `${username}.github.io`.toLowerCase();
     // Repos already featured in the catalog above aren't listed twice,
@@ -1195,8 +1202,11 @@ if (moreRepos || lastUpdated) {
         .concat((moreRepos ? moreRepos.getAttribute('data-exclude') || '' : '').toLowerCase().split(/[\s,]+/).filter(Boolean)));
     const reposData = fetchGitHub(`/users/${username}/repos?sort=pushed&per_page=30`, repos => {
         const site = repos.find(r => r.name.toLowerCase() === siteRepo);
+        const nowName = heroNow ? heroNow.getAttribute('data-now-repo').toLowerCase() : null;
+        const nowRepo = nowName && repos.find(r => r.name.toLowerCase() === nowName);
         return {
             updated: site ? site.pushed_at : null,
+            nowPushed: nowRepo ? nowRepo.pushed_at : null,
             repos: repos
                 .filter(r => !r.fork && !r.archived && r.name.toLowerCase() !== siteRepo
                     && r.name.toLowerCase() !== username.toLowerCase() && !featured.has(r.name.toLowerCase())
@@ -1214,6 +1224,26 @@ if (moreRepos || lastUpdated) {
             time.dateTime = updated;
             time.textContent = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             lastUpdated.hidden = false;
+        }).catch(() => {});
+    }
+
+    if (heroNow) {
+        reposData.then(({ nowPushed }) => {
+            const date = typeof nowPushed === 'string' && new Date(nowPushed);
+            if (!date || Number.isNaN(date.getTime())) return;
+            const age = Date.now() - date.getTime();
+            if (age > NOW_STALE_MS) {
+                heroNow.hidden = true;
+                return;
+            }
+            const days = Math.max(0, Math.floor(age / (24 * 60 * 60 * 1000)));
+            const ago = days < 14
+                ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-days, 'day')
+                : new Intl.RelativeTimeFormat('en').format(-Math.floor(days / 7), 'week');
+            const label = heroNow.querySelector('.hero-now-date');
+            label.textContent = ` · updated ${ago}`;
+            label.title = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            label.hidden = false;
         }).catch(() => {});
     }
 
