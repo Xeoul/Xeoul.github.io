@@ -717,19 +717,37 @@ header {
   transform: translateX(100%);
   pointer-events: none;
   transition: transform 0.6s var(--ease-fluid);
+  overflow-x: hidden;
   overflow-y: auto;
   z-index: 1;
 }
 
+/* Parallax: the content rides along with its panel but counter-shifts
+   most of the way back, so while the field sweeps a full screen the
+   text itself only drifts --panel-drift. The leaving content fades out
+   quickly and the arriving one fades in a beat later, so the two never
+   stack into a muddle mid-slide. vw rather than %: a percentage would
+   follow each block's own (often capped) width instead of the panel's,
+   and the panels span the full viewport width. */
+.panel {
+  --panel-drift: 14vw;
+}
+
 .panel > :not(.dot-grid, .wave-canvas) {
   opacity: 0;
-  transform: scale(0.94);
-  transition: transform 0.6s var(--ease-fluid), opacity 0.5s var(--ease-out-soft);
+  transform: translateX(calc(var(--panel-drift) - 100vw)) scale(0.97);
+  transition: transform 0.6s var(--ease-fluid), opacity 0.25s var(--ease-out-soft);
+}
+
+.panel.enter-from-left > :not(.dot-grid, .wave-canvas),
+.panel.exit-to-left > :not(.dot-grid, .wave-canvas) {
+  transform: translateX(calc(100vw - var(--panel-drift))) scale(0.97);
 }
 
 .panel.active > :not(.dot-grid, .wave-canvas) {
   opacity: 1;
   transform: none;
+  transition: transform 0.6s var(--ease-fluid), opacity 0.45s var(--ease-out-soft) 0.15s;
 }
 
 .panel.no-transition > * {
