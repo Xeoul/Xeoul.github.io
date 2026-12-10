@@ -688,66 +688,42 @@ header {
   overflow: clip;
 }
 
-/* Panels push each other off-screen edge-to-edge (like paging through a
-   deck) rather than cross-fading in place. Both the outgoing and
-   incoming panel move the same direction at the same time, same
-   duration/easing - at any instant the outgoing panel's trailing edge
-   and the incoming panel's leading edge line up exactly (100% - 100%),
-   so there's a single moving seam instead of the two panels' content
-   overlapping/ghosting through each other mid-transition. That overlap
-   (a small +/-64px nudge cross-fading via opacity) was the "jump" -
-   pure position with no opacity blend reads as a much cleaner slide.
-   Uses --ease-fluid (see :root) rather than one of the ease-out curves
-   used elsewhere: at full-viewport distance, an ease-out's instant
-   top-speed start read as "too fast" right at the moment of the
-   click/swipe no matter how gently it was tuned to decelerate
-   afterward. A push this size needs an actual ramp-up.
-   For depth, the content of a panel off to either side sits a little
-   smaller and faded out, so the leaving one recedes as it goes and the
-   arriving one grows and brightens into place. Only the content: the
-   dots and the wave behind it (.dot-grid, .wave-canvas) slide at full
-   size, so they still meet at the seam as one continuous field. */
+/* Panels fade through each other in place: the leaving one fades out
+   first and the arriving one fades in a beat later, so the background
+   never travels and no panel edge sweeps across the screen (a full
+   push-slide read as a slideshow, its seam always in view). Because
+   the two are never both solid at once, their content doesn't ghost
+   through each other the way the old simultaneous crossfade did. The
+   content adds a short sideways drift in the direction of travel, so
+   the switch still has a sense of where you're going. */
 .panel {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   padding: 28px 28px;
-  opacity: 1;
-  transform: translateX(100%);
+  opacity: 0;
   pointer-events: none;
-  transition: transform 0.6s var(--ease-fluid);
+  transition: opacity 0.22s var(--ease-out-soft);
   overflow-x: hidden;
   overflow-y: auto;
   z-index: 1;
-}
-
-/* Parallax: the content rides along with its panel but counter-shifts
-   most of the way back, so while the field sweeps a full screen the
-   text itself only drifts --panel-drift. The leaving content fades out
-   quickly and the arriving one fades in a beat later, so the two never
-   stack into a muddle mid-slide. vw rather than %: a percentage would
-   follow each block's own (often capped) width instead of the panel's,
-   and the panels span the full viewport width. */
-.panel {
-  --panel-drift: 14vw;
+  --panel-drift: 48px;
 }
 
 .panel > :not(.dot-grid, .wave-canvas) {
-  opacity: 0;
-  transform: translateX(calc(var(--panel-drift) - 100vw)) scale(0.97);
-  transition: transform 0.6s var(--ease-fluid), opacity 0.25s var(--ease-out-soft);
+  transform: translateX(var(--panel-drift)) scale(0.985);
+  transition: transform 0.22s var(--ease-out-soft);
 }
 
 .panel.enter-from-left > :not(.dot-grid, .wave-canvas),
 .panel.exit-to-left > :not(.dot-grid, .wave-canvas) {
-  transform: translateX(calc(100vw - var(--panel-drift))) scale(0.97);
+  transform: translateX(calc(-1 * var(--panel-drift))) scale(0.985);
 }
 
 .panel.active > :not(.dot-grid, .wave-canvas) {
-  opacity: 1;
   transform: none;
-  transition: transform 0.6s var(--ease-fluid), opacity 0.45s var(--ease-out-soft) 0.15s;
+  transition: transform 0.7s var(--ease-out-soft) 0.12s;
 }
 
 .panel.no-transition > * {
@@ -764,19 +740,15 @@ header {
 }
 
 .panel.active {
-  transform: translateX(0);
+  opacity: 1;
   pointer-events: auto;
   z-index: 2;
+  transition: opacity 0.5s var(--ease-out-soft) 0.12s;
 }
-
-.panel.enter-from-right { transform: translateX(100%); }
-.panel.enter-from-left { transform: translateX(-100%); }
-.panel.exit-to-left { transform: translateX(-100%); }
-.panel.exit-to-right { transform: translateX(100%); }
 
 /* .panel's own transition is unconditional, so just adding an entry
    class would itself animate from wherever it currently sits out to
-   the off-screen starting point instead of snapping there - leaving
+   its starting drift instead of snapping there - leaving
    nothing left to animate when we swap to .active moments later. This
    forces that first move to happen instantly. */
 .panel.no-transition {
@@ -841,21 +813,16 @@ header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The push-slide is pure position, which is exactly the motion this
-     preference asks to remove - fall back to a quick opacity-only
-     crossfade with no travel at all instead. */
-  .panel {
-    opacity: 0;
-    transform: none;
+  /* Keep the fade but drop the content's sideways drift, and make it
+     a quick plain crossfade. */
+  .panel,
+  .panel.active {
     transition: opacity 0.2s ease;
   }
 
-  .panel.active {
-    opacity: 1;
-  }
-
-  .panel > :not(.dot-grid, .wave-canvas) {
-    opacity: 1;
+  .panel > :not(.dot-grid, .wave-canvas),
+  .panel.enter-from-left > :not(.dot-grid, .wave-canvas),
+  .panel.exit-to-left > :not(.dot-grid, .wave-canvas) {
     transform: none;
     transition: none;
   }
@@ -863,13 +830,6 @@ header {
   .panel.active .reveal.init-pending {
     animation-name: revealFade;
     animation-delay: 0s;
-  }
-
-  .panel.enter-from-right,
-  .panel.enter-from-left,
-  .panel.exit-to-left,
-  .panel.exit-to-right {
-    transform: none;
   }
 
   .reveal,
