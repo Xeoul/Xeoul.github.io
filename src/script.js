@@ -76,6 +76,48 @@ function panelIndex(id) {
     return panels.findIndex(p => p.id === id);
 }
 
+// ON SCROLL
+// In a panel taller than the screen, the blocks that start below the
+// fold are held back (.below-fold, see ON SCROLL in styles.css) and rise
+// in as they're scrolled to; several arriving together come in one after
+// another. A case study's sections do the same.
+const scrollReveal = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries, observer) => {
+        let order = 0;
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            observer.unobserve(el);
+            el.style.transitionDelay = `${order++ * 90}ms`;
+            el.classList.remove('below-fold');
+            setTimeout(() => { el.style.transitionDelay = ''; }, 1200);
+        });
+    })
+    : null;
+
+// Top of el within the scrolling box, ignoring transforms (a panel is
+// mid-slide when this runs).
+function offsetWithin(el, box) {
+    let top = 0;
+    for (let node = el; node && node !== box; node = node.offsetParent) top += node.offsetTop;
+    return top;
+}
+
+function holdBelowFold(box, items) {
+    if (!scrollReveal) return;
+    const fold = box.scrollTop + box.clientHeight - 40;
+    items.forEach(el => {
+        scrollReveal.unobserve(el);
+        el.style.transitionDelay = '';
+        const below = !el.classList.contains('init-pending') && offsetWithin(el, box) > fold;
+        el.classList.toggle('below-fold', below);
+        if (below) scrollReveal.observe(el);
+    });
+}
+
+const caseScroll = document.querySelector('.case-scroll');
+if (caseScroll) holdBelowFold(caseScroll, caseScroll.querySelectorAll('.case-section, .case-pager'));
+
 // Tab title per panel, so history entries and the tab itself say
 // where you are. Home keeps the page's original <title>.
 const PANEL_TITLES = {
@@ -151,6 +193,7 @@ function showPanel(id, updateHash = true, animate = true) {
                         current.classList.remove('active', ...TRANSITION_CLASSES);
                         current.classList.add(exitClass);
                         next.classList.remove(entryClass);
+                        holdBelowFold(next, next.querySelectorAll('.reveal'));
                         next.classList.add('active');
                         pendingFrame = null;
                     });
@@ -167,6 +210,7 @@ function showPanel(id, updateHash = true, animate = true) {
                 next.classList.add('no-transition');
                 void next.offsetWidth;
                 current.classList.remove('active');
+                holdBelowFold(next, next.querySelectorAll('.reveal'));
                 next.classList.add('active');
                 void next.offsetWidth;
                 current.classList.remove('no-transition');
@@ -174,6 +218,7 @@ function showPanel(id, updateHash = true, animate = true) {
             }
         } else {
             next.classList.remove(...TRANSITION_CLASSES);
+            holdBelowFold(next, next.querySelectorAll('.reveal'));
             next.classList.add('active');
         }
     }
@@ -1100,17 +1145,28 @@ if (moreRepos || lastUpdated) {
 }
 
 // CARD LIGHT
-// A soft glow under the pointer on cards (see FLUID LAYER in styles.css):
-// the pointer's spot inside the card goes into --mx/--my. Mouse and pen
+// A soft glow under the pointer on cards (see CARDS in styles.css): the
+// pointer's spot inside the card goes into --mx/--my. Mouse and pen
 // only - a finger has no hover to follow.
-document.querySelectorAll('.focus-card, .project-card, .contact-card, .contact-email').forEach(card => {
+// A mouse can report several moves a frame, so only the latest is applied,
+// once a frame.
+document.querySelectorAll('.focus-card, .project-card, .contact-card, .contact-email, .case-pager a').forEach(card => {
+    let pending = null;
     card.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
-        const box = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - box.left}px`);
-        card.style.setProperty('--my', `${e.clientY - box.top}px`);
-    });
+        if (pending === null) {
+            requestAnimationFrame(() => {
+                if (pending === null) return; // the pointer left first
+                const box = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${pending.x - box.left}px`);
+                card.style.setProperty('--my', `${pending.y - box.top}px`);
+                pending = null;
+            });
+        }
+        pending = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
     card.addEventListener('pointerleave', () => {
+        pending = null;
         card.style.removeProperty('--mx');
         card.style.removeProperty('--my');
     });
@@ -1140,9 +1196,10 @@ function openProject(slug) {
     if (!card) return;
     // The catalog scrolls on its own. Measured by hand rather than
     // scrollIntoView(), which would also scroll the view sideways
-    // toward a panel that's still sliding in.
+    // toward a panel that's still sliding in - and from the layout, not
+    // the screen, since the panel's content is still scaled down then.
     const panel = card.closest('.panel');
-    const top = card.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    const top = offsetWithin(card, panel) - panel.scrollTop;
     if (top < 0 || top + card.offsetHeight > panel.clientHeight) panel.scrollTop += top - 16;
 }
 
@@ -1225,6 +1282,17 @@ document.addEventListener('DOMContentLoaded', () => {
     ground.className = 'pet-ground';
     ground.setAttribute('aria-hidden', 'true');
     document.body.appendChild(ground);
+    // Where the strip sits only changes with the window's size, so it's
+    // measured then rather than every frame - reading layout each frame,
+    // right after the wave has written its styles, made the browser redo
+    // the page's layout 60 times a second.
+    let groundTop = 0, groundBottom = 0, groundWidth = 0;
+    const measureGround = () => {
+        const r = ground.getBoundingClientRect();
+        groundTop = r.top; groundBottom = r.bottom; groundWidth = ground.clientWidth;
+    };
+    measureGround();
+    window.addEventListener('resize', measureGround);
     const W = 16, H = 10, PX = 2, SIZE = (W + 2) * PX;
     const TOP = [
         '..........s...s.',
@@ -1293,7 +1361,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const draw = name => { if (name === shown) return; shown = name; ctx.clearRect(0, 0, pet.width, pet.height); ctx.drawImage(frames[name], 0, 0); };
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const maxX = () => Math.max(8, ground.clientWidth - SIZE - 8);
+    const maxX = () => Math.max(8, groundWidth - SIZE - 8);
     const clamp = v => Math.min(maxX(), Math.max(8, v));
     let x = Math.min(40, maxX()), dir = 1, mode = 'idle', until = 0, last = 0, stepAt = 0, step = false, wagAt = 0, wag = false;
     let target = null, lastInput = 0, jumpAt = 0, jumpMs = 450, jumpH = 12, barkUntil = 0, sleeping = false, pointerY = 9999, playing = false;
@@ -1338,11 +1406,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
         if (document.hidden || reduce.matches) return;
         const idleFor = now - lastInput;
-        const groundTop = ground.getBoundingClientRect().top;
         playing = target !== null && idleFor < FOLLOW_MS && pointerY >= groundTop - 6 && Math.abs(target - x) < 90;
         if (playing) {
             // Close to the pointer down by the ground: jump at it (higher when it is higher), snap at the top, then go again.
-            const petTop = pet.getBoundingClientRect().bottom - (H + 2) * PX;
+            const petTop = groundBottom - (H + 2) * PX;
             if (Math.abs(target - x) > 6) dir = target > x ? 1 : -1;
             x = clamp(x + (target - x) * Math.min(1, 6 * dt));
             const air = now - jumpAt < jumpMs;
