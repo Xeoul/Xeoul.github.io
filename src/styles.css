@@ -16,6 +16,10 @@
   --color-border: #e3e2dd;
   --color-border-strong: #cfcec8;
   --color-status: #16a34a;
+  /* Policy decisions on the Aegis case study (POLICY TRY-IT). */
+  --color-allow: #15803d;
+  --color-deny: #b91c1c;
+  --color-hold: #b45309;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --radius: 6px;
@@ -70,6 +74,9 @@
     --color-border: #232328;
     --color-border-strong: #5f5f64;
     --color-status: #4ade80;
+    --color-allow: #4ade80;
+    --color-deny: #f87171;
+    --color-hold: #fbbf24;
     --glass-bg: rgba(13, 13, 16, 0.66);
     --glass-border: rgba(255, 255, 255, 0.08);
     --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
@@ -92,6 +99,9 @@
   --color-border: #232328;
   --color-border-strong: #5f5f64;
   --color-status: #4ade80;
+  --color-allow: #4ade80;
+  --color-deny: #f87171;
+  --color-hold: #fbbf24;
   --glass-bg: rgba(13, 13, 16, 0.66);
   --glass-border: rgba(255, 255, 255, 0.08);
   --lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--color-accent-rgb), 0.18);
@@ -1226,6 +1236,45 @@ header {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+/* "Now": what I'm working on this month, under the buttons. */
+.hero-now {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 28px 0 0;
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+.hero-now-label {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(var(--color-accent-rgb), 0.1);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-now a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--color-accent-rgb), 0.45);
+  text-underline-offset: 3px;
+}
+
+.hero-now a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.hero-now-date {
+  white-space: nowrap;
 }
 
 .cta-primary, .cta-secondary {
@@ -2714,6 +2763,84 @@ html.printing *::after {
   }
 }
 
+/* CARD TO CASE STUDY
+   Going between pages crossfades instead of flashing white, and opening
+   a case study from its card grows the card's title and picture into
+   the page's own (and Back shrinks them home again). script.js names
+   the two pairs as the page is left and as the next one is shown; the
+   browser animates between them. Browsers without cross-page view
+   transitions just load the page as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* The header and tab bar are the same on every page, so they hold still
+   while the rest changes beneath them. */
+header {
+  view-transition-name: site-header;
+}
+
+.tab-bar {
+  view-transition-name: site-tabs;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation: 0.25s var(--ease-out-soft) both morphOut;
+}
+
+::view-transition-new(root) {
+  animation: 0.45s var(--ease-out-soft) 0.1s both morphIn;
+}
+
+@keyframes morphOut {
+  to { opacity: 0; transform: scale(0.985); }
+}
+
+@keyframes morphIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* A title's box spans its column, which is a different width on the
+   card than on the page, so it's scaled by its height (which follows
+   the font size) from its left edge rather than stretched to the new
+   width. */
+::view-transition-old(morph-title),
+::view-transition-new(morph-title) {
+  inline-size: auto;
+  block-size: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* The picture keeps its corners while it grows. */
+::view-transition-group(morph-media) {
+  border-radius: 16px;
+  overflow: clip;
+}
+
+/* While a title and picture fly in, the intro they belong to is already
+   in place instead of also rising in from below (for good: dropping
+   the class later would replay the rise); so is the card they
+   fly back to. */
+html.morph-in .case-intro,
+html.morph-in .case-study > picture {
+  animation: none;
+}
+
+.panel .project-card.reveal.morph-target {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
 .case-lede {
   margin: 12px 0 24px;
   font-size: 18px;
@@ -2796,6 +2923,155 @@ html.printing *::after {
   margin: 0;
   font-size: 14px;
   color: var(--color-ink);
+}
+
+/* POLICY TRY-IT: pick a person, action and resource and the decision
+   updates as you go (script.js). Tinted like the demo card above it. */
+.policy-try-box {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-accent-tint), transparent 60%), var(--color-surface);
+  box-shadow: var(--rest-shadow);
+}
+
+.policy-fields {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1.3fr;
+  gap: 12px;
+}
+
+.policy-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.policy-field span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.policy-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.policy-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.policy-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.policy-checks input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.case-section .policy-context {
+  margin: -6px 0 0;
+  font-size: 14px;
+}
+
+.policy-result {
+  --tone: var(--color-allow);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.policy-verdict {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.policy-result[data-outcome="deny"] { --tone: var(--color-deny); }
+.policy-result[data-outcome="hold"] { --tone: var(--color-hold); }
+
+.policy-summary {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.case-section .policy-reasons {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.case-section .policy-reasons:empty {
+  display: none;
+}
+
+.case-section .policy-reasons li {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.policy-reasons code {
+  margin-right: 4px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--color-ink);
+  font-size: 12px;
+}
+
+@media screen and (max-width: 699px) {
+  .policy-try-box {
+    padding: 18px;
+  }
+
+  .policy-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-result {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
 }
 
 .case-demo .case-demo-label {
@@ -3116,6 +3392,9 @@ html.printing *::after {
     --color-border: #e3e2dd;
     --color-border-strong: #cfcec8;
     --color-status: #16a34a;
+    --color-allow: #15803d;
+    --color-deny: #b91c1c;
+    --color-hold: #b45309;
   }
 
   @page {
