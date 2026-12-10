@@ -260,17 +260,34 @@ test.describe('theme, email and storage', () => {
 // ---------------------------------------------------------------- GitHub data
 
 test.describe('GitHub data', () => {
-  test('repo list and last-updated render from one API request', async ({ page, isMobile }) => {
+  test('repo list and last-updated share one API request, plus one per activity repo', async ({ page, isMobile }) => {
     const calls = await mockGitHub(page);
     await page.goto('/');
+    await expect(page.locator('#home .hero-activity li')).toHaveCount(3);
     await navLink(page, isMobile, 'contact').click();
     await expect(page.locator('.last-updated time')).toHaveText('Sep 27, 2026');
-    expect(calls.count).toBe(1);
+    expect(calls.count).toBe(4);
 
     // A reload inside the cache window makes no new requests.
     await page.reload();
-    await expect(page.locator('.last-updated')).toBeVisible();
-    expect(calls.count).toBe(1);
+    await expect(page.locator('#home .hero-activity li')).toHaveCount(3);
+    expect(calls.count).toBe(4);
+  });
+
+  test('Home lists the newest real commit of the most recently pushed repos', async ({ page }) => {
+    await mockGitHub(page);
+    await page.goto('/');
+    const rows = page.locator('#home .hero-activity li');
+    await expect(rows).toHaveCount(3);
+    // Newest first; the site repo, forks, excluded and stale repos left out.
+    await expect(rows.locator('.hero-activity-repo')).toHaveText(['aegis', 'Installous', 'side-project']);
+    await expect(rows.locator('.hero-activity-message')).toHaveText(['README: 188 tests', 'Add a fund button', 'First commit']);
+    await expect(rows.locator('time')).toHaveText(['today', '1d', '2w']);
+    await expect(rows.first().locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\/Xeoul\/aegis\/commit\//);
+    // Nothing sticks out sideways, long messages included.
+    const wide = await page.evaluate(() => [...document.querySelectorAll('.hero-activity li')]
+      .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth).length);
+    expect(wide).toBe(0);
   });
 
   test('no GitHub stats or activity heatmap on the page', async ({ page }) => {
@@ -288,6 +305,7 @@ test.describe('GitHub data', () => {
       await expect(page.locator('.more-repos')).toBeHidden();
       await navLink(page, isMobile, 'contact').click();
       await expect(page.locator('.last-updated')).toBeHidden();
+      await expect(page.locator('.hero-activity')).toBeHidden();
       expect(errors).toEqual([]);
     });
   }
