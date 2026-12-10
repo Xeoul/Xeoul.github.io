@@ -756,6 +756,10 @@ function waveFrame(now) {
     // style, so reading them never forces an extra style/layout pass.
     const viewLeft = viewEl.getBoundingClientRect().left;
     const offsets = panels.map(panel => panelOffsetX(panel, viewLeft));
+    // Every panel sits in place and the inactive ones are only faded
+    // out, so only the ones showing - the active one, plus the one
+    // still fading out of a switch - are worth drawing.
+    const showing = panels.map(panel => getComputedStyle(panel).opacity !== '0');
     // Mid-slide, redraw every frame rather than at the usual reduced
     // rate: the wave is positioned from where each panel sat when it
     // was drawn, so a stale frame would leave the two halves out of
@@ -763,7 +767,7 @@ function waveFrame(now) {
     const sliding = offsets.some((offset, i) => offset !== waveLastOffsets[i]);
     if (sliding || now - waveLastDraw >= WAVE_FRAME_MS) {
         panels.forEach((panel, i) => {
-            if (Math.abs(offsets[i]) < panelWaveGeometry(panel).width) drawWave(panel, offsets[i]);
+            if (showing[i] && Math.abs(offsets[i]) < panelWaveGeometry(panel).width) drawWave(panel, offsets[i]);
         });
         waveLastOffsets = offsets;
         waveLastDraw = now;

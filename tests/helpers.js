@@ -60,27 +60,23 @@ function panelOffsets(page) {
   });
 }
 
-// Waits until no panel is mid-slide, then checks the resting layout: one
-// active panel on screen and every other one out of sight - fully off to
-// one side, or (under reduced motion, where panels crossfade in place)
-// faded out. showPanel() starts a slide two frames after it's called, so
-// those frames are waited out first.
+// Waits until no panel is mid-fade, then checks the resting layout: one
+// active panel showing and every other one faded out, all in place.
+// showPanel() starts a switch two frames after it's called, so those
+// frames are waited out first.
 async function expectSettled(page, activeId) {
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await page.waitForFunction(() => document.getAnimations().every((a) =>
     !(a.effect && a.effect.target && a.effect.target.classList && a.effect.target.classList.contains('panel'))));
   const state = await page.evaluate(() => {
     const v = document.querySelector('.view').getBoundingClientRect();
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
-      reduced,
       scrolled: document.querySelector('.view').scrollLeft,
       panels: [...document.querySelectorAll('.panel')].map((p) => ({
         id: p.id,
         active: p.classList.contains('active'),
         offset: Math.round(p.getBoundingClientRect().left - v.left),
         opacity: getComputedStyle(p).opacity,
-        width: Math.round(v.width),
       })),
     };
   });
@@ -90,9 +86,7 @@ async function expectSettled(page, activeId) {
   if (active.length !== 1) throw new Error(`expected one active panel, got ${dump}`);
   if (activeId && active[0].id !== activeId) throw new Error(`expected #${activeId} active, got ${dump}`);
   for (const p of state.panels) {
-    const ok = state.reduced
-      ? p.offset === 0 && p.opacity === (p.active ? '1' : '0')
-      : p.active ? p.offset === 0 : Math.abs(p.offset) === p.width;
+    const ok = p.offset === 0 && p.opacity === (p.active ? '1' : '0');
     if (!ok) throw new Error(`panel not at rest: ${dump}`);
   }
 }
