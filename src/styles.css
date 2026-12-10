@@ -1288,15 +1288,64 @@ header {
   white-space: nowrap;
 }
 
+/* A pill after the Now line that opens the project's live page.
+   18px line + 3px padding + 1px border = a 26px tap target. */
+.hero-now .hero-now-try {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 12.5px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-now .hero-now-try:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
+}
+
 /* The latest commits, under the Now line: smaller, and fading out
    row by row so they read as background to the line above. The fade
    steps the colour down to --color-ink-soft rather than lowering
    opacity, so even the last row keeps readable contrast. */
 .hero-activity {
+  position: relative;
   list-style: none;
   margin: 7px 0 0;
-  padding: 0;
+  padding: 0 0 0 14px;
   font-size: 12.5px;
+}
+
+/* A faint timeline down the left, fading out with the rows, and a
+   small ring on it for each commit. */
+.hero-activity::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: linear-gradient(color-mix(in srgb, var(--color-ink-soft) 45%, transparent), transparent);
+}
+
+.hero-activity li {
+  position: relative;
+}
+
+.hero-activity li::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1.5px var(--row-ink, var(--color-ink-soft));
 }
 
 .hero-activity li:nth-child(1) { --row-ink: color-mix(in srgb, var(--color-ink) 55%, var(--color-ink-soft)); }
@@ -1340,6 +1389,50 @@ header {
 
 .hero-now[hidden] {
   display: none;
+}
+
+/* "Learning": the DevOps path as a row of chips under the Now line. */
+.hero-learning {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 16px 0 0;
+  max-width: 520px;
+}
+
+.hero-learning-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-learning-steps li {
+  padding: 1px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 18px;
+}
+
+.hero-learning-steps .done {
+  color: var(--color-ink);
+}
+
+.hero-learning-steps .done::before {
+  content: "\2713  ";
+  content: "\2713  " / "";
+  color: var(--color-accent);
+}
+
+.hero-learning-steps [aria-current="step"] {
+  border-color: rgba(var(--color-accent-rgb), 0.5);
+  color: var(--color-accent);
 }
 
 .cta-primary, .cta-secondary {

@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=3f871f8a75">
+    <link rel="stylesheet" href="/styles.css?v=739fb5b269">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -155,6 +155,13 @@ def is_authorized(request, policies, entities, schema=None):
                         <p>"Same engine" is a claim, so CI checks it. On every push, a smoke test builds the static site, boots it under Node with Pyodide and cedar-wasm exactly as the page does, and walks the main flows: an allowed request, denials with the expected guardrails named, MFA step-up, an approval, prompt-injection flagging, SCIM deprovisioning, and audit tampering being caught.</p>
                         <p>It also runs Aegis's policy test suite, a file of requests and the outcome each must get, which the server's CI runs against <code>cedarpy</code>. Under WebAssembly it has to pass too.</p>
                         <p>It caught a real difference. Cedar returns the policies behind a decision as a set, and the native and WebAssembly builds iterate that set in different orders. Nothing was wrong with the decisions, but the reasons shown to the user came out in a different order, and an exact-match assertion failed. The fix was in Aegis, not the test: the evaluator now sorts reasons by where each policy appears in the policy file, so both builds explain a decision the same way.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="smaller-copy">
+                        <h2 id="smaller-copy">A smaller copy for the case study page</h2>
+                        <p>The <a href="/projects/aegis/">Aegis case study</a> has a &ldquo;Try the policy&rdquo; box: pick a person, an action and a resource, tick whether there&rsquo;s a reason, MFA and a manager&rsquo;s approval, and it answers Allowed, Denied, Step-up or Needs approval, with the rules that fired.</p>
+                        <p>It doesn&rsquo;t load Cedar. A case study page should open instantly, so the six rules are written out again as a short piece of plain JavaScript, with the same rule names and the same reasons the real API returns. Two copies of a policy can drift apart, so I checked this one against Aegis&rsquo;s own policy tests: of the 17 cases, the 15 that the box can express all give the same answer. The other two need a deactivated account or break-glass access, which the box doesn&rsquo;t offer.</p>
+                        <p>The order matters the same way it does in Aegis: any forbid wins and every one that fires is listed, then a missing MFA becomes a step-up, then a missing approval becomes &ldquo;needs approval&rdquo;, and only then is it allowed.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="costs">
