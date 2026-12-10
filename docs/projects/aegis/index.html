@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=d016e0d8a9">
+    <link rel="stylesheet" href="/styles.css?v=d8bbc6c6d4">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -159,6 +159,68 @@
                         </ul>
                     </section>
 
+                    <!-- Hidden until script.js wires it up (see POLICY TRY-IT). -->
+                    <section class="case-section policy-try" aria-labelledby="try-policy" hidden>
+                        <h2 id="try-policy">Try the policy</h2>
+                        <p>Pick who's asking, for what, and what they've done so far. The decision follows the same six rules Aegis runs in Cedar, with the same people and resources as the live demo, copied into a few lines of JavaScript for this page. The <a href="https://xeoul.github.io/aegis/" target="_blank" rel="noopener noreferrer">live demo</a> runs the real engine.</p>
+                        <div class="policy-try-box">
+                            <div class="policy-fields">
+                                <label class="policy-field">
+                                    <span>Who's asking</span>
+                                    <select id="policy-person">
+                                    <option value="Alice Chen" data-role="engineer" data-department="Engineering">Alice Chen, engineer</option>
+                                    <option value="Bob Martinez" data-role="sre" data-department="Engineering" selected>Bob Martinez, SRE</option>
+                                    <option value="Carol Singh" data-role="analyst" data-department="Finance">Carol Singh, analyst</option>
+                                    <option value="Dan Okafor" data-role="manager" data-department="Finance">Dan Okafor, manager</option>
+                                    <option value="Eve Johansson" data-role="security engineer" data-department="Security">Eve Johansson, security engineer</option>
+                                    <option value="Frank Lee" data-role="intern" data-department="Marketing">Frank Lee, intern</option>
+                                    <option value="Grace Kim" data-role="auditor" data-department="Compliance">Grace Kim, auditor</option>
+                                    <option value="Hank Patel" data-role="contractor" data-department="Engineering">Hank Patel, contractor</option>
+                                    <option value="Iris Novak" data-role="it admin" data-department="IT">Iris Novak, IT admin</option>
+                                    <option value="Maya Torres" data-role="manager" data-department="Engineering">Maya Torres, manager</option>
+                                    </select>
+                                </label>
+                                <label class="policy-field">
+                                    <span>Action</span>
+                                    <select id="policy-action">
+                                        <option value="read">read</option>
+                                        <option value="write">write</option>
+                                        <option value="delete">delete</option>
+                                        <option value="admin" selected>admin</option>
+                                    </select>
+                                </label>
+                                <label class="policy-field">
+                                    <span>Resource</span>
+                                    <select id="policy-resource">
+                                    <option value="company-wiki" data-level="public" data-owner="">company-wiki (public)</option>
+                                    <option value="marketing-assets" data-level="public" data-owner="Marketing">marketing-assets (public)</option>
+                                    <option value="staging-cluster" data-level="internal" data-owner="Engineering">staging-cluster (internal)</option>
+                                    <option value="analytics-dashboard" data-level="internal" data-owner="">analytics-dashboard (internal)</option>
+                                    <option value="ci-pipeline" data-level="internal" data-owner="Engineering">ci-pipeline (internal)</option>
+                                    <option value="prod-db" data-level="confidential" data-owner="Engineering">prod-db (confidential)</option>
+                                    <option value="customer-pii-db" data-level="confidential" data-owner="Engineering">customer-pii-db (confidential)</option>
+                                    <option value="payroll-system" data-level="confidential" data-owner="Finance">payroll-system (confidential)</option>
+                                    <option value="s3-data-lake" data-level="confidential" data-owner="Engineering">s3-data-lake (confidential)</option>
+                                    <option value="prod-k8s-cluster" data-level="restricted" data-owner="Engineering" selected>prod-k8s-cluster (restricted)</option>
+                                    <option value="kms-master-keys" data-level="restricted" data-owner="Security">kms-master-keys (restricted)</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <p class="policy-context"></p>
+                            <div class="policy-checks">
+                                <label><input type="checkbox" id="policy-reason" checked> Gave a business reason</label>
+                                <label><input type="checkbox" id="policy-mfa"> Signed in with MFA just now</label>
+                                <label><input type="checkbox" id="policy-approved"> A second person approved</label>
+                            </div>
+                            <output class="policy-result" for="policy-person policy-action policy-resource policy-reason policy-mfa policy-approved" aria-live="polite">
+                                <span class="policy-verdict"></span>
+                                <span class="policy-summary"></span>
+                                <ul class="policy-reasons"></ul>
+                            </output>
+                        </div>
+                    </section>
+
+
                     <section class="case-section" aria-labelledby="build">
                         <h2 id="build">How it's built</h2>
                         <p>A FastAPI service on SQLite through SQLAlchemy 2, with Pydantic v2 models and an APScheduler job that sweeps for expired grants and stale approvals every minute. Requests are parsed by Claude with structured outputs, so every reply validates against the policy schema; without an API key, a keyword parser takes over. Decisions come from Cedar, the policy language behind AWS Verified Permissions, with policies checked against a schema at startup. Sign-in is by JWT: Aegis can issue its own tokens for local use, or verify tokens from an external identity provider (Keycloak, Okta, Entra ID, Auth0) against its published keys, with the dashboard signing in through the authorization code flow and PKCE. An Auth0 tenant is set up entirely as code: one script creates the API, the dashboard's client, MFA, a login Action and the demo people through Auth0's Management API, and is safe to re-run.</p>
@@ -200,6 +262,6 @@
         </section>
     </main>
 
-    <script src="/script.js?v=931ff20626" defer></script>
+    <script src="/script.js?v=6c74fe7ac0" defer></script>
 </body>
 </html>

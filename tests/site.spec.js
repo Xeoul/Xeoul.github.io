@@ -17,6 +17,7 @@ test('home loads without errors and the hero becomes visible', async ({ page }) 
   await expect(page.locator('#home.panel.active')).toBeVisible();
   // The entrance animation ends fully opaque.
   await expect(page.locator('#home .hero-title')).toHaveCSS('opacity', '1', { timeout: 5000 });
+  await expect(page.locator('#home .hero-now')).toHaveCSS('opacity', '1', { timeout: 5000 });
   await expect(page.locator('.wave-canvas').first()).toBeAttached();
   expect(errors).toEqual([]);
 });

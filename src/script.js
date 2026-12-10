@@ -115,6 +115,107 @@ function holdBelowFold(box, items) {
     });
 }
 
+// POLICY TRY-IT (the Aegis case study)
+// The six rules in Aegis's policies/aegis.cedar, in the same order and
+// with the same reasons, and the role attributes from its
+// policies/attributes.json. As in Aegis, a matching rule always wins
+// over the baseline permit; a missing MFA sign-in asks for a step-up
+// and a missing approval waits for an approver, rather than denying.
+const policyTry = document.querySelector('.policy-try');
+if (policyTry) {
+    const ROLES = {
+        intern: [1, false, false],
+        contractor: [2, false, false],
+        analyst: [2, false, false],
+        engineer: [3, false, false],
+        manager: [3, false, false],
+        auditor: [3, false, true],
+        'senior engineer': [4, false, false],
+        sre: [4, true, false],
+        'security engineer': [4, true, true],
+        admin: [4, true, true],
+    };
+    const DEFAULT_ROLE = [1, false, false];
+    const LEVELS = ['public', 'internal', 'confidential', 'restricted'];
+    const MAX_HOURS = [72, 24, 8, 2];
+    const RULES = [
+        ['clearance', "The requester's role is not cleared for this resource's sensitivity level.",
+            r => r.clearance < r.level,
+            r => `Role '${r.role}' is cleared up to ${LEVELS[r.clearance - 1]}; '${r.resource}' is ${LEVELS[r.level - 1]}.`],
+        ['privileged-actions', 'delete and admin are privileged actions and require a privileged role.',
+            r => r.privilegedAction && !r.privileged,
+            r => `Role '${r.role}' may not perform '${r.action}'.`],
+        ['department-boundary', 'Confidential and restricted resources are limited to their owning department.',
+            r => r.level >= 3 && r.owner && r.owner !== r.department && !r.crossDepartment,
+            r => `'${r.resource}' belongs to ${r.owner}; requester is in ${r.department}.`],
+        ['justification-required', 'Restricted resources require a business justification.',
+            r => r.level >= 4 && !r.reason],
+        ['mfa-required', 'Restricted resources and break-glass need a recent multi-factor sign-in (step-up).',
+            r => r.level >= 4 && !r.mfa],
+        ['approval-required', 'Restricted resources and privileged actions need a second person to approve.',
+            r => (r.level >= 4 || r.privilegedAction) && !r.approved],
+    ];
+    const field = id => policyTry.querySelector(`#policy-${id}`);
+    const verdict = policyTry.querySelector('.policy-verdict');
+    const summary = policyTry.querySelector('.policy-summary');
+    const reasons = policyTry.querySelector('.policy-reasons');
+    const result = policyTry.querySelector('.policy-result');
+    const context = policyTry.querySelector('.policy-context');
+
+    function decide() {
+        const person = field('person').selectedOptions[0];
+        const resource = field('resource').selectedOptions[0];
+        const [clearance, privileged, crossDepartment] = ROLES[person.dataset.role] || DEFAULT_ROLE;
+        const level = LEVELS.indexOf(resource.dataset.level) + 1;
+        const r = {
+            role: person.dataset.role, department: person.dataset.department, clearance, privileged, crossDepartment,
+            resource: resource.value, owner: resource.dataset.owner, level,
+            action: field('action').value, privilegedAction: ['delete', 'admin'].includes(field('action').value),
+            reason: field('reason').checked, mfa: field('mfa').checked, approved: field('approved').checked,
+        };
+        const fired = RULES.filter(([, , when]) => when(r));
+        const ids = fired.map(([id]) => id);
+        const blocking = fired.filter(([id]) => id !== 'mfa-required' && id !== 'approval-required');
+        const hours = MAX_HOURS[level - 1];
+        let outcome, text, shown;
+        if (blocking.length) {
+            outcome = 'deny';
+            text = 'Denied. Every rule that blocked it:';
+            shown = blocking;
+        } else if (ids.includes('mfa-required')) {
+            outcome = 'hold';
+            text = ids.includes('approval-required')
+                ? 'Step up first: sign in again with MFA, then a second person approves.'
+                : 'Step up first: sign in again with MFA, then it goes through.';
+            shown = fired.filter(([id]) => id === 'mfa-required');
+        } else if (ids.includes('approval-required')) {
+            outcome = 'hold';
+            text = `Allowed once a second person approves, for up to ${hours} hours.`;
+            shown = fired;
+        } else {
+            outcome = 'allow';
+            text = `Allowed for up to ${hours} hours, then taken away again automatically.`;
+            shown = [];
+        }
+        result.dataset.outcome = outcome;
+        const roleName = r.role.replace(/\b(sre|it)\b/g, w => w.toUpperCase());
+        context.textContent = `${person.value} is ${/^([aeiou]|sre|it)/.test(r.role) ? 'an' : 'a'} ${roleName} in ${r.department}; ${r.resource} is ${LEVELS[level - 1]}${r.owner ? ` and belongs to ${r.owner}` : ' and shared company-wide'}.`;
+        verdict.textContent = { deny: 'Denied', hold: ids.includes('mfa-required') ? 'Step-up' : 'Needs approval', allow: 'Allowed' }[outcome];
+        summary.textContent = text;
+        reasons.replaceChildren(...shown.map(([id, why, , detail]) => {
+            const item = document.createElement('li');
+            const code = document.createElement('code');
+            code.textContent = id;
+            item.append(code, ` ${why}${detail ? ` ${detail(r)}` : ''}`);
+            return item;
+        }));
+    }
+
+    policyTry.addEventListener('change', decide);
+    decide();
+    policyTry.hidden = false;
+}
+
 const caseScroll = document.querySelector('.case-scroll');
 if (caseScroll) holdBelowFold(caseScroll, caseScroll.querySelectorAll('.case-section, .case-pager'));
 
@@ -1221,6 +1322,61 @@ projectCards.forEach(card => {
             const hash = `#projects/${card.dataset.slug}`;
             if (window.location.hash !== hash) history.replaceState(null, '', hash);
         });
+    });
+});
+
+// CARD TO CASE STUDY
+// The browser animates between pages on its own (see CARD TO CASE STUDY
+// in styles.css); this names the title and picture that should grow
+// from one page into the other. A case study names its own pair; Home
+// names the pair on the card for the page being opened (as it's left)
+// or the card in the hash (as it's shown again, coming back). Names are
+// set only for that one switch, since two elements sharing a name would
+// cancel it.
+const casePage = document.querySelector('.case-study');
+const CASE_PATH = /^\/(?:projects|writing)\/([^/]+)\/$/;
+
+function morphParts(slug) {
+    if (casePage) return { title: casePage.querySelector('.case-title'), media: casePage.querySelector('.case-preview') };
+    const card = projectCards.find(c => c.dataset.slug === slug);
+    return card ? { card, title: card.querySelector('.project-title'), media: card.querySelector('.project-preview') } : null;
+}
+
+function nameMorph(parts) {
+    if (!parts) return () => {};
+    if (parts.title) parts.title.style.viewTransitionName = 'morph-title';
+    if (parts.media) parts.media.style.viewTransitionName = 'morph-media';
+    return () => {
+        if (parts.title) parts.title.style.viewTransitionName = '';
+        if (parts.media) parts.media.style.viewTransitionName = '';
+    };
+}
+
+window.addEventListener('pageswap', (e) => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    const match = to && new URL(to).pathname.match(CASE_PATH);
+    const clear = nameMorph(casePage ? morphParts() : match && morphParts(match[1]));
+    // Kept on the page if it's cached for Back, so cleared on return.
+    window.addEventListener('pageshow', clear, { once: true });
+});
+
+window.addEventListener('pagereveal', (e) => {
+    if (!e.viewTransition) return;
+    let parts = null;
+    if (casePage) {
+        parts = morphParts();
+        document.documentElement.classList.add('morph-in');
+    } else {
+        const { panel, project } = parseHash();
+        parts = panel === 'projects' && project ? morphParts(project) : null;
+        if (parts) parts.card.classList.remove('below-fold');
+        if (parts) parts.card.classList.add('morph-target');
+    }
+    const clear = nameMorph(parts);
+    e.viewTransition.finished.finally(() => {
+        clear();
+        if (parts && parts.card) parts.card.classList.remove('morph-target');
     });
 });
 

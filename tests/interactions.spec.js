@@ -541,6 +541,50 @@ test.describe('project links, case studies and the contact card', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the morph names are only set for the switch itself', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/#projects/aegis');
+    await expectSettled(page, 'projects');
+    await page.locator('.project-card[data-slug="aegis"] .project-card-link').click();
+    await expect(page.locator('h1.case-title')).toHaveText('Aegis');
+    await page.goBack();
+    await expectSettled(page, 'projects');
+    // Left behind, a name would be shared with the next card opened and cancel that morph.
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('[style*="view-transition-name"]')]
+      .filter((el) => el.style.viewTransitionName).length)).toBe(0);
+    await expect(page.locator('.morph-target')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('the Aegis policy try-it decides like Aegis', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/projects/aegis/');
+    const box = page.locator('.policy-try');
+    await expect(box).toBeAttached();
+    await expect(box).not.toHaveAttribute('hidden');
+    const verdict = box.locator('.policy-verdict');
+    const rules = () => box.locator('.policy-reasons code').allTextContents();
+    // An SRE asking for admin on a restricted cluster: step up, then approval, then allowed for 2 hours.
+    await expect(verdict).toHaveText('Step-up');
+    expect(await rules()).toEqual(['mfa-required']);
+    await box.locator('#policy-mfa').check();
+    await expect(verdict).toHaveText('Needs approval');
+    await box.locator('#policy-approved').check();
+    await expect(verdict).toHaveText('Allowed');
+    await expect(box.locator('.policy-summary')).toContainText('2 hours');
+    expect(await rules()).toEqual([]);
+    // An intern is blocked by every guardrail that applies, approval or not.
+    await box.locator('#policy-person').selectOption('Frank Lee');
+    await expect(verdict).toHaveText('Denied');
+    expect(await rules()).toEqual(['clearance', 'privileged-actions', 'department-boundary']);
+    // Without a reason, restricted access is denied even for the SRE.
+    await box.locator('#policy-person').selectOption('Bob Martinez');
+    await box.locator('#policy-reason').uncheck();
+    await expect(verdict).toHaveText('Denied');
+    expect(await rules()).toEqual(['justification-required']);
+    expect(errors).toEqual([]);
+  });
+
   for (const [slug, back] of WRITE_UPS) test(`the ${slug} write-up loads cleanly, links back, and its code samples scroll instead of widening the page`, async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto(`/writing/${slug}/`);
