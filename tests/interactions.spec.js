@@ -3,7 +3,7 @@
 // failing or blocked browser APIs, reduced motion, and accessibility.
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
-const { GITHUB_FIXTURES, mockGitHub, watchErrors, navLink, panelOffsets, expectSettled } = require('./helpers');
+const { GITHUB_FIXTURES, GITHUB_SNAPSHOT, mockGitHub, watchErrors, navLink, panelOffsets, expectSettled } = require('./helpers');
 
 const PANELS = ['home', 'about', 'projects', 'contact'];
 const CASE_STUDIES = ['aegis', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'];
@@ -297,7 +297,7 @@ test.describe('GitHub data', () => {
   });
 
   for (const status of [403, 500]) {
-    test(`GitHub answering ${status} hides the GitHub sections cleanly`, async ({ page, isMobile }) => {
+    test(`GitHub answering ${status} with no snapshot hides the GitHub sections cleanly`, async ({ page, isMobile }) => {
       await mockGitHub(page, { status });
       const errors = watchErrors(page, { ignore: [/Failed to load resource/] });
       await page.goto('/');
@@ -309,6 +309,35 @@ test.describe('GitHub data', () => {
       expect(errors).toEqual([]);
     });
   }
+
+  test('when GitHub is rate-limited the lists come from the nightly snapshot', async ({ page, isMobile }) => {
+    const calls = await mockGitHub(page, { status: 403, snapshot: GITHUB_SNAPSHOT });
+    const errors = watchErrors(page, { ignore: [/Failed to load resource/] });
+    await page.goto('/');
+    const rows = page.locator('#home .hero-activity li');
+    await expect(rows.locator('.hero-activity-repo')).toHaveText(['aegis', 'Installous', 'side-project']);
+    await expect(rows.locator('.hero-activity-message')).toHaveText(['README: 188 tests', 'Add a fund button', 'First commit']);
+    if (!isMobile) {
+      await navLink(page, isMobile, 'projects').click();
+      await expect(page.locator('.repo-link .repo-name')).toHaveText(['side-project']);
+    }
+    // The API was tried first, and nothing from the snapshot was cached,
+    // so the next visit tries the API again.
+    expect(calls.count).toBeGreaterThan(0);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('github-')))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test('the shipped snapshot has the paths the page asks for', async () => {
+    const { responses } = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../docs/github.json'), 'utf8'));
+    const repos = responses['/users/Xeoul/repos?sort=pushed&per_page=30'];
+    expect(Array.isArray(repos) && repos.length).toBeTruthy();
+    expect(repos.map((r) => r.name)).not.toContain('Xeoul.github.io');
+    for (const [path, list] of Object.entries(responses)) {
+      expect(path).toMatch(/^\/(users\/Xeoul\/repos\?sort=pushed&per_page=30|repos\/Xeoul\/[^/]+\/commits\?per_page=10)$/);
+      expect(Array.isArray(list)).toBe(true);
+    }
+  });
 
   test('a fork, archived repo, featured project, excluded or stale repo is never listed', async ({ page, isMobile }) => {
     test.skip(isMobile, 'the list itself is desktop-only');
@@ -644,6 +673,22 @@ test.describe('project links, case studies and the contact card', () => {
     await expect(page).toHaveURL(back);
     await expect(page.locator(`a[href="/writing/${slug}/"]`).filter({ visible: true }).first()).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  for (const slug of CASE_STUDIES) test(`the ${slug} case study opens "How it's built" with a diagram that fits the screen`, async ({ page, isMobile }) => {
+    await page.goto(`/projects/${slug}/`);
+    const flow = page.locator('#build + .flow');
+    const steps = flow.locator('.flow-steps > li');
+    expect(await steps.count()).toBeGreaterThanOrEqual(3);
+    await expect(flow.locator('figcaption')).not.toBeEmpty();
+    // A row on a wide screen, a column on a phone, every box inside the article.
+    const boxes = await steps.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map(({ top, left, right }) => ({ top, left, right })));
+    const width = await page.locator('.case-scroll').evaluate((el) => el.clientWidth);
+    for (let i = 1; i < boxes.length; i++) {
+      if (isMobile) expect(boxes[i].top).toBeGreaterThan(boxes[i - 1].top);
+      else expect(boxes[i].left).toBeGreaterThan(boxes[i - 1].right);
+    }
+    expect(boxes.every((b) => b.right <= width + 1)).toBe(true);
   });
 
   for (const slug of CASE_STUDIES) {

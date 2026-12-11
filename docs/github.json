@@ -1,0 +1,531 @@
+{
+ "responses": {
+  "/users/Xeoul/repos?sort=pushed&per_page=30": [
+   {
+    "name": "Installous",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-10T21:20:02Z",
+    "html_url": "https://github.com/Xeoul/Installous",
+    "language": "TypeScript",
+    "stargazers_count": 0
+   },
+   {
+    "name": "aegis",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-09T04:15:26Z",
+    "html_url": "https://github.com/Xeoul/aegis",
+    "language": "Python",
+    "stargazers_count": 0
+   },
+   {
+    "name": "nagare",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-07T21:08:49Z",
+    "html_url": "https://github.com/Xeoul/nagare",
+    "language": "TypeScript",
+    "stargazers_count": 0
+   },
+   {
+    "name": "sous-chef",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-07T21:07:27Z",
+    "html_url": "https://github.com/Xeoul/sous-chef",
+    "language": "HTML",
+    "stargazers_count": 0
+   },
+   {
+    "name": "privacyblocker",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-07T21:07:14Z",
+    "html_url": "https://github.com/Xeoul/privacyblocker",
+    "language": "JavaScript",
+    "stargazers_count": 0
+   },
+   {
+    "name": "passkey-lab",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-11-29T04:09:24Z",
+    "html_url": "https://github.com/Xeoul/passkey-lab",
+    "language": "JavaScript",
+    "stargazers_count": 0
+   }
+  ],
+  "/repos/Xeoul/Installous/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/26434ecf07f167027d1d6f9551cd37c82e5d33c3",
+    "commit": {
+     "message": "Polish the README (#82)\n\n* Polish the README\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n* Give the README tables column headers\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:07:01Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/4da4e92e38026a856d377c7b70d203b3e746d1db",
+    "commit": {
+     "message": "Update npm dependencies within their version ranges (#80)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-01T10:56:09Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/468c07351855a53201be465455470a9fd57f3829",
+    "commit": {
+     "message": "Condor bot: 30% risk with 15% brake, 30-point wings (#79)\n\nBacktests and the Oct 14 replay show wider wings keep bad days smaller\n(Oct 29 cost 3.7k instead of 5.3k), so the bot can size up: about $850 a win.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-11-30T15:59:58Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/b7d94e290610556d737373d9c8e369890e4cf3f5",
+    "commit": {
+     "message": "Condor bot: size each condor at 20% of the account, with a drawdown brake (#78)\n\nReplaces the 1/3/6 martingale ladder: each condor is sized so a full loss\ncosts 20% of the account (10% while it's 25% or more below its high), so wins\ncompound. The card, order ticket, order log, history and notifications show the\nrisk instead of a level.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-11-28T20:50:41Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/e9b31e394c0e3fdc230b5d0afe2f6e8836c29064",
+    "commit": {
+     "message": "Condor card: say when the history was replayed under newer rules (#77)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-11-28T20:16:49Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/abfb846161da66d95ed04e1e896d8ff0a483d569",
+    "commit": {
+     "message": "Condor bot: 7-delta strikes and skip the day after a 1.5% move (#76)\n\nPushes the short strikes out to about 7 delta (about 1.5 standard deviations)\nand sits out the day after the index moves more than 1.5%. In a 10-year SPX\nbacktest (Black-Scholes off the VIX) trades win ~96%, vs ~93% for the 10-delta\nrules, and with options priced 15% cheaper the account never dips under its\nstarting cash.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-11-28T18:00:22Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/b5479d9f37073130070f16d865d4fc2ad5baf583",
+    "commit": {
+     "message": "Condor bot: 10-delta strikes with 15-point wings, and sit out wild markets (#75)\n\nThe even-money strikes sat so close to the money that the condor lost 20 of\nits last 27 trades. Short strikes now go at about 10 delta (about 1.3 standard\ndeviations out) with 15-point wings, and the bot skips days when the options\nprice the market above 25% volatility. A 5-year SPX backtest (Black-Scholes\noff the VIX) wins ~90% of trades vs ~60% for even money, and stays positive\nover the recent losing stretch.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-11-28T17:56:43Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/bef6b929ad7b01178bcb0ea8179c6c15ff962d72",
+    "commit": {
+     "message": "Update npm dependencies within their version ranges (#72)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-11-24T06:59:33Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/fbb8363ca90144e65ae6c525570299d6f1252b80",
+    "commit": {
+     "message": "Keep the payoff chart at its original size on wide screens (#65)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-22T22:01:41Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/1fcc35ee04f2cc486873004967660d90215d20c2",
+    "commit": {
+     "message": "Use the full desktop width instead of a 1152px centred column (#64)\n\nRaise the layout and nav cap from max-w-6xl to 1920px with wider side padding on large screens, and loosen the text/chart/settings caps that left gaps. Mobile and tablet layouts are unchanged.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-22T21:58:00Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/aegis/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/57b56dda6856f66691f62aca521130c0682edf2a",
+    "commit": {
+     "message": "README: 188 tests (#45)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-09T04:14:11Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/d7803ca74ff34ab29d96fe3b739e2ba7aef0a09e",
+    "commit": {
+     "message": "Live demo: sign in through Auth0, with MFA on step-up (#44)\n\n- Sign-in switch on the page: Built-in (stand-in issuer, switch people freely) or Auth0\n  (?idp=auth0): Aegis runs in oidc mode against the demo Auth0 tenant\n- Each person signs in at Auth0 in a pop-up (code flow + PKCE, prompt=login); callback.html\n  hands the code back; step-up asks Auth0 for MFA with acr_values\n- bridge.py: AEGIS_DEMO_OIDC switches to oidc mode; the page fetches the JWKS and passes it\n  in (Python in the browser can't open its own connections). Tokens are verified in full.\n- Demo clock can't skip ahead in Auth0 mode (Auth0 tokens use the real clock)\n- Test: the bridge in oidc mode with a local RSA key standing in for Auth0\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-08T23:42:16Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/b153e4f6d8e9a201581eda7787675b546f4e2368",
+    "commit": {
+     "message": "Auth0 as an identity provider, with MFA step-up (#43)\n\n* Auth0 as an identity provider, set up as code, with MFA step-up\n\n- scripts/auth0_setup.py: creates or updates the API (audience aegis-jit), the dashboard's\n  PKCE client, OTP MFA, sign-ups off, the post-login Action and (--demo-users) the demo people\n- deploy/auth0/post-login.js: adds the verified email claim; on acr_values=urn:aegis:acr:mfa\n  it requires MFA and records it under a namespaced amr claim\n- AEGIS_OIDC_AMR_CLAIM: read amr from another claim, since Auth0 reserves amr in access tokens\n- Dashboard: sends the audience, asks for acr_values on step-up, tolerates an issuer ending in /\n- /meta publishes the audience; docs for the Auth0 setup and step-up\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n* auth0_setup: don't print the demo credentials; mark bandit false positives\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-08T23:34:23Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/9f10c8835f2d0b9ee39a51145ce28e6f845a91de",
+    "commit": {
+     "message": "Polish the README (#42)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:06:56Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/498699ffeba19082e76de551b40a0b3ee2b2cff3",
+    "commit": {
+     "message": "Merge pull request #35 from Xeoul/claude/dependency-updates-2\n\nRaise five server dependency minimums from Dependabot",
+     "committer": {
+      "date": "2026-10-12T23:11:16Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/84982ae0c108a61f7c31e9f0e1c1ec9fc9c686bd",
+    "commit": {
+     "message": "Raise five server dependency minimums from Dependabot\n\nTakes Dependabot's #23-#27 together against current main (they were\nopened before 15 newer commits):\n\n- sqlalchemy >= 2.1.1\n- apscheduler >= 3.11.3, < 4\n- uvicorn[standard] >= 0.54.0\n- boto3 >= 1.43.103\n- pydantic[email] >= 2.13.5\n\nLocal run with the resolved versions (SQLAlchemy 2.1.4, APScheduler\n3.11.3, uvicorn 0.54.0, boto3 1.43.112, pydantic 2.14.1): ruff, ruff\nformat, mypy clean; pytest 186 passed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rd5aH3btFtGoKzvAKSCB7M",
+     "committer": {
+      "date": "2026-10-12T23:06:41Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/7545b91ce92ea3ac5f67c94df860968ef634b4e4",
+    "commit": {
+     "message": "Merge pull request #34 from Xeoul/claude/demo-gif\n\nAdd a demo tour GIF to the README; fix stray \"null\" in two demo views",
+     "committer": {
+      "date": "2026-10-03T21:16:20Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/6c8ce75bb472b9c51b5a9c147b8474e83d181a71",
+    "commit": {
+     "message": "Add a demo tour GIF to the README; fix stray \"null\" in two demo views\n\nThe README now opens with a 33-second tour of the live demo: a request,\nMFA step-up, approval, a denial with reasons, prompt-injection flagging,\ntruncation caught by a signed checkpoint, SCIM offboarding and a what-if\nquestion. Captured from the built site with Playwright and assembled with\nPillow (960 px, 784 KB).\n\nCapturing it showed a bug: Element.replaceChildren() inserts null as the\ntext \"null\" (unlike the page's h() helper, which skips it), so \"null\"\nappeared above the Active grants list for anyone who isn't an auditor, and\non the Identity provider tab before the first SCIM call.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
+     "committer": {
+      "date": "2026-10-03T21:03:48Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/ea99159437b78477e5074fd73fc10e14885db0b9",
+    "commit": {
+     "message": "Merge pull request #33 from Xeoul/claude/hardening\n\nAdd signed audit checkpoints and per-caller rate limits",
+     "committer": {
+      "date": "2026-10-03T21:03:36Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/7fa4c475256506b258ac8f313b33e20805ddccd3",
+    "commit": {
+     "message": "Fix intermittent empty amr from Keycloak in the oidc CI job\n\nKeycloak only puts an authentication method in amr while it's within the\nauthenticator's \"default.reference.maxAge\", which defaults to 0. Tokens\nissued in the same second as the second factor carried [\"pwd\", \"otp\"];\none second later amr was empty, so the restricted request was refused\nstep-up and the job failed at random. Set the max age to 10 hours (the\nlongest SSO session), and make the e2e redeem the code 2 s late so the\ntest can't pass by timing luck again. Reproduced locally: the old realm\nfails with the delay, the fixed one passes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
+     "committer": {
+      "date": "2026-10-03T21:00:43Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/nagare/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/d690084ab0e687e8d89a28b8cfefd1d41d4bb88f",
+    "commit": {
+     "message": "Polish the README (#75)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:07:07Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/50240d37e2a6542a31d34cb42496088dcb18196c",
+    "commit": {
+     "message": "Make Path the home page; the library moves to /library (#74)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-26T20:43:50Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/4617d609e66334c3d39ed2efae79ee4743601a7d",
+    "commit": {
+     "message": "Put Path before Library in the nav (#73)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-26T20:39:56Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/4631c1a4f9ad902c6a7c44216f27b1fcfa6120a5",
+    "commit": {
+     "message": "Teach each unit one step at a time, textbook style (#72)\n\nGoals, then one grammar point per step, kanji in groups of 4, words in groups of 6, then a review step with the check.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-26T20:29:38Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/ac02c1d575b7a00320234f5778c2220c265417d3",
+    "commit": {
+     "message": "Fix 222 wrong or misleading word meanings, a reading and kanji meaning noise (#71)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:55:10Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/0993d45061a8a61fcd2f7781d6015f4c5d79c4e2",
+    "commit": {
+     "message": "Proofread all grammar entries: fix three notes and an ambiguous quiz question (#70)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:44:58Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/fabad78d0afdf6d99a9bf79baadfd43ebe13da1d",
+    "commit": {
+     "message": "Path audit fixes: teaching order, word packs, ambiguity-free distractors, labels (#69)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:37:58Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/ee24ae3ea8b16a3ca96c0c701a8aa54cd4444fd9",
+    "commit": {
+     "message": "Path: simpler kanji/word sequencing, unit checks drawn from taught material, skip-ahead and test-out (#68)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:29:07Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/4de73f3e9bfe9491119f2782b060d53d8f0e7caa",
+    "commit": {
+     "message": "Turn Path into guided lessons: kana, units, in-app unit checks (#67)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:24:41Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/8452e726cc25f3454fb31e2b4173bd83a7c22008",
+    "commit": {
+     "message": "Make the selected quiz practice type obvious (#66)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T05:25:56Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/sous-chef/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/576c7c00f9ca951e401cc5de9d04aa16cc1f7d7a",
+    "commit": {
+     "message": "Polish the README (#7)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:07:17Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/ca1d60a9c1dd568e2a8062c2ec785552c73f33ea",
+    "commit": {
+     "message": "Merge pull request #6 from Xeoul/claude/recipe-app-shopping-list-90azon\n\nStreamline: tuck extra actions into ⋯ menus",
+     "committer": {
+      "date": "2026-10-15T20:46:44Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/20ac0e47ec5ce0cb7c8b66f442b7978d6c18a54f",
+    "commit": {
+     "message": "Streamline: tuck extra actions into ⋯ menus\n\nRecipes: Plan for me, What can I make?, Nutrition & cost, Start a new week\nand Back up or restore move from a row of chips and links into a ⋯ menu\nbeside New recipe. Shopping: the US/Metric switch, Nutrition & cost and\nClear checked move into a ⋯ menu beside Share; By recipe / Combined stays\nin view.\n\nThe menus close on a pick, a click elsewhere, Escape (returning focus) or\nTab, can be walked with the arrow keys, and are positioned against the\nwindow so the desktop sidebar can't clip them. Unit buttons keep the menu\nopen so the change is visible.\n\nTests open the menus before using these controls, and test-core.js gets\nchecks for the menus themselves.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JDfQYNdqdmJ7dpbgSD6f39",
+     "committer": {
+      "date": "2026-10-15T20:46:27Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/e3e4ab393e90626296bedf1a3532bd28b73148b9",
+    "commit": {
+     "message": "Merge pull request #5 from Xeoul/claude/recipe-app-shopping-list-90azon\n\nCalmer colours, especially in dark mode",
+     "committer": {
+      "date": "2026-10-15T20:36:45Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/f73860b770de5e50d492757caa1a5b1e96c6dd44",
+    "commit": {
+     "message": "Calmer colours, especially in dark mode\n\nDark mode used a bright mint as solid fills (buttons, the selected recipe,\nfilter chips), plus glows around the logo and ticked tiles. Filled buttons\nnow use a deeper, muted green with white text, accent text is a softer\nmint, and selected states use a light tint with a thin outline in place of\na solid fill. The glows, today's tinted card and the background wash are\ntoned down or removed. Light mode gets the same quieter selected states.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JDfQYNdqdmJ7dpbgSD6f39",
+     "committer": {
+      "date": "2026-10-15T20:36:31Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/4737cda3af0148ab83dd5441b08ac35437e5520d",
+    "commit": {
+     "message": "Merge pull request #4 from Xeoul/claude/recipe-app-shopping-list-90azon\n\nDesktop layout: one header bar, sidebar + main on every tab",
+     "committer": {
+      "date": "2026-10-15T19:22:56Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/70cbcd1e83e8d5de878e299e4f157ef34eef474a",
+    "commit": {
+     "message": "Desktop layout: one header bar, sidebar + main on every tab\n\nOn screens 1024px and wider the header and tabs share one full-width bar, and\neach tab splits into a sticky sidebar of controls and a main area: recipes in\ntwo columns (from 1280px), the shopping list flowing into two columns (three\nfrom 1440px), and Cook with the ingredients beside the directions. Phones\nkeep the single-column layout unchanged (the new wrappers are\ndisplay: contents below 1024px).\n\nAdds desktop layout checks to test-core.js and makes test-week's saved-data\nhelper retry briefly instead of reading once.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JDfQYNdqdmJ7dpbgSD6f39",
+     "committer": {
+      "date": "2026-10-15T19:22:40Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/52ed91070c100309281f7c7c8d779d0af62c8074",
+    "commit": {
+     "message": "Merge pull request #3 from Xeoul/claude/recipe-app-shopping-list-90azon\n\nFix shared ingredients ticking together; add a site icon",
+     "committer": {
+      "date": "2026-10-15T18:58:46Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/f76951dc1ee8fbd4f51e341a6c50fc16df2358be",
+    "commit": {
+     "message": "Fix shared ingredients ticking together; add a site icon\n\nTicking an ingredient that two recipes share (e.g. garlic in both) ticked it\nin both. Ticks are now kept per recipe, and a Combined row counts as ticked\nonce every recipe's part of it is. Ticks saved before the fix still show,\nand split apart the first time one is changed.\n\nThe GitHub Pages site is now built from artifact/sous-chef.html by\nbuild-pages.py, so it gets this fix and the newer app (saved recipes keep\nworking). It also gets a real icon in place of the browser's placeholder\nglobe: SVG favicon, PNG fallbacks, home-screen icon and a web manifest.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JDfQYNdqdmJ7dpbgSD6f39",
+     "committer": {
+      "date": "2026-10-15T18:58:31Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/sous-chef/commit/b3d9b4b678c66c47dd7c6ab5a6255156c14653b2",
+    "commit": {
+     "message": "Merge pull request #2 from Xeoul/claude/recipe-app-shopping-list-90azon\n\nAdd Sous Chef artifact source and browser tests",
+     "committer": {
+      "date": "2026-10-12T23:01:47Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/privacyblocker/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/c26fe2b01e4da0d44de551d654b46b6a0de3a556",
+    "commit": {
+     "message": "Polish the README (#6)\n\n* Polish the README\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n* Give the README tables column headers\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:07:12Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/fc6ebb9a57a38413fa068072349d456605303ed4",
+    "commit": {
+     "message": "Show autopilot PROFILE on screen and copy it via text selection (#5)\n\nOn Firefox for iOS the clipboard API produced percent-encoded text. The\nPROFILE is now shown in a read-only box so it can be checked, and the copy\nbutton selects that text and uses execCommand('copy'), falling back to the\nclipboard API.\n\n\nClaude-Session: https://claude.ai/code/session_01WSv5riBMPmcdybaabJqMem\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-09-27T06:40:40Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/d6c23e39a43c67c8e648c2879b6619105d3e8bcd",
+    "commit": {
+     "message": "Autopilot: send at most 8 requests per day (#4)\n\nA brand-new Gmail sending ~25 similar emails at once risks being flagged.\nThe first round now spreads over ~3 days (MAX_SENDS_PER_RUN to change).\n\n\nClaude-Session: https://claude.ai/code/session_01WSv5riBMPmcdybaabJqMem\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-09-27T06:20:31Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/537788c2b2723c953d8e123e6d66710b68b33a8d",
+    "commit": {
+     "message": "Add free email autopilot (GitHub Actions + Gmail) (#3)\n\n* Add free email autopilot (GitHub Actions + Gmail)\n\nDaily scheduled job that sends CCPA deletion/opt-out requests to ~25\nbrokers (contacts from the CA Data Broker Registry), opens confirmation\nlinks in the opt-out inbox, and emails a summary. The mailbox is the\nstate; logs print counts only. Off until AUTOPILOT_MODE=live; manual\nruns offer a preview mode. The web app gains a button to copy the\nPROFILE secret from the vault.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01WSv5riBMPmcdybaabJqMem\n\n* Ignore Python bytecode caches\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01WSv5riBMPmcdybaabJqMem\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-09-27T05:04:34Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/5bf864e07d4dbf585195e2233ff8d0cfdfb6ae1a",
+    "commit": {
+     "message": "Publish to GitHub Pages and make it installable on phones (#2)\n\nAdds a Pages deploy workflow (tests, then publishes only the app files),\na web app manifest and home-screen icons, and README setup notes.\n\n\nClaude-Session: https://claude.ai/code/session_01WSv5riBMPmcdybaabJqMem\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-09-26T06:35:55Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/af0a34059f1079fa2e85b4de80710b6ec6e1a961",
+    "commit": {
+     "message": "Add local-first data broker removal tracker (#1)\n\nEncrypted, browser-only app for California residents to get personal info\noff data brokers: DROP tracking, prioritized opt-out checklist for ~40\nbrokers, re-check reminders, CCPA request email generator, and encrypted\nbackups. CSP blocks all network requests from the page.\n\n\nClaude-Session: https://claude.ai/code/session_01WSv5riBMPmcdybaabJqMem\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-09-26T06:28:23Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/a071746d5bbb46910ef545e0a8c0580c70c2f70b",
+    "commit": {
+     "message": "Rename project from phoneblocker to privacyblocker",
+     "committer": {
+      "date": "2026-09-26T06:18:54Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/privacyblocker/commit/9b5c4fec41143d5dacf24c081a0e7e57ddabb81e",
+    "commit": {
+     "message": "Initial commit",
+     "committer": {
+      "date": "2026-09-26T06:07:39Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/passkey-lab/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/passkey-lab/commit/e86901da830fea8b294f20c1df8945e908c3b64c",
+    "commit": {
+     "message": "Step 3: real server checks passkeys, one-time challenges, session cookie\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads",
+     "committer": {
+      "date": "2026-11-29T04:09:23Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/passkey-lab/commit/eeec906bf2bfe7598be4b3d920874e3cceb021bd",
+    "commit": {
+     "message": "Update style.css",
+     "committer": {
+      "date": "2026-11-29T04:04:19Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/passkey-lab/commit/81af6938aca5031f389fa261922da5cfe0c01e63",
+    "commit": {
+     "message": "Passkey Lab step 2: sign up and sign in with a passkey\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads",
+     "committer": {
+      "date": "2026-11-29T03:59:45Z"
+     }
+    }
+   }
+  ]
+ }
+}

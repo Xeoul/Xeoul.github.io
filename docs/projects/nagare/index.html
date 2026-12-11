@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=739fb5b269">
+    <link rel="stylesheet" href="/styles.css?v=88c05fa8da">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -149,6 +149,15 @@
 
                     <section class="case-section" aria-labelledby="build">
                         <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Book</span> <span class="flow-note">EPUB through JSZip, PDF through pdf.js</span></li>
+                                <li><span class="flow-name">Words</span> <span class="flow-note">kuromoji.js splits the text</span></li>
+                                <li><span class="flow-name">Dictionary</span> <span class="flow-note">22,000 JMdict words with JLPT levels</span></li>
+                                <li><span class="flow-name">Your device</span> <span class="flow-note">library, progress and words in IndexedDB</span></li>
+                            </ol>
+                            <figcaption>From a book to a word lookup, all in the browser.</figcaption>
+                        </figure>
                         <p>Next.js and TypeScript, exported as a static site, so everything runs in the browser with no backend and no account. kuromoji.js splits text into words on the page. Lookups use a dictionary of about 22,000 common words built from JMdict, tagged with JLPT levels from an MIT-licensed word list; both files are generated ahead of time by Node scripts.</p>
                         <p>EPUBs are unzipped with JSZip, following the book's spine to get the chapters in order. PDFs are read with pdf.js, which only loads when a PDF is imported. The library, reading progress, word list and saved sentences live in IndexedDB. Read-aloud uses the browser's built-in Web Speech API with the device's Japanese voice, so there are no audio files to ship. A GitHub Actions workflow builds the site and publishes it to GitHub Pages.</p>
                     </section>
@@ -189,6 +198,6 @@
         </section>
     </main>
 
-    <script src="/script.js?v=65e2efc2d0" defer></script>
+    <script src="/script.js?v=f46200d27e" defer></script>
 </body>
 </html>

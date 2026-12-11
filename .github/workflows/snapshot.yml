@@ -1,0 +1,39 @@
+# Refreshes docs/github.json every night (see
+# scripts/snapshot-github.mjs): the copy of the GitHub data the Home page
+# falls back on when a visitor's own API requests are rate-limited.
+# Commits only when the data changed, so a quiet day adds no commit.
+name: GitHub snapshot
+
+on:
+  schedule:
+    - cron: '17 12 * * *'  # 4:17 AM Pacific (5:17 in summer)
+  workflow_dispatch:
+
+# Write access to push the refreshed file, and nothing else.
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Save the GitHub data
+        run: node scripts/snapshot-github.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit it if it changed
+        run: |
+          git diff --quiet -- docs/github.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/github.json
+          git commit -m 'Refresh the GitHub snapshot'
+          git push

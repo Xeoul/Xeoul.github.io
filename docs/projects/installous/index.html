@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=739fb5b269">
+    <link rel="stylesheet" href="/styles.css?v=88c05fa8da">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -148,6 +148,14 @@
 
                     <section class="case-section" aria-labelledby="build">
                         <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Browser</span> <span class="flow-note">SVG charts, live prices over one WebSocket</span></li>
+                                <li><span class="flow-name">API routes</span> <span class="flow-note">Next.js, on the server</span></li>
+                                <li><span class="flow-name">Data</span> <span class="flow-note">Yahoo Finance for markets, Claude for the advisor</span></li>
+                            </ol>
+                            <figcaption>Where a page gets its data.</figcaption>
+                        </figure>
                         <p>Next.js with the App Router and TypeScript, styled with Tailwind CSS. The charts are plain SVG drawn by the app's own code rather than a chart library, which keeps each page to about 180 to 190 KB of compressed JavaScript; the AI chat and its markdown renderer only load when used. Server-side API routes (stock, history, sparklines, picks, news, search, portfolio, watchlist, profile and chat) sit between the browser and the data. Market data comes from Yahoo Finance through yahoo-finance2 and needs no API key; the advisor uses the Anthropic SDK and streams its answer back. Live prices come from Yahoo's free streaming feed: the browser opens one shared WebSocket, decodes its protobuf messages itself, subscribes only to the tickers on screen, and reconnects with backoff, so it works in the static demo too.</p>
                         <p>Your watchlist, holdings and profile are saved to a local JSON file in a git-ignored folder, so positions never get committed.</p>
                     </section>
@@ -195,6 +203,6 @@
         </section>
     </main>
 
-    <script src="/script.js?v=65e2efc2d0" defer></script>
+    <script src="/script.js?v=f46200d27e" defer></script>
 </body>
 </html>
