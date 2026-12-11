@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by npm run build (see scripts/build.mjs) - edit the posts, not this file. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vincent Lam - Writing</title>
+    <link>https://xeoul.github.io/writing/</link>
+    <atom:link href="https://xeoul.github.io/writing/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>How I built things, what broke, and what I learned fixing it.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Homelab: what runs at home and what I build with</title>
+      <link>https://xeoul.github.io/writing/homelab/</link>
+      <guid>https://xeoul.github.io/writing/homelab/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Uses</category>
+      <description>What runs on my home NAS, the rules every container there follows, and the tools I build with. All of it costs nothing to run.</description>
+    </item>
+    <item>
+      <title>AI agent on a NAS</title>
+      <link>https://xeoul.github.io/writing/ai-agent-on-my-nas/</link>
+      <guid>https://xeoul.github.io/writing/ai-agent-on-my-nas/</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+      <category>Home lab</category>
+      <description>How I run Claude Code around the clock on my home NAS, reachable from my phone through Telegram, and the least-privilege choices that keep an AI agent with a shell from reaching anything it doesn't need.</description>
+    </item>
+    <item>
+      <title>Backing up my iPhone to my NAS over Wi-Fi</title>
+      <link>https://xeoul.github.io/writing/iphone-backup/</link>
+      <guid>https://xeoul.github.io/writing/iphone-backup/</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+      <category>Home lab</category>
+      <description>A containerized service on a home NAS that backs up an iPhone over Wi-Fi every Sunday night, with a direct-connection fallback when mDNS fails, and the problems I tracked down: a VPN route, Wi-Fi 7 MLO multicast, a permission crash loop and iOS refusing cellular backups.</description>
+    </item>
+    <item>
+      <title>Running a security service and its policy engine in the browser</title>
+      <link>https://xeoul.github.io/writing/cedar-in-the-browser/</link>
+      <guid>https://xeoul.github.io/writing/cedar-in-the-browser/</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+      <category>Aegis</category>
+      <description>How the Aegis live demo runs a FastAPI security service and the Cedar policy engine entirely in the browser with Pyodide and WebAssembly, and how CI proves its decisions match the server's.</description>
+    </item>
+  </channel>
+</rss>

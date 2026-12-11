@@ -12,8 +12,8 @@
 // VERSION, STYLES and SCRIPT are written by `npm run build` (see
 // scripts/build.mjs), so each build gets a fresh cache and the old one
 // is cleared out.
-const VERSION = '17ff3b35e5';
-const STYLES = '/styles.css?v=88c05fa8da';
+const VERSION = 'c9282456e4';
+const STYLES = '/styles.css?v=2279969049';
 const SCRIPT = '/script.js?v=f46200d27e';
 const CACHE = `portfolio-${VERSION}`;
 
@@ -26,6 +26,7 @@ const PRECACHE = [
     '/projects/nagare/',
     '/projects/privacy-blocker/',
     '/projects/sous-chef/',
+    '/writing/',
     '/writing/cedar-in-the-browser/',
     '/writing/iphone-backup/',
     '/writing/ai-agent-on-my-nas/',

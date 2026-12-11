@@ -675,6 +675,52 @@ test.describe('project links, case studies and the contact card', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the Writing page lists every post on Home, in order, and links to its feed', async ({ page, isMobile }) => {
+    const errors = watchErrors(page);
+    await page.goto('/');
+    await navLink(page, isMobile, 'projects').click();
+    const home = await page.locator('.writing-link').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    await page.locator('.writing-all').click();
+    await expect(page).toHaveURL(/\/writing\/$/);
+    const posts = page.locator('.post-link');
+    expect(await posts.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual(home);
+    await expect(page.locator('.case-kicker')).toHaveText(`Writing · ${home.length} posts`);
+    for (const post of await posts.all()) {
+      await expect(post.locator('.post-date')).toHaveText(/^[A-Z][a-z]{2} \d{4}$/);
+      await expect(post.locator('.post-summary')).not.toBeEmpty();
+      await expect(post.locator('.post-meta')).toHaveText(/ · \d+ min read$/);
+    }
+    // Nothing wider than the screen, at either size.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    await expect(page.locator('.feed-link')).toHaveAttribute('href', '/writing/feed.xml');
+    await posts.first().click();
+    await expect(page).toHaveURL(new RegExp(`${home[0]}$`));
+    expect(errors).toEqual([]);
+  });
+
+  test('the RSS feed is well-formed and has the same posts as the Writing page', async ({ page, request }) => {
+    const res = await request.get('/writing/feed.xml');
+    expect(res.status()).toBe(200);
+    const xml = await res.text();
+    await page.goto('/writing/');
+    const listed = await page.locator('.post-link').evaluateAll((els) => els.map((el) => ({
+      link: `https://xeoul.github.io${el.getAttribute('href')}`,
+      title: el.querySelector('.post-title').textContent,
+    })));
+    const feed = await page.evaluate((text) => {
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      if (doc.querySelector('parsererror')) return null;
+      return [...doc.querySelectorAll('item')].map((item) => ({
+        link: item.querySelector('link').textContent,
+        title: item.querySelector('title').textContent,
+        date: !Number.isNaN(Date.parse(item.querySelector('pubDate').textContent)),
+      }));
+    }, xml);
+    expect(feed).toEqual(listed.map((post) => ({ ...post, date: true })));
+    // The pages point feed readers at it.
+    await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', '/writing/feed.xml');
+  });
+
   for (const slug of CASE_STUDIES) test(`the ${slug} case study opens "How it's built" with a diagram that fits the screen`, async ({ page, isMobile }) => {
     await page.goto(`/projects/${slug}/`);
     const flow = page.locator('#build + .flow');
