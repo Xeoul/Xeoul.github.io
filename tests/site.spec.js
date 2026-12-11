@@ -41,7 +41,7 @@ test('every panel is reachable from the navigation', async ({ page, isMobile }) 
 });
 
 test('every local file the pages reference exists', async ({ page, request }) => {
-  const pages = ['/', '/404.html', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
+  const pages = ['/', '/404.html', '/writing/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
   for (const pagePath of pages) {
     await page.goto(pagePath);
     // Scripts, styles, images, and every same-site link (case studies,
@@ -60,7 +60,7 @@ test('every local file the pages reference exists', async ({ page, request }) =>
 });
 
 test('every page has one h1 and a link-preview image that sharing sites can show', async ({ page, request }) => {
-  const pages = ['/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
+  const pages = ['/', '/writing/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
   for (const path of pages) {
     await page.goto(path);
     await expect(page.locator('h1'), path).toHaveCount(1);
@@ -111,7 +111,7 @@ test('school projects are a plain list under the cards', async ({ page, isMobile
   await page.goto('/');
   await navLink(page, isMobile, 'projects').click();
   const school = page.locator('.school-list .project');
-  await expect(page.locator('.project-group-title')).toHaveText(['School projects', 'Writing']);
+  await expect(page.locator('.project-group-title')).toHaveText(['School projects', /^Writing\s+All writing/]);
   await expect(school).toHaveCount(2);
   await expect(school.first()).toHaveAttribute('data-slug', 'wemu');
   await expect(school.first().locator('.project-title')).toBeVisible();
