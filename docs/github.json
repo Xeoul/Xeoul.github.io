@@ -5,8 +5,17 @@
     "name": "Installous",
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-12-10T22:45:36Z",
+    "pushed_at": "2026-12-12T05:47:28Z",
     "html_url": "https://github.com/Xeoul/Installous",
+    "language": "TypeScript",
+    "stargazers_count": 0
+   },
+   {
+    "name": "nagare",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-12T01:13:53Z",
+    "html_url": "https://github.com/Xeoul/nagare",
     "language": "TypeScript",
     "stargazers_count": 0
    },
@@ -17,15 +26,6 @@
     "pushed_at": "2026-12-09T04:15:26Z",
     "html_url": "https://github.com/Xeoul/aegis",
     "language": "Python",
-    "stargazers_count": 0
-   },
-   {
-    "name": "nagare",
-    "fork": false,
-    "archived": false,
-    "pushed_at": "2026-12-07T21:08:49Z",
-    "html_url": "https://github.com/Xeoul/nagare",
-    "language": "TypeScript",
     "stargazers_count": 0
    },
    {
@@ -148,98 +148,6 @@
     }
    }
   ],
-  "/repos/Xeoul/aegis/commits?per_page=10": [
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/57b56dda6856f66691f62aca521130c0682edf2a",
-    "commit": {
-     "message": "README: 188 tests (#45)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-09T04:14:11Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/d7803ca74ff34ab29d96fe3b739e2ba7aef0a09e",
-    "commit": {
-     "message": "Live demo: sign in through Auth0, with MFA on step-up (#44)\n\n- Sign-in switch on the page: Built-in (stand-in issuer, switch people freely) or Auth0\n  (?idp=auth0): Aegis runs in oidc mode against the demo Auth0 tenant\n- Each person signs in at Auth0 in a pop-up (code flow + PKCE, prompt=login); callback.html\n  hands the code back; step-up asks Auth0 for MFA with acr_values\n- bridge.py: AEGIS_DEMO_OIDC switches to oidc mode; the page fetches the JWKS and passes it\n  in (Python in the browser can't open its own connections). Tokens are verified in full.\n- Demo clock can't skip ahead in Auth0 mode (Auth0 tokens use the real clock)\n- Test: the bridge in oidc mode with a local RSA key standing in for Auth0\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-08T23:42:16Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/b153e4f6d8e9a201581eda7787675b546f4e2368",
-    "commit": {
-     "message": "Auth0 as an identity provider, with MFA step-up (#43)\n\n* Auth0 as an identity provider, set up as code, with MFA step-up\n\n- scripts/auth0_setup.py: creates or updates the API (audience aegis-jit), the dashboard's\n  PKCE client, OTP MFA, sign-ups off, the post-login Action and (--demo-users) the demo people\n- deploy/auth0/post-login.js: adds the verified email claim; on acr_values=urn:aegis:acr:mfa\n  it requires MFA and records it under a namespaced amr claim\n- AEGIS_OIDC_AMR_CLAIM: read amr from another claim, since Auth0 reserves amr in access tokens\n- Dashboard: sends the audience, asks for acr_values on step-up, tolerates an issuer ending in /\n- /meta publishes the audience; docs for the Auth0 setup and step-up\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n* auth0_setup: don't print the demo credentials; mark bandit false positives\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-08T23:34:23Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/9f10c8835f2d0b9ee39a51145ce28e6f845a91de",
-    "commit": {
-     "message": "Polish the README (#42)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-07T21:06:56Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/498699ffeba19082e76de551b40a0b3ee2b2cff3",
-    "commit": {
-     "message": "Merge pull request #35 from Xeoul/claude/dependency-updates-2\n\nRaise five server dependency minimums from Dependabot",
-     "committer": {
-      "date": "2026-10-12T23:11:16Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/84982ae0c108a61f7c31e9f0e1c1ec9fc9c686bd",
-    "commit": {
-     "message": "Raise five server dependency minimums from Dependabot\n\nTakes Dependabot's #23-#27 together against current main (they were\nopened before 15 newer commits):\n\n- sqlalchemy >= 2.1.1\n- apscheduler >= 3.11.3, < 4\n- uvicorn[standard] >= 0.54.0\n- boto3 >= 1.43.103\n- pydantic[email] >= 2.13.5\n\nLocal run with the resolved versions (SQLAlchemy 2.1.4, APScheduler\n3.11.3, uvicorn 0.54.0, boto3 1.43.112, pydantic 2.14.1): ruff, ruff\nformat, mypy clean; pytest 186 passed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rd5aH3btFtGoKzvAKSCB7M",
-     "committer": {
-      "date": "2026-10-12T23:06:41Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/7545b91ce92ea3ac5f67c94df860968ef634b4e4",
-    "commit": {
-     "message": "Merge pull request #34 from Xeoul/claude/demo-gif\n\nAdd a demo tour GIF to the README; fix stray \"null\" in two demo views",
-     "committer": {
-      "date": "2026-10-03T21:16:20Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/6c8ce75bb472b9c51b5a9c147b8474e83d181a71",
-    "commit": {
-     "message": "Add a demo tour GIF to the README; fix stray \"null\" in two demo views\n\nThe README now opens with a 33-second tour of the live demo: a request,\nMFA step-up, approval, a denial with reasons, prompt-injection flagging,\ntruncation caught by a signed checkpoint, SCIM offboarding and a what-if\nquestion. Captured from the built site with Playwright and assembled with\nPillow (960 px, 784 KB).\n\nCapturing it showed a bug: Element.replaceChildren() inserts null as the\ntext \"null\" (unlike the page's h() helper, which skips it), so \"null\"\nappeared above the Active grants list for anyone who isn't an auditor, and\non the Identity provider tab before the first SCIM call.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
-     "committer": {
-      "date": "2026-10-03T21:03:48Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/ea99159437b78477e5074fd73fc10e14885db0b9",
-    "commit": {
-     "message": "Merge pull request #33 from Xeoul/claude/hardening\n\nAdd signed audit checkpoints and per-caller rate limits",
-     "committer": {
-      "date": "2026-10-03T21:03:36Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/7fa4c475256506b258ac8f313b33e20805ddccd3",
-    "commit": {
-     "message": "Fix intermittent empty amr from Keycloak in the oidc CI job\n\nKeycloak only puts an authentication method in amr while it's within the\nauthenticator's \"default.reference.maxAge\", which defaults to 0. Tokens\nissued in the same second as the second factor carried [\"pwd\", \"otp\"];\none second later amr was empty, so the restricted request was refused\nstep-up and the job failed at random. Set the max age to 10 hours (the\nlongest SSO session), and make the e2e redeem the code 2 s late so the\ntest can't pass by timing luck again. Reproduced locally: the old realm\nfails with the delay, the fixed one passes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
-     "committer": {
-      "date": "2026-10-03T21:00:43Z"
-     }
-    }
-   }
-  ],
   "/repos/Xeoul/nagare/commits?per_page=10": [
    {
     "html_url": "https://github.com/Xeoul/nagare/commit/d690084ab0e687e8d89a28b8cfefd1d41d4bb88f",
@@ -328,6 +236,98 @@
      "message": "Make the selected quiz practice type obvious (#66)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
      "committer": {
       "date": "2026-10-23T05:25:56Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/aegis/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/57b56dda6856f66691f62aca521130c0682edf2a",
+    "commit": {
+     "message": "README: 188 tests (#45)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-09T04:14:11Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/d7803ca74ff34ab29d96fe3b739e2ba7aef0a09e",
+    "commit": {
+     "message": "Live demo: sign in through Auth0, with MFA on step-up (#44)\n\n- Sign-in switch on the page: Built-in (stand-in issuer, switch people freely) or Auth0\n  (?idp=auth0): Aegis runs in oidc mode against the demo Auth0 tenant\n- Each person signs in at Auth0 in a pop-up (code flow + PKCE, prompt=login); callback.html\n  hands the code back; step-up asks Auth0 for MFA with acr_values\n- bridge.py: AEGIS_DEMO_OIDC switches to oidc mode; the page fetches the JWKS and passes it\n  in (Python in the browser can't open its own connections). Tokens are verified in full.\n- Demo clock can't skip ahead in Auth0 mode (Auth0 tokens use the real clock)\n- Test: the bridge in oidc mode with a local RSA key standing in for Auth0\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-08T23:42:16Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/b153e4f6d8e9a201581eda7787675b546f4e2368",
+    "commit": {
+     "message": "Auth0 as an identity provider, with MFA step-up (#43)\n\n* Auth0 as an identity provider, set up as code, with MFA step-up\n\n- scripts/auth0_setup.py: creates or updates the API (audience aegis-jit), the dashboard's\n  PKCE client, OTP MFA, sign-ups off, the post-login Action and (--demo-users) the demo people\n- deploy/auth0/post-login.js: adds the verified email claim; on acr_values=urn:aegis:acr:mfa\n  it requires MFA and records it under a namespaced amr claim\n- AEGIS_OIDC_AMR_CLAIM: read amr from another claim, since Auth0 reserves amr in access tokens\n- Dashboard: sends the audience, asks for acr_values on step-up, tolerates an issuer ending in /\n- /meta publishes the audience; docs for the Auth0 setup and step-up\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n* auth0_setup: don't print the demo credentials; mark bandit false positives\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-08T23:34:23Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/9f10c8835f2d0b9ee39a51145ce28e6f845a91de",
+    "commit": {
+     "message": "Polish the README (#42)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:06:56Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/498699ffeba19082e76de551b40a0b3ee2b2cff3",
+    "commit": {
+     "message": "Merge pull request #35 from Xeoul/claude/dependency-updates-2\n\nRaise five server dependency minimums from Dependabot",
+     "committer": {
+      "date": "2026-10-12T23:11:16Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/84982ae0c108a61f7c31e9f0e1c1ec9fc9c686bd",
+    "commit": {
+     "message": "Raise five server dependency minimums from Dependabot\n\nTakes Dependabot's #23-#27 together against current main (they were\nopened before 15 newer commits):\n\n- sqlalchemy >= 2.1.1\n- apscheduler >= 3.11.3, < 4\n- uvicorn[standard] >= 0.54.0\n- boto3 >= 1.43.103\n- pydantic[email] >= 2.13.5\n\nLocal run with the resolved versions (SQLAlchemy 2.1.4, APScheduler\n3.11.3, uvicorn 0.54.0, boto3 1.43.112, pydantic 2.14.1): ruff, ruff\nformat, mypy clean; pytest 186 passed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rd5aH3btFtGoKzvAKSCB7M",
+     "committer": {
+      "date": "2026-10-12T23:06:41Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/7545b91ce92ea3ac5f67c94df860968ef634b4e4",
+    "commit": {
+     "message": "Merge pull request #34 from Xeoul/claude/demo-gif\n\nAdd a demo tour GIF to the README; fix stray \"null\" in two demo views",
+     "committer": {
+      "date": "2026-10-03T21:16:20Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/6c8ce75bb472b9c51b5a9c147b8474e83d181a71",
+    "commit": {
+     "message": "Add a demo tour GIF to the README; fix stray \"null\" in two demo views\n\nThe README now opens with a 33-second tour of the live demo: a request,\nMFA step-up, approval, a denial with reasons, prompt-injection flagging,\ntruncation caught by a signed checkpoint, SCIM offboarding and a what-if\nquestion. Captured from the built site with Playwright and assembled with\nPillow (960 px, 784 KB).\n\nCapturing it showed a bug: Element.replaceChildren() inserts null as the\ntext \"null\" (unlike the page's h() helper, which skips it), so \"null\"\nappeared above the Active grants list for anyone who isn't an auditor, and\non the Identity provider tab before the first SCIM call.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
+     "committer": {
+      "date": "2026-10-03T21:03:48Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/ea99159437b78477e5074fd73fc10e14885db0b9",
+    "commit": {
+     "message": "Merge pull request #33 from Xeoul/claude/hardening\n\nAdd signed audit checkpoints and per-caller rate limits",
+     "committer": {
+      "date": "2026-10-03T21:03:36Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/aegis/commit/7fa4c475256506b258ac8f313b33e20805ddccd3",
+    "commit": {
+     "message": "Fix intermittent empty amr from Keycloak in the oidc CI job\n\nKeycloak only puts an authentication method in amr while it's within the\nauthenticator's \"default.reference.maxAge\", which defaults to 0. Tokens\nissued in the same second as the second factor carried [\"pwd\", \"otp\"];\none second later amr was empty, so the restricted request was refused\nstep-up and the job failed at random. Set the max age to 10 hours (the\nlongest SSO session), and make the e2e redeem the code 2 s late so the\ntest can't pass by timing luck again. Reproduced locally: the old realm\nfails with the delay, the fixed one passes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
+     "committer": {
+      "date": "2026-10-03T21:00:43Z"
      }
     }
    }
