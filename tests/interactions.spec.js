@@ -380,7 +380,7 @@ test.describe('GitHub data', () => {
     // Registered last, so it answers before mockGitHub's route.
     await page.route('https://api.github.com/**', (route) => route.fulfill({
       status: 200, contentType: 'application/json',
-      body: JSON.stringify([...GITHUB_FIXTURES.repos, { name: 'passkey-lab', fork: false, archived: false, html_url: 'https://github.com/Xeoul/passkey-lab', language: 'TypeScript', stargazers_count: 0, pushed_at: pushed }]),
+      body: JSON.stringify([...GITHUB_FIXTURES.repos, { name: 'Kumo', fork: false, archived: false, html_url: 'https://github.com/Xeoul/Kumo', language: 'TypeScript', stargazers_count: 0, pushed_at: pushed }]),
     }));
     await page.goto('/');
     await expect(page.locator('#home .hero-now-date')).toHaveText('· updated 3 days ago');
