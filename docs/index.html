@@ -199,7 +199,7 @@
                         <li class="done"><span class="visually-hidden">Done: </span>Git</li>
                         <li aria-current="step"><span class="visually-hidden">Now: </span>Bash</li>
                         <li>Docker</li>
-                        <li>CI/CD</li>
+                        <li class="done"><span class="visually-hidden">Done: </span>CI/CD</li>
                         <li>Terraform</li>
                     </ol>
                 </div>
@@ -331,6 +331,34 @@
                             </div>
                         </div>
                         <img class="project-preview" src="images/projects/aegis.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aegis demo: an SRE's request for admin on the production Kubernetes cluster, allowed by policy, cut from 6 hours to 2, and waiting for a second approver">
+                    </article>
+                    <article class="project project-card project-featured reveal" style="--i:2" data-slug="kumo">
+                        <div class="project-text">
+                            <p class="project-eyebrow">DevOps &middot; AI agent</p>
+                            <h3 class="project-title"><a class="project-card-link" href="projects/kumo/">Kumo</a></h3>
+                            <p class="project-tagline">An AI agent on my NAS, with its own CI/CD and status page</p>
+                            <p class="project-description">Claude Code runs around the clock in a locked-down Docker container on my home NAS, and I drive it from my phone over Telegram or a passkey-protected web chat. Every change it makes ships as a pull request: GitHub Actions runs only the test suites the change can affect, and a deploy script tests again, backs up, installs and rolls itself back if the bot doesn't come back. A status page tracks each change from opened to live, alongside the NAS's health and my Claude usage.</p>
+                            <ul class="project-stats" aria-label="Kumo at a glance">
+                                <li><strong>~10 min</strong> PR to live</li>
+                                <li><strong>Path-filtered</strong> CI</li>
+                                <li><strong>Auto</strong> rollback</li>
+                                <li><strong>Passkey</strong> sign-in</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">Bun</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">GitHub Actions</span>
+                                <span class="tech-tag">WebAuthn</span>
+                                <span class="tech-tag">Telegram Bot API</span>
+                                <span class="tech-tag">Claude Code</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="projects/kumo/">Case study <span aria-hidden="true">&rarr;</span></a>
+                                <a href="writing/ai-agent-on-my-nas/">Write-up <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </div>
+                        <img class="project-preview" src="images/projects/kumo.webp" width="800" height="500" loading="lazy" decoding="async" alt="Kumo's status page: recent pull requests shown as opened, checks, merged and live, with each test suite's time, next to the NAS's CPU, memory and running processes">
                     </article>
                     <div class="project-bento">
                         <article class="project project-card project-large reveal" style="--i:2" data-repo="Installous" data-slug="installous">

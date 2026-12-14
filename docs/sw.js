@@ -22,6 +22,7 @@ const CACHE = `portfolio-${VERSION}`;
 const PRECACHE = [
     '/',
     '/projects/aegis/',
+    '/projects/kumo/',
     '/projects/installous/',
     '/projects/nagare/',
     '/projects/privacy-blocker/',
