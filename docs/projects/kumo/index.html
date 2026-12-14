@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="How Kumo works: Claude Code in a locked-down container on my home NAS, driven from my phone, with its own CI/CD pipeline, self-rolling-back deploys and a passkey-protected status page.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://xeoul.github.io/projects/kumo/">
+    <meta property="og:title" content="Kumo case study - Vincent Lam">
+    <meta property="og:description" content="How Kumo works: Claude Code in a locked-down container on my home NAS, driven from my phone, with its own CI/CD pipeline, self-rolling-back deploys and a passkey-protected status page.">
+    <meta property="og:image" content="https://xeoul.github.io/images/og/kumo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kumo case study: an AI agent on my NAS, with its own CI/CD and status page">
+    <meta property="og:site_name" content="Vincent Lam">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="Vincent Lam">
+    <link rel="canonical" href="https://xeoul.github.io/projects/kumo/">
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta name="color-scheme" content="light dark">
+    <title>Kumo case study - Vincent Lam</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Vincent Lam">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/styles.css?v=2279969049">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <a href="/#home" class="header-title nav-link">
+            <span class="header-name">@Xeoul</span>
+        </a>
+        <nav class="in-menu" aria-label="Primary">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <a href="/#home" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+                Home
+            </a>
+            <a href="/#about" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+                About
+            </a>
+            <a href="/#projects" class="nav-link active" aria-current="page">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg>
+                Projects
+            </a>
+            <a href="/#contact" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                Contact
+            </a>
+        </nav>
+
+        <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg aria-hidden="true" focusable="false" class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"/>
+                <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+            </svg>
+            <svg aria-hidden="true" focusable="false" class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.7 14.9A8.6 8.6 0 0 1 9.1 3.3a8.6 8.6 0 1 0 11.6 11.6Z"/>
+            </svg>
+        </button>
+
+        <a href="https://github.com/Xeoul" target="_blank" rel="noopener noreferrer" class="github-icon" aria-label="GitHub profile">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+        </a>
+    </header>
+
+    <nav class="tab-bar" aria-label="Primary">
+        <a href="/#home" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="/#about" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+            <span>About</span>
+        </a>
+        <a href="/#projects" class="nav-link tab-link active" aria-current="page">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg>
+            <span>Projects</span>
+        </a>
+        <a href="/#contact" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <main class="view" id="main">
+        <!-- A case study is one long panel: it scrolls inside .case-scroll
+             while the dot grid and wave stay put behind it. -->
+        <section id="case" class="panel case-panel active">
+            <div class="case-scroll">
+                <article class="case-study">
+                    <a class="case-back" href="/#projects/kumo"><span aria-hidden="true">&larr;</span> All projects</a>
+
+                    <div class="case-intro">
+                        <p class="case-kicker">Case study &middot; Personal project</p>
+                        <h1 class="section-title case-title" tabindex="-1">Kumo</h1>
+                        <p class="case-lede">Claude Code running around the clock in a locked-down container on my home NAS, which I drive from my phone. It ships its own changes through tests, a deploy that can roll itself back, and a status page that tracks every change until it's live.</p>
+                        <dl class="case-meta">
+                            <div>
+                                <dt>Stack</dt>
+                                <dd>TypeScript, Bun, Docker, GitHub Actions, WebAuthn, Telegram Bot API, Claude Code</dd>
+                            </div>
+                            <div>
+                                <dt>Links</dt>
+                                <dd class="case-links">
+                                <a href="/writing/ai-agent-on-my-nas/">Full write-up <span aria-hidden="true">&rarr;</span></a>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <img class="case-preview" src="/images/projects/kumo.webp" width="800" height="500" decoding="async" alt="Kumo's status page: Claude usage for the session and week, recent pull requests shown as opened, checks, merged and live with each test suite's time, and the NAS's CPU, memory and running processes">
+
+                    <section class="case-section" aria-labelledby="problem">
+                        <h2 id="problem">The problem</h2>
+                        <p>I wanted a coding agent on call from my phone without leaving a laptop on. An agent that can run shell commands is a privileged identity, though, and once it changes its own code it needs the same guard rails as any production service: tests before anything ships, a way back when a change breaks, and a clear view of what's running.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="features">
+                        <h2 id="features">What it does</h2>
+                        <ul>
+                            <li><strong>An agent in my pocket:</strong> I message it on Telegram, or in a web chat on its status page, and it works on my repos and replies there. Every tool call it makes can be streamed to the chat as it happens, like an audit log.</li>
+                            <li><strong>Approvals from my phone:</strong> permission prompts arrive as Allow and Deny buttons, and deleting data always asks.</li>
+                            <li><strong>Changes ship through a pipeline:</strong> each change is a pull request with automated checks. Once I approve, it's merged, deployed to the NAS and restarted without dropping messages.</li>
+                            <li><strong>A status page:</strong> every recent pull request shown as opened, checks, merged and live, with each test suite's time and the median time to live, plus the NAS's CPU, memory and disk and my Claude usage.</li>
+                            <li><strong>It looks after itself:</strong> a watchdog alerts me when something stays wrong, backups run weekly, and a nightly job fixes failed CI runs across my repos through pull requests.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="build">
+                        <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Pull request</span> <span class="flow-note">a branch per change</span></li>
+                                <li><span class="flow-name">Checks</span> <span class="flow-note">GitHub Actions runs only the affected suites</span></li>
+                                <li><span class="flow-name">Merge</span> <span class="flow-note">squash-merged once checks pass</span></li>
+                                <li><span class="flow-name">Deploy</span> <span class="flow-note">tested again, backed up, installed</span></li>
+                                <li><span class="flow-name">Live</span> <span class="flow-note">a safe restart, tracked on the status page</span></li>
+                            </ol>
+                            <figcaption>How a change gets from a pull request to running on the NAS.</figcaption>
+                        </figure>
+                        <p>Claude Code runs in a Docker container on the NAS, kept alive by a start script in a tmux session that relaunches it and resumes the conversation if it exits. Everything around it is TypeScript on Bun: the Telegram live feed, the slash commands, the deploy and maintenance scripts, and the status page server.</p>
+                        <p>The GitHub Actions workflow starts with a job that reads the pull request's file list with a path filter, so only the affected suites run. A concurrency group cancels runs that a newer push has made outdated, and every job has a timeout. The status page builds its pipeline view from the GitHub CLI, and counts a change as live at the first start of the bot after the merge.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="decisions">
+                        <h2 id="decisions">Key decisions</h2>
+                        <h3>Least privilege for the container</h3>
+                        <p>It runs as an ordinary user with <code>no-new-privileges</code> and a 2 GB memory cap. Nothing from the NAS is mounted, not even the Docker socket: its only volume is its own home folder. Untrusted scripts run in a separate sandbox container with no network.</p>
+                        <h3>Deploys that can undo themselves</h3>
+                        <p>The deploy script refuses if a file it would replace was edited by hand on the NAS, and runs the tests on the new code before touching anything. It backs up what it replaces, installs and syntax-checks it, then restarts the bot and waits for it to report in. If it doesn't, the backup goes back. It never touches data, secrets or anything outside the bot's own folders.</p>
+                        <h3>Restarts that don't drop work</h3>
+                        <p>A restart waits until no message is waiting for an answer, and leaves a note so the new session picks up the task it was in the middle of.</p>
+                        <h3>Passkeys for the status page</h3>
+                        <p>The status page and its chat are served over HTTPS behind a login: a passkey (WebAuthn, so Face ID on my phone) or a long key that only grants viewing. Every new sign-in is announced in my chat, and the server only listens on localhost until it's set to do otherwise.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="limits">
+                        <h2 id="limits">Current limits</h2>
+                        <p>It shares my Claude Pro allowance, so heavy days can hit the usage limit and it pauses until it resets. The repo token it holds can push to all my repositories, so the safety net is that everything is committed and reviewable, not that mistakes are impossible. The Telegram plugin it relies on is a research preview, and the code is in a private repo.</p>
+                    </section>
+
+                    <nav class="case-pager" aria-label="More case studies">
+                        <a href="/projects/aegis/" rel="prev"><span class="case-pager-label"><span aria-hidden="true">&larr;</span> Previous</span>Aegis</a>
+                        <a href="/projects/installous/" rel="next"><span class="case-pager-label">Next <span aria-hidden="true">&rarr;</span></span>Installous</a>
+                    </nav>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js?v=f46200d27e" defer></script>
+</body>
+</html>
