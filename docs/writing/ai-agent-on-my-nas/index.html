@@ -198,6 +198,29 @@ services:
                         </ul>
                     </section>
 
+                    <section class="case-section" aria-labelledby="pipeline">
+                        <h2 id="pipeline">Shipping changes: tests, deploys and a status page</h2>
+                        <p>Kumo's code lives in a GitHub repo, and the agent changes it the way a team would: on a branch, through a pull request, and only onto the NAS once the tests pass. I approve each change from my phone by replying "ship".</p>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Pull request</span> <span class="flow-note">a branch per change</span></li>
+                                <li><span class="flow-name">Checks</span> <span class="flow-note">GitHub Actions runs only the affected suites</span></li>
+                                <li><span class="flow-name">Merge</span> <span class="flow-note">squash-merged once checks pass</span></li>
+                                <li><span class="flow-name">Deploy</span> <span class="flow-note">tested again, backed up, installed</span></li>
+                                <li><span class="flow-name">Live</span> <span class="flow-note">a safe restart, tracked on the status page</span></li>
+                            </ol>
+                            <figcaption>From a pull request to running on the NAS.</figcaption>
+                        </figure>
+                        <ul>
+                            <li><strong>Only the tests a change can affect.</strong> A first job reads the pull request's file list with a path filter and decides which suites to run: the language tutor bot, the automation scripts, or the status page. Shared folders and the workflow file itself run everything they feed. A skipped suite counts as passed, so a one-line page fix doesn't wait on unrelated tests.</li>
+                            <li><strong>No stale runs.</strong> A concurrency group cancels a run still going when a newer push lands on the same branch, and every job has a timeout so a hung test can't hold a pull request forever.</li>
+                            <li><strong>Deploys that can undo themselves.</strong> The deploy script finds what changed on <code>main</code> since the last deploy and refuses if any of those files was edited by hand on the NAS. It runs the tests on the new code before touching anything, backs up the files it will replace, installs and syntax-checks them, then restarts the bot and waits for it to report in. If it doesn't, the backup goes back and the bot restarts again. It never touches data, secrets or anything outside the bot's own folders.</li>
+                            <li><strong>Restarts that don't drop messages.</strong> A restart first waits until no Telegram message is waiting for its answer, and leaves a note so the new session picks up any work still in progress.</li>
+                            <li><strong>Failures fixed overnight.</strong> Once a night a job checks the latest workflow run on each of my repos. When one failed, a fresh agent with file tools only fixes it in a clean clone and opens a pull request, which merges only if its own checks pass.</li>
+                        </ul>
+                        <p>To see all of it in one place, I built a status page the bot serves from the NAS. Each recent pull request shows as opened, checks, merged and live, with how long every test suite took, how many merged today and the median time from opening to live. "Live" is the first start of the bot after the merge, so it measures when the code was actually running, not when it was merged. The page also shows the NAS's CPU, memory and disk, and my Claude usage for the session and the week. It is served over HTTPS behind a login (a passkey, or a long key), and every new sign-in is announced in my chat.</p>
+                    </section>
+
                     <section class="case-section" aria-labelledby="limits">
                         <h2 id="limits">What it costs, and what's next</h2>
                         <p>It shares my Pro allowance with the Claude app, so it defaults to Sonnet and I switch models from the chat for harder or lighter jobs (<code>/usage</code> and <code>/context</code> show what's left); if I hit the limit it just pauses until usage resets. Because it resumes the same conversation, each reply re-reads the whole chat, so I clear it when I change topics. The Telegram plugin is a research preview, so its commands may change.</p>
