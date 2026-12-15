@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=2279969049">
+    <link rel="stylesheet" href="/styles.css?v=b58f8bddd7">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -151,6 +151,13 @@
                             </ol>
                             <figcaption>How a change gets from a pull request to running on the NAS.</figcaption>
                         </figure>
+                        <figure class="case-clip">
+                            <picture>
+                                <source media="(prefers-reduced-motion: reduce)" srcset="/images/projects/kumo-pipeline-still.webp">
+                                <img class="case-preview" src="/images/projects/kumo-pipeline.webp" width="660" height="300" loading="lazy" decoding="async" alt="The status page's pipeline view as a real change ships: a new pull request appears, its checks pass in 18 seconds, it is merged, and it turns live a minute later">
+                            </picture>
+                            <figcaption>A real change (the chat unlock lasting until the browser closes) going from opened to live, recorded from the status page.</figcaption>
+                        </figure>
                         <p>Claude Code runs in a Docker container on the NAS, kept alive by a start script in a tmux session that relaunches it and resumes the conversation if it exits. Everything around it is TypeScript on Bun: the Telegram live feed, the slash commands, the deploy and maintenance scripts, and the status page server.</p>
                         <p>The GitHub Actions workflow starts with a job that reads the pull request's file list with a path filter, so only the affected suites run. A concurrency group cancels runs that a newer push has made outdated, and every job has a timeout. The status page builds its pipeline view from the GitHub CLI, and counts a change as live at the first start of the bot after the merge.</p>
                     </section>
@@ -164,7 +171,7 @@
                         <h3>Restarts that don't drop work</h3>
                         <p>A restart waits until no message is waiting for an answer, and leaves a note so the new session picks up the task it was in the middle of.</p>
                         <h3>Passkeys for the status page</h3>
-                        <p>The status page and its chat are served over HTTPS behind a login: a passkey (WebAuthn, so Face ID on my phone) or a long key that only grants viewing. Every new sign-in is announced in my chat, and the server only listens on localhost until it's set to do otherwise.</p>
+                        <p>The status page and its chat are served over HTTPS behind a login: a passkey (WebAuthn, so Face ID on my phone) or a long key that only grants viewing. Sending to the agent from the chat takes a Face ID once per browser session, and the unlock lasts until the browser or app is closed. Every new sign-in is announced in my chat, and the server only listens on localhost until it's set to do otherwise.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="limits">

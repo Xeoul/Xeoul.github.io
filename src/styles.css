@@ -3483,7 +3483,12 @@ html.morph-in .case-study > picture {
   color: var(--color-ink-soft);
 }
 
-.case-section .flow figcaption {
+.case-clip {
+  margin: 24px 0;
+}
+
+.case-section .flow figcaption,
+.case-section .case-clip figcaption {
   margin-top: 10px;
   font-size: 13px;
   color: var(--color-ink-soft);
