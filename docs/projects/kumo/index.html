@@ -131,9 +131,10 @@
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
                         <ul>
-                            <li><strong>An agent in my pocket:</strong> I message it on Telegram, or in a web chat on its status page, and it works on my repos and replies there. Every tool call it makes can be streamed to the chat as it happens, like an audit log.</li>
+                            <li><strong>An agent in my pocket:</strong> I message it in a web chat on its status page (added to my phone's home screen), or on Telegram as a backup, and it works on my repos and replies there. Every tool call it makes can be streamed to the chat as it happens, like an audit log.</li>
+                            <li><strong>Notifications without an app store:</strong> replies, approval requests and alerts reach my phone as Web Push notifications while the page is closed, and controls like Stop work instantly, even mid-task.</li>
                             <li><strong>Approvals from my phone:</strong> permission prompts arrive as Allow and Deny buttons, and deleting data always asks.</li>
-                            <li><strong>Changes ship through a pipeline:</strong> each change is a pull request with automated checks. Once I approve, it's merged, deployed to the NAS and restarted without dropping messages.</li>
+                            <li><strong>Changes ship through a pipeline:</strong> each change is a pull request with automated checks. Once I approve, or tap Ship on the status page, it's merged, deployed to the NAS and restarted without dropping messages.</li>
                             <li><strong>A status page:</strong> every recent pull request shown as opened, checks, merged and live, with each test suite's time and the median time to live, plus the NAS's CPU, memory and disk and my Claude usage.</li>
                             <li><strong>It looks after itself:</strong> a watchdog alerts me when something stays wrong, backups run weekly, and a nightly job fixes failed CI runs across my repos through pull requests.</li>
                         </ul>
@@ -171,7 +172,7 @@
                         <h3>Restarts that don't drop work</h3>
                         <p>A restart waits until no message is waiting for an answer, and leaves a note so the new session picks up the task it was in the middle of.</p>
                         <h3>Passkeys for the status page</h3>
-                        <p>The status page and its chat are served over HTTPS behind a login: a passkey (WebAuthn, so Face ID on my phone) or a long key that only grants viewing. Sending to the agent from the chat takes a Face ID once per browser session, and the unlock lasts until the browser or app is closed. Every new sign-in is announced in my chat, and the server only listens on localhost until it's set to do otherwise.</p>
+                        <p>The status page and its chat are served over HTTPS behind a login: a passkey (WebAuthn, so Face ID on my phone) or a long key that only grants viewing. Sending to the agent from the chat takes a Face ID once per browser session, and the unlock lasts until the browser or app is closed. Ship buttons and notification sign-ups need that same fresh Face ID, and the server only sends to the major browsers' push services. Every new sign-in is announced on Telegram, and the server only listens on localhost until it's set to do otherwise.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="limits">
