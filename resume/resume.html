@@ -71,9 +71,10 @@
 </div>
 
 <div class="proj">
-  <div class="row"><div><b>Kumo</b> &ndash; Claude Code agent on a home NAS, driven from Telegram &nbsp;|&nbsp; Docker, Bash, TypeScript, Claude API</div><div class="links"><a href="https://xeoul.github.io/writing/ai-agent-on-my-nas/">Write-up</a></div></div>
+  <div class="row"><div><b>Kumo</b> &ndash; Claude Code agent on a home NAS, driven from my phone &nbsp;|&nbsp; Docker, Bash, TypeScript, Claude API</div><div class="links"><a href="https://xeoul.github.io/writing/ai-agent-on-my-nas/">Write-up</a></div></div>
   <ul>
     <li><b class="lead">Treated the agent as a privileged identity.</b> Threat-modeled it first (strangers messaging it, injected instructions, network reach, leaked secrets), then bounded it: one allow-listed user, no root, no open ports, destructive commands behind one-tap approvals, and scripts it writes run in a no-network Docker container.</li>
+    <li><b class="lead">Gave it its own CI/CD and a phone app.</b> Every change it makes is a pull request with automated checks (a failed run gets one automatic rerun); one tap on Ship merges it, deploys it to the NAS and rolls back on failure. A passkey-protected (WebAuthn) status page, installed as a home-screen web app, carries the chat, Web Push alerts, the live pipeline and a usage forecast.</li>
     <li><b class="lead">Built a Japanese-learning companion on it.</b> Replies stay within the learner's known vocabulary, self-checking data with backups and model fallback, weak words return on a spaced-repetition schedule inside normal chat, and prompt caching halved reply cost; 275 tests run against a fake model.</li>
   </ul>
 </div>
