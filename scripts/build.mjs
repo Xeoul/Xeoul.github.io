@@ -127,7 +127,12 @@ for (const file of htmlFiles(docs)) {
   const html = outputs.get(file) ?? readFileSync(file, 'utf8');
   const updated = html.replace(/((?:href|src)="\/?)(styles\.css|script\.js)(?:\?v=[0-9a-f]+)?"/g,
     (_, start, name) => `${start}${name}?v=${versions[name]}"`);
-  outputs.set(file, updated);
+  outputs.set(file, updated.replace(/((?:src|srcset)="\/?)(images\/[^"?]+)(?:\?v=[0-9a-f]+)?"/g, (_, start, name) => {
+    // Pictures too: replacing one under the same name changes its URL,
+    // so returning visitors never see the copy saved from last time.
+    versions[name] ??= hash(readFileSync(join(docs, name)));
+    return `${start}${name}?v=${versions[name]}"`;
+  }));
 }
 
 // The service worker caches by URL; its cache name carries the versions
@@ -135,7 +140,7 @@ for (const file of htmlFiles(docs)) {
 const swPath = join(docs, 'sw.js');
 const sw = readFileSync(swPath, 'utf8');
 outputs.set(swPath, sw
-  .replace(/const VERSION = '[^']*';/, `const VERSION = '${hash(Object.values(versions).join())}';`)
+  .replace(/const VERSION = '[^']*';/, `const VERSION = '${hash(Object.values(versions).sort().join())}';`)
   .replace(/const STYLES = '[^']*';/, `const STYLES = '/styles.css?v=${versions['styles.css']}';`)
   .replace(/const SCRIPT = '[^']*';/, `const SCRIPT = '/script.js?v=${versions['script.js']}';`));
 
