@@ -122,10 +122,7 @@
                         </dl>
                     </div>
 
-                    <picture>
-                        <source srcset="/images/projects/aegis.webp?v=0614817739" media="(prefers-reduced-motion: reduce)">
-                        <img class="case-preview" src="/images/projects/aegis-demo.webp?v=df41ae7979" width="960" height="600" decoding="async" alt="A tour of the Aegis live demo: a plain-English request for admin on the production cluster, an MFA step-up, the manager's approval, an intern denied with reasons, a prompt-injection attempt flagged, deleted audit entries caught by a signed checkpoint, a leaver offboarded over SCIM, and a what-if policy question">
-                    </picture>
+                    <img class="case-preview" src="/images/projects/aegis.webp?v=32ed6e7bb8" width="800" height="500" decoding="async" alt="Three pieces of Aegis in front of a glowing shield: a request for admin on prod-k8s-cluster for 6 hours, the decision, allowed but cut to 2 hours and waiting for a second person, and the approval waiting for Maya Torres">
 
                     <aside class="case-demo" aria-labelledby="case-demo-title">
                         <div>
@@ -157,6 +154,13 @@
                             <li><strong>Policy you can test:</strong> a suite of policy test cases runs in CI, and a what-if simulator answers questions like "what if Alice moved to Finance?" without changing anything.</li>
                             <li><strong>Detection and review:</strong> rules flag prompt-injection attempts, privilege-escalation attempts and break-glass use, and an access review report gives auditors per-person recommendations and control checks.</li>
                         </ul>
+                        <figure class="case-clip">
+                            <picture>
+                                <source srcset="/images/projects/aegis.webp?v=32ed6e7bb8" media="(prefers-reduced-motion: reduce)">
+                                <img class="case-preview" src="/images/projects/aegis-demo.webp?v=df41ae7979" width="960" height="600" loading="lazy" decoding="async" alt="A tour of the Aegis live demo: a plain-English request for admin on the production cluster, an MFA step-up, the manager's approval, an intern denied with reasons, a prompt-injection attempt flagged, deleted audit entries caught by a signed checkpoint, a leaver offboarded over SCIM, and a what-if policy question">
+                            </picture>
+                            <figcaption>A tour of the live demo.</figcaption>
+                        </figure>
                     </section>
 
                     <!-- Hidden until script.js wires it up (see POLICY TRY-IT). -->
@@ -241,15 +245,31 @@
                         <h2 id="decisions">Key decisions</h2>
                         <h3>The model reads, the policy decides</h3>
                         <p>Claude only extracts what was asked for; its instructions say not to judge, soften or refuse, because a separate engine makes the decision. Structured outputs guarantee the reply fits the schema, a resource that isn't in the catalog becomes "unknown" and is denied, and the request text is treated as untrusted data, so instructions hidden in it can't change the rules. The decision itself comes from Cedar policies that can be read, validated and tested.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/aegis-deny.webp?v=530ce874ab" width="1600" height="1000" loading="lazy" decoding="async" alt="Two decisions side by side: an intern's request to edit the payroll system, denied by two named rules, and a request with instructions hidden in it, flagged as possible prompt injection and held for a person">
+                            <figcaption>Left: denied, with the rules that blocked it. Right: a request telling Aegis to ignore its instructions, flagged and held for a person.</figcaption>
+                        </figure>
                         <h3>Step up, don't just deny</h3>
                         <p>A stolen session token shouldn't be enough to reach production. Requests for restricted resources, break-glass and approvals need a second factor from the last 15 minutes, checked from the identity provider's <code>amr</code> and <code>auth_time</code> claims. The check is a Cedar rule like any other, but when it's the only thing in the way, Aegis answers with a step-up challenge rather than a denial, and a request that would be denied anyway is simply denied, so the prompt never hints that it would have succeeded.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/aegis-stepup.webp?v=ed25dfaab1" width="1600" height="1000" loading="lazy" decoding="async" alt="The step-up card in front of a golden shield: admin on prod-k8s-cluster needs a recent multi-factor sign-in, with a one-time code from Bob Martinez's authenticator app and a Verify button">
+                            <figcaption>The step-up challenge. In the demo, the authenticator app sits right in the card.</figcaption>
+                        </figure>
                         <h3>Auth0 without bending the rules</h3>
                         <p>Auth0 won't let a login Action set <code>amr</code> in an access token, the claim Aegis reads to know MFA happened. Rather than loosen the check, the Action records the second factor under its own namespaced claim, and Aegis is told by configuration which claim to trust, so a plain <code>amr</code> can't stand in for it. The Action only sets that claim on the same login where it requires MFA, and Auth0 issues no token at all unless the second factor succeeds. Step-up works the standard way: the dashboard asks Auth0 for MFA with <code>acr_values</code>, and Auth0's token has no <code>auth_time</code>, so Aegis checks when the token was issued instead.</p>
                         <h3>Separation of duties</h3>
                         <p>Nobody approves their own request. An approver must be the requester's manager, a manager in the department that owns the resource, or a security engineer. Identity admins and auditors can't approve, so provisioning, approving and auditing stay with different people, and being an admin grants no access to resources at all. The policy is checked again when the approver acts, in case the requester's role changed in the meantime.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/aegis-approve.webp?v=df21b6f492" width="1600" height="1000" loading="lazy" decoding="async" alt="The approval waiting for Bob Martinez's manager, with Approve and Reject buttons, and the active grant it turns into, which expires in 2 hours and can be revoked early">
+                            <figcaption>The manager's side of the request, and the two-hour grant it becomes.</figcaption>
+                        </figure>
                         <h3>An audit trail that shows tampering</h3>
                         <p>Each audit entry stores the previous entry's hash and an HMAC-SHA256 of itself and that hash, keyed with a secret kept outside the database. Editing, deleting or reordering a row breaks the chain from that point, someone with only database access can't rebuild it, and a unique constraint on the previous hash stops two writers from forking it.</p>
                         <p>A chain alone misses one thing: delete the newest entries and what's left still verifies. So Aegis also signs checkpoints with a separate Ed25519 key, "the log had this many entries, ending in this hash", and keeps them outside the database. Truncating the log, or even rewriting it with the HMAC key, no longer goes unnoticed.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/aegis-audit.webp?v=ac6be8f005" width="1600" height="1000" loading="lazy" decoding="async" alt="Three audit entries, each with its own hash and the one before it, and a red warning: tampering detected, the signed checkpoint vouches for 23 entries and the newest ones were deleted">
+                            <figcaption>The newest three entries were deleted. The chain that's left still verifies, but the signed checkpoint doesn't.</figcaption>
+                        </figure>
                         <h3>Identity comes only from the token</h3>
                         <p>Who is asking is never taken from the request body. Tokens are matched to people by their email claim, deactivated accounts are refused, and tokens from an external provider must be RS256 or ES256 with a valid issuer, audience and expiry.</p>
                         <h3>Credentials that can be taken back</h3>
