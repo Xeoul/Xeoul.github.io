@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="How Nano works: a Japanese tutor whose lessons, quizzes and chat share one record of what I know, with plain code planning the reviews and a model doing the talking.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://xeoul.github.io/projects/nano/">
+    <meta property="og:title" content="Nano case study - Vincent Lam">
+    <meta property="og:description" content="How Nano works: a Japanese tutor whose lessons, quizzes and chat share one record of what I know, with plain code planning the reviews and a model doing the talking.">
+    <meta property="og:image" content="https://xeoul.github.io/images/og/nano.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Nano case study: a Japanese tutor that keeps track of what I know">
+    <meta property="og:site_name" content="Vincent Lam">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="Vincent Lam">
+    <link rel="canonical" href="https://xeoul.github.io/projects/nano/">
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta name="color-scheme" content="light dark">
+    <title>Nano case study - Vincent Lam</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Vincent Lam">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/styles.css?v=7e156e3d85">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <a href="/#home" class="header-title nav-link">
+            <span class="header-name">@Xeoul</span>
+        </a>
+        <nav class="in-menu" aria-label="Primary">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <a href="/#home" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+                Home
+            </a>
+            <a href="/#about" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+                About
+            </a>
+            <a href="/#projects" class="nav-link active" aria-current="page">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg>
+                Projects
+            </a>
+            <a href="/#contact" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                Contact
+            </a>
+        </nav>
+
+        <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg aria-hidden="true" focusable="false" class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"/>
+                <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+            </svg>
+            <svg aria-hidden="true" focusable="false" class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.7 14.9A8.6 8.6 0 0 1 9.1 3.3a8.6 8.6 0 1 0 11.6 11.6Z"/>
+            </svg>
+        </button>
+
+        <a href="https://github.com/Xeoul" target="_blank" rel="noopener noreferrer" class="github-icon" aria-label="GitHub profile">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+        </a>
+    </header>
+
+    <nav class="tab-bar" aria-label="Primary">
+        <a href="/#home" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="/#about" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+            <span>About</span>
+        </a>
+        <a href="/#projects" class="nav-link tab-link active" aria-current="page">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg>
+            <span>Projects</span>
+        </a>
+        <a href="/#contact" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <main class="view" id="main">
+        <!-- A case study is one long panel: it scrolls inside .case-scroll
+             while the dot grid and wave stay put behind it. -->
+        <section id="case" class="panel case-panel active">
+            <div class="case-scroll">
+                <article class="case-study">
+                    <a class="case-back" href="/#projects/nano"><span aria-hidden="true">&larr;</span> All projects</a>
+
+                    <div class="case-intro">
+                        <p class="case-kicker">Case study &middot; Personal project</p>
+                        <h1 class="section-title case-title" tabindex="-1">Nano</h1>
+                        <p class="case-lede">A Japanese tutor that keeps track of what I know. Ten-minute lessons, quizzes and an ordinary chat all feed one record, and that record decides what comes next, down to which kanji it writes to me in.</p>
+                        <dl class="case-meta">
+                            <div>
+                                <dt>Stack</dt>
+                                <dd>TypeScript, Bun, Claude Code, Telegram Bot API, OpenJLPT, SM-2 spaced repetition</dd>
+                            </div>
+                            <div>
+                                <dt>Links</dt>
+                                <dd class="case-links">
+                                <a href="/projects/kumo/">Runs on Kumo <span aria-hidden="true">&rarr;</span></a>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <img class="case-preview" src="/images/projects/nano.webp" width="1600" height="1000" decoding="async" alt="Nano on a desktop: building the sentence My friend is a teacher from pieces, with the wrong particle marked in amber, the reason it is wrong, and the two particles explained side by side, next to a chat with the tutor">
+
+                    <section class="case-section" aria-labelledby="problem">
+                        <h2 id="problem">The problem</h2>
+                        <p>Flashcard apps know which cards I've seen but can't hold a conversation. A chatbot can talk, but it forgets what I got wrong last week, and writes sentences that are too hard or too easy. I wanted one tutor that does both: practice I can do on my own, and a chat partner that already knows which words I can read.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="features">
+                        <h2 id="features">What it does</h2>
+                        <h3>A ten-minute lesson a day</h3>
+                        <p>Four short steps on everyday topics: read a dialogue and tap any word for its meaning, build sentences from pieces, write one of my own and get it checked, then review what's due. When I pick the wrong particle it says why and shows the two side by side, and the mix-ups I repeat come back as practice.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/nano-read.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The reading step: a short dialogue about curry with readings over the kanji, the word for spicy tapped to show its reading and meaning, and the English hidden until it is tapped">
+                            <figcaption>Reading, with sample data: guess first, then tap a word or a line to check.</figcaption>
+                        </figure>
+                        <h3>Practice without the chat</h3>
+                        <p>A quiz space for kanji, words and grammar. A kanji or word climbs from its meaning, to reading it, to picking it from English, to using it in a sentence, and a step counts only when I get it right without a hint. A round takes what's due first, then what's weakest, then a few new ones.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/nano-practice.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The practice screen: kanji, words and grammar each with how many are ready to review, a map of the beginner kanji shaded by how well each is known, and a chart of the reviews coming up this week">
+                            <figcaption>Practice, with sample data: every beginner kanji, shaded by how well it's known.</figcaption>
+                        </figure>
+                        <h3>A chat that uses what I know</h3>
+                        <p>Nano chats on Telegram and on the status page, by text or voice, about whatever comes up. It writes with words I know plus at most one new one, and slips the ones I'm due to review into ordinary conversation. A kanji I've proven I can read starts appearing in its messages; one I miss goes back to kana until I get it again.</p>
+                        <figure class="case-clip">
+                            <div class="case-phones" role="group" aria-label="Nano on a phone, three screenshots" tabindex="0">
+                                <img class="case-preview" src="/images/projects/nano-phone-home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Nano on a phone: today's four steps with the minutes each takes, then Practice, Your Japanese and the chat">
+                                <img class="case-preview" src="/images/projects/nano-phone-kanji.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The kanji for person on a phone: its meaning is proven, the three harder steps are not yet, with example words below">
+                                <img class="case-preview" src="/images/projects/nano-phone-gap.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A grammar question on a phone answered wrong, with the right answer, the reason, and a button to ask Nano why">
+                            </div>
+                            <figcaption>On a phone, with sample data: today's lesson, one kanji's four steps, and a wrong answer explained.</figcaption>
+                        </figure>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="build">
+                        <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Answer</span> <span class="flow-note">a lesson, a quiz or a chat message</span></li>
+                                <li><span class="flow-name">Judge</span> <span class="flow-note">code checks quizzes, a model checks free writing</span></li>
+                                <li><span class="flow-name">Record</span> <span class="flow-note">words, kanji, grammar and mistakes, each with a next review</span></li>
+                                <li><span class="flow-name">Plan</span> <span class="flow-note">what's due and what's weakest</span></li>
+                                <li><span class="flow-name">Teach</span> <span class="flow-note">the next lesson, round or reply</span></li>
+                            </ol>
+                            <figcaption>The loop: every answer changes what Nano teaches next.</figcaption>
+                        </figure>
+                        <p>Nano is TypeScript on Bun, running in <a href="/projects/kumo/">Kumo's</a> container on my NAS. The curriculum is an offline copy of OpenJLPT data that I first built for <a href="/projects/nagare/">Nagare</a>: about 7,800 words and 526 grammar points across the five JLPT levels, with example sentences. Claude writes the chat replies and reading pieces, and checks free writing.</p>
+                        <p>A chat prompt is put together from small blocks for each message: what I know, my weak spots, the current lesson and what's due. The reply is then checked by ordinary code before I see it.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="decisions">
+                        <h2 id="decisions">Key decisions</h2>
+                        <h3>Code decides, the model talks</h3>
+                        <p>What to review, when it comes back and whether a quiz answer is right are all plain code, so they're predictable, testable and free. The model is kept for what needs language: conversation, new reading and judging a sentence I made up.</p>
+                        <h3>Proof instead of self-rating</h3>
+                        <p>In Practice I never rate how well I know something. A right answer without a hint proves a step, a miss brings the item back the next day, and the gaps grow from one day to thirty. The placement check works the same way: it runs through items it has never asked about and stops after five misses in a row.</p>
+                        <h3>Small, reversible self-tuning</h3>
+                        <p>After each session Nano can make up to two small changes to its own teaching notes. Each one is validated, logged with a reason and announced, and one command undoes it. Difficulty aims for 80 to 85% right over my last 20 answers.</p>
+                        <h3>Tests that cost nothing</h3>
+                        <p>505 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="limits">
+                        <h2 id="limits">Current limits</h2>
+                        <p>It's built for one learner, me, and the code is in a private repo with no public demo; the screenshots use a made-up learner. JLPT publishes no official word lists, so the levels follow the community's. The model can still explain something wrongly, and it shares my Claude allowance, so it steps down to smaller models as that fills.</p>
+                    </section>
+
+                    <nav class="case-pager" aria-label="More case studies">
+                        <a href="/projects/kumo/" rel="prev"><span class="case-pager-label"><span aria-hidden="true">&larr;</span> Previous</span>Kumo</a>
+                        <a href="/projects/installous/" rel="next"><span class="case-pager-label">Next <span aria-hidden="true">&rarr;</span></span>Installous</a>
+                    </nav>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js?v=f46200d27e" defer></script>
+</body>
+</html>

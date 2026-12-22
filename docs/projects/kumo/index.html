@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme-init.js"></script>
-    <link rel="stylesheet" href="/styles.css?v=b58f8bddd7">
+    <link rel="stylesheet" href="/styles.css?v=7e156e3d85">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -130,19 +130,28 @@
 
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
-                        <ul>
-                            <li><strong>An agent in my pocket:</strong> I message it in a web chat on its status page (added to my phone's home screen), or on Telegram as a backup, and it works on my repos and replies there. On the phone the chat opens into a full-screen messaging view with the keyboard. Every tool call it makes shows in the chat as it happens, like an audit log: what it read, ran or edited, the result (line counts, tests passed or failed) and, for edits, the change itself with added lines in green and removed in red, opened with a tap. A line under the messages shows what it's working on and for how long. The conversation is kept for a day, so it's still there after a restart, and typing "/" opens a menu of the commands, filtered as I type.</li>
-                            <li><strong>A desk view:</strong> on a wide screen the status page becomes a sidebar app, and beside the chat a panel follows the task in progress: the message it is answering, a timer, steps, files and lines changed, anything waiting on my Ship tap, and a live log of each step with the latest change typed out as it lands. Messages I send meanwhile queue up in the panel without clearing the log, and finished tasks fold underneath it.</li>
-                            <li><strong>Commands I can copy, and a page that loads fast:</strong> a command in a reply shows in its own block with a Copy button, so I paste it instead of selecting it on a phone. The page's styles and scripts are cached files, so each refresh of the live view is under 3 KB gzipped, down from about 43 KB, and the background animation draws less on a phone.</li>
-                            <li><strong>A language tutor with lessons:</strong> my Japanese tutor bot has its own tab. A day is four short steps: read a dialogue and tap any word for its meaning, build sentences from pieces, write one of my own and get it checked, and review what's due. When I pick the wrong particle it says why and shows the two side by side, and the mix-ups I repeat come back as practice.</li>
-                            <li><strong>Small tools in the chat:</strong> a mic button records a voice note that is transcribed on the NAS and dropped into the message box to edit before sending. A "Scheduled jobs" list shows the bot's nightly jobs and when each last ran. A grey chip shows a change whose checks are still running, before its Ship button appears.</li>
-                            <li><strong>Past chats that show what changed:</strong> the last 30 days are split into conversations, each named after the pull request it produced. Opening one shows how long it took, the files and lines changed, the diff, the screenshots and the messages. On the phone they sit in a drawer that follows my finger as I swipe; on a desktop they're in the sidebar.</li>
-                            <li><strong>Notifications without an app store:</strong> replies, approval requests and alerts reach my phone as Web Push notifications while the page is closed, the app's icon carries the number of changes waiting for me to ship, and controls like Stop work instantly, even mid-task.</li>
-                            <li><strong>Approvals from my phone:</strong> permission prompts arrive as Allow and Deny buttons, and deleting data always asks.</li>
-                            <li><strong>Changes ship through a pipeline:</strong> each change is a pull request with automated checks. A failed check gets one automatic rerun before it counts as a failure, and tapping a failed change shows which test failed and what it said, read from the CI log. Once I approve, or tap Ship on the status page, it's merged, deployed to the NAS and restarted without dropping messages.</li>
-                            <li><strong>A status page:</strong> the changes waiting for me, still checking or already live, in one list. Picking one shows what it does in a few lines, its screenshots, each test suite's time and what shipping it will restart, so I see a change before I ship it; its diff is a tap away. The page also covers the NAS's CPU, memory and disk, and my Claude usage with a forecast of when the weekly limit runs out at the current pace, and markers where the agent steps down to cheaper models as either limit fills.</li>
-                            <li><strong>It looks after itself:</strong> a watchdog alerts me when something stays wrong, backups run weekly, and a nightly job fixes failed CI runs across my repos through pull requests.</li>
-                        </ul>
+                        <h3>A chat that shows its work</h3>
+                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. Every step shows as it happens, like an audit log: what it read, ran or edited, how the tests went, and each code change with added lines in green and removed in red. On a wide screen a panel beside the chat follows the task: a timer, files and lines changed, messages I've queued, and a live log.</p>
+                        <h3>Changes I approve before they ship</h3>
+                        <p>Every change it makes to itself is a pull request. The pipeline view lists what's ready, still checking, failing or already live, and picking one shows what it does in a few lines, its screenshots, how long each test suite took and what shipping it will restart. A failed check gets one automatic rerun, and after that a tap shows which test failed and what it said. Ship merges it, and the agent deploys it to the NAS.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/kumo-ship.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The pipeline view on a desktop: a list of changes grouped into ready to ship, needs a fix, checking and live, beside the picked change with a short summary, its screenshots, the time each test suite took, what happens when it ships, and a Ship button">
+                            <figcaption>The pipeline view, with sample data: what a change does, how it looks and what shipping it will restart.</figcaption>
+                        </figure>
+                        <h3>Built for a phone first</h3>
+                        <p>Past chats sit in a drawer that follows my finger. Each is named after the pull request it produced and opens to the files changed, the diff and the screenshots. A mic button takes a voice note, transcribed on the NAS and dropped into the message box to edit. Replies, approval requests and alerts arrive as Web Push notifications, and the app's icon carries the number of changes waiting for me.</p>
+                        <figure class="case-clip">
+                            <div class="case-phones" role="group" aria-label="Kumo on a phone, three screenshots" tabindex="0">
+                                <img class="case-preview" src="/images/projects/kumo-phone-chat.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The chat on a phone: a question from me, the steps the agent took with a code change in green and red, and a line showing what it is working on">
+                                <img class="case-preview" src="/images/projects/kumo-phone-past.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A past chat on a phone: four files, 878 lines added and 64 removed, the merged pull request file by file, and its screenshots">
+                                <img class="case-preview" src="/images/projects/kumo-phone-ship.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A pull request on a phone: a short summary, See changes and Ship buttons, screenshots and the checks that passed">
+                            </div>
+                            <figcaption>On a phone, with sample data: the live chat, a past chat with what it changed, and a change ready to ship.</figcaption>
+                        </figure>
+                        <h3>It looks after itself</h3>
+                        <p>A watchdog alerts me when something stays wrong, backups run weekly, and a nightly job fixes failed CI runs across my repos through pull requests. The status page covers the NAS's CPU, memory and disk, and my Claude usage, with a forecast of when the weekly limit runs out. As either limit fills, the agent steps down to cheaper models.</p>
+                        <h3>A home for other bots</h3>
+                        <p><a href="/projects/nano/">Nano</a>, my Japanese tutor, runs in the same container, has its own tab on the status page, and ships through the same pipeline.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="build">
@@ -157,13 +166,6 @@
                             </ol>
                             <figcaption>How a change gets from a pull request to running on the NAS.</figcaption>
                         </figure>
-                        <figure class="case-clip">
-                            <picture>
-                                <source media="(prefers-reduced-motion: reduce)" srcset="/images/projects/kumo-pipeline-still.webp">
-                                <img class="case-preview" src="/images/projects/kumo-pipeline.webp" width="660" height="300" loading="lazy" decoding="async" alt="The status page's pipeline view as a real change ships: a new pull request appears, its checks pass in 18 seconds, it is merged, and it turns live a minute later">
-                            </picture>
-                            <figcaption>A real change (the chat unlock lasting until the browser closes) going from opened to live, recorded from the status page.</figcaption>
-                        </figure>
                         <p>Claude Code runs in a Docker container on the NAS, kept alive by a start script in a tmux session that relaunches it and resumes the conversation if it exits. Everything around it is TypeScript on Bun: the Telegram live feed, the slash commands, the deploy and maintenance scripts, and the status page server.</p>
                         <p>The GitHub Actions workflow starts with a job that reads the pull request's file list with a path filter, so only the affected suites run. A concurrency group cancels runs that a newer push has made outdated, and every job has a timeout. The status page builds its pipeline view from the GitHub CLI, and counts a change as live at the first start of the bot after the merge.</p>
                     </section>
@@ -177,9 +179,9 @@
                         <h3>Restarts that don't drop work</h3>
                         <p>A restart waits until no message is waiting for an answer, and leaves a note so the new session picks up the task it was in the middle of. A watcher outlives the restart: if the agent isn't back in 100 seconds, it saves the screen, tries once more and messages me. I added it after an update to Claude Code reworded a startup prompt my script was answering, and the agent sat waiting for 13 minutes without telling anyone.</p>
                         <h3>A page that never looks stuck</h3>
-                        <p>The status page is a plain web page that has to survive its own server restarting, a phone app being suspended and a task being stopped halfway. Each request to the server gives up after eight seconds and the page says "Reconnecting…" instead of waiting forever; coming back to the app drops whatever was pending and checks at once. The page carries a hash of its own code, so after a deploy it reloads itself, and waits only if I'm mid-sentence on a phone, where a reload would drop the keyboard. A task that is stopped or cut off by a restart never reaches the hook that marks it finished, so the server also reads the end of the conversation log for the interrupt marker and stops saying "working" there. Pressing Stop turns the button into a spinner and the status into "Stopping…" until the agent is actually idle.</p>
+                        <p>The status page has to survive its own server restarting, a phone suspending the app and a task being stopped halfway. Each request gives up after eight seconds and the page says "Reconnecting…" instead of waiting forever. After a deploy it reloads itself, unless I'm mid-sentence on a phone. A stopped task never reaches the hook that marks it finished, so the server also reads the end of the conversation log and stops saying "working" there.</p>
                         <h3>A phone keyboard that feels native</h3>
-                        <p>On iPhone the message box rides up with the keyboard instead of waiting for iOS to scroll the page. Headless browsers can't reproduce how iOS animates the keyboard, so I measured it on the phone: the page can send a per-frame trace of the viewport and keyboard events, and I went through 60fps screen recordings frame by frame, measuring the gap between the box and the keyboard in every frame. That found hitches no emulator showed: iOS panning the page mid-open, a clip-path redrawn on the main thread, a header update landing mid-motion, and a start that stalled for a frame and then jumped. Every motion now runs as a GPU transform, and the start timing was picked by comparing three candidates side by side on the device.</p>
+                        <p>On iPhone the message box rides up with the keyboard instead of waiting for iOS to scroll the page. Headless browsers can't reproduce that animation, so I measured it on the phone: a per-frame trace from the page, and 60fps screen recordings read frame by frame. That found hitches no emulator showed, such as iOS panning the page mid-open and a start that stalled and then jumped. Every motion now runs as a GPU transform, with the timing picked by comparing three candidates on the device.</p>
                         <h3>Passkeys for the status page</h3>
                         <p>The status page and its chat are served over HTTPS behind a login: a passkey (WebAuthn, so Face ID on my phone) or a long key that only grants viewing. Sending to the agent from the chat takes a Face ID once per browser session, and the unlock lasts until the browser or app is closed. Ship buttons and notification sign-ups need that same fresh Face ID, and the server only sends to the major browsers' push services. Every new sign-in is announced on Telegram, and the server only listens on localhost until it's set to do otherwise.</p>
                     </section>
@@ -191,7 +193,7 @@
 
                     <nav class="case-pager" aria-label="More case studies">
                         <a href="/projects/aegis/" rel="prev"><span class="case-pager-label"><span aria-hidden="true">&larr;</span> Previous</span>Aegis</a>
-                        <a href="/projects/installous/" rel="next"><span class="case-pager-label">Next <span aria-hidden="true">&rarr;</span></span>Installous</a>
+                        <a href="/projects/nano/" rel="next"><span class="case-pager-label">Next <span aria-hidden="true">&rarr;</span></span>Nano</a>
                     </nav>
                 </article>
             </div>

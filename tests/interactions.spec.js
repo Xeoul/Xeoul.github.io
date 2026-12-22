@@ -6,7 +6,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const { GITHUB_FIXTURES, GITHUB_SNAPSHOT, mockGitHub, watchErrors, navLink, panelOffsets, expectSettled } = require('./helpers');
 
 const PANELS = ['home', 'about', 'projects', 'contact'];
-const CASE_STUDIES = ['aegis', 'kumo', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'];
+const CASE_STUDIES = ['aegis', 'kumo', 'nano', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'];
 // Each write-up, and where its back link goes.
 const WRITE_UPS = [['cedar-in-the-browser', /\/projects\/aegis\/$/], ['ai-agent-on-my-nas', /\/#projects$/], ['iphone-backup', /\/#projects$/], ['homelab', /\/#projects$/]];
 
@@ -752,9 +752,9 @@ test.describe('project links, case studies and the contact card', () => {
       await page.locator('.case-pager a[rel="next"]').scrollIntoViewIfNeeded();
       await expect(page.locator('.case-pager a[rel="next"]')).toBeInViewport();
       expect(await page.evaluate(() => document.querySelector('.view').scrollLeft + document.documentElement.scrollTop)).toBe(0);
-      // Nothing sticks out sideways.
+      // Nothing sticks out sideways (the phone screenshots scroll in their own row).
       const wide = await page.evaluate(() => [...document.querySelectorAll('.case-study *')]
-        .filter((el) => el.getBoundingClientRect().right > document.querySelector('.case-scroll').clientWidth + 1)
+        .filter((el) => !el.closest('.case-phones > *') && el.getBoundingClientRect().right > document.querySelector('.case-scroll').clientWidth + 1)
         .map((el) => el.className || el.tagName));
       expect(wide).toEqual([]);
       // The pager walks through all four and comes back around.

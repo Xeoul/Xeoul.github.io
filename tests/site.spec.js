@@ -41,7 +41,7 @@ test('every panel is reachable from the navigation', async ({ page, isMobile }) 
 });
 
 test('every local file the pages reference exists', async ({ page, request }) => {
-  const pages = ['/', '/404.html', '/writing/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'kumo', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
+  const pages = ['/', '/404.html', '/writing/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'kumo', 'nano', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
   for (const pagePath of pages) {
     await page.goto(pagePath);
     // Scripts, styles, images, and every same-site link (case studies,
@@ -60,7 +60,7 @@ test('every local file the pages reference exists', async ({ page, request }) =>
 });
 
 test('every page has one h1 and a link-preview image that sharing sites can show', async ({ page, request }) => {
-  const pages = ['/', '/writing/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'kumo', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
+  const pages = ['/', '/writing/', '/writing/cedar-in-the-browser/', '/writing/ai-agent-on-my-nas/', '/writing/iphone-backup/', '/writing/homelab/', ...['aegis', 'kumo', 'nano', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'].map((slug) => `/projects/${slug}/`)];
   for (const path of pages) {
     await page.goto(path);
     await expect(page.locator('h1'), path).toHaveCount(1);
@@ -76,13 +76,13 @@ test('the catalog shows every project as a card at once, previews loaded', async
   const errors = watchErrors(page);
   await page.goto('/');
   await navLink(page, isMobile, 'projects').click();
-  await expect(page.locator('#projects .project-card')).toHaveCount(7);
-  for (const slug of ['aegis', 'kumo', 'installous', 'nagare', 'privacy-blocker', 'sous-chef', 'iphone-backup']) {
+  await expect(page.locator('#projects .project-card')).toHaveCount(8);
+  for (const slug of ['aegis', 'kumo', 'nano', 'installous', 'nagare', 'privacy-blocker', 'sous-chef', 'iphone-backup']) {
     await expect(page.locator(`.project-card[data-slug="${slug}"] .project-title`)).toBeVisible();
   }
   // Aegis leads, as the featured card, with its numbers.
   await expect(page.locator('.projects-grid > .project-card').first()).toHaveAttribute('data-slug', 'aegis');
-  await expect(page.locator('.project-featured .project-stats li')).toHaveCount(8);
+  await expect(page.locator('.project-featured .project-stats li')).toHaveCount(12);
   const preview = page.locator('.project-card[data-slug="installous"] img.project-preview');
   await preview.scrollIntoViewIfNeeded();
   await expect(preview).toBeVisible();
