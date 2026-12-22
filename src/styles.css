@@ -3487,6 +3487,30 @@ html.morph-in .case-study > picture {
   margin: 24px 0;
 }
 
+/* Three phone screenshots side by side; on a phone they scroll sideways. */
+.case-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 640px) {
+  .case-phones {
+    grid-template-columns: repeat(3, 72%);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;
+  }
+
+  .case-phones .case-preview {
+    scroll-snap-align: start;
+    box-shadow: none;
+  }
+}
+
 .case-section .flow figcaption,
 .case-section .case-clip figcaption {
   margin-top: 10px;
