@@ -12,7 +12,7 @@
 // VERSION, STYLES and SCRIPT are written by `npm run build` (see
 // scripts/build.mjs), so each build gets a fresh cache and the old one
 // is cleared out.
-const VERSION = '34e1e432fb';
+const VERSION = 'cccf3a6f0a';
 const STYLES = '/styles.css?v=7e156e3d85';
 const SCRIPT = '/script.js?v=f46200d27e';
 const CACHE = `portfolio-${VERSION}`;
@@ -82,7 +82,7 @@ async function networkFirst(event) {
     return cached || network;
 }
 
-// The versioned styles and script never change at a given URL, so a
+// The versioned styles, script and pictures never change at a given URL, so a
 // saved copy is always right.
 async function cacheFirst(request) {
     const cache = await caches.open(CACHE);
@@ -93,7 +93,7 @@ async function cacheFirst(request) {
     return response;
 }
 
-// Images, the font and other files: the saved copy straight away, with
+// The font, icons and other files: the saved copy straight away, with
 // a fresh one fetched in the background for next time.
 async function staleWhileRevalidate(event) {
     const cache = await caches.open(CACHE);
