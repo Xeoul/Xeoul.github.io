@@ -21,7 +21,7 @@
   .contact { margin: 1pt 0 0; }
   .contact span { color: var(--accent); }
   .summary { margin: 4pt 0 0; }
-  h2 { font-size: 10.2pt; letter-spacing: 1.1pt; text-transform: uppercase; color: var(--accent); border-bottom: 1.1pt solid var(--accent); margin: 5.5pt 0 2.5pt; padding-bottom: 0.5pt; }
+  h2 { font-size: 10.2pt; letter-spacing: 0.3pt; text-transform: uppercase; color: var(--accent); border-bottom: 1.1pt solid var(--accent); margin: 5.5pt 0 2.5pt; padding-bottom: 0.5pt; }
   .skills p { margin: 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .row .when { white-space: nowrap; font-style: italic; }
@@ -42,14 +42,14 @@
   <p class="contact">California <span>|</span> <a href="mailto:v812.io@gmail.com">v812.io@gmail.com</a> <span>|</span> <a href="https://xeoul.github.io">xeoul.github.io</a> <span>|</span> <a href="https://github.com/Xeoul">github.com/Xeoul</a> <span>|</span> <a href="https://www.linkedin.com/in/vincentlam812">linkedin.com/in/vincentlam812</a></p>
 </header>
 
-<p class="summary">Software engineer (B.S. Computer Science, 2025) who ships full-stack and AI-agent projects end to end: design or threat model, code, automated tests, CI gates and a live demo. Security-minded by default (least privilege, policy-as-code, LLM features that resist prompt injection), with 2+ years of accuracy-critical work for the State of California.</p>
+<p class="summary">Software engineer (B.S. Computer Science, 2025) who ships full-stack and AI-agent projects end to end: design or threat model, code, automated tests, CI gates and a live demo. Security-minded by default (least privilege, policy-as-code, LLM features that resist prompt injection), with 2+ years of accuracy-critical State of California work, now including front-line client support.</p>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Identity &amp; access:</b> Least privilege, ABAC/RBAC, Cedar policy-as-code, SCIM 2.0, access reviews, OIDC/JWT, MFA, AWS IAM &amp; STS</p>
+  <p><b>Identity &amp; access:</b> Least privilege, ABAC/RBAC, Cedar policy-as-code, SCIM 2.0, access reviews, OIDC/JWT, MFA, WebAuthn, AWS IAM</p>
   <p><b>AI &amp; agents:</b> Claude API, tool use, structured outputs, prompt injection defense, agent permissioning, Pydantic / Zod</p>
   <p><b>Security:</b> STRIDE threat modeling, NIST 800-53 / SOC 2 mapping, audit logging, detection rules, SIEM (OCSF), CodeQL, Bandit</p>
-  <p><b>Languages &amp; tools:</b> Python, TypeScript, JavaScript, SQL, Java, R, FastAPI, Next.js, React, Docker, Git, GitHub Actions, pytest, Vitest</p>
+  <p><b>Languages &amp; tools:</b> Python, TypeScript, JavaScript, SQL, Java, R, FastAPI, Next.js, React, Docker, Git, GitHub Actions, Power Automate</p>
 </div>
 
 <h2>Projects (2026)</h2>
@@ -57,32 +57,38 @@
 <div class="proj">
   <div class="row"><div><b>Aegis</b> &ndash; Just-in-time access platform, zero standing privilege &nbsp;|&nbsp; Python, FastAPI, Cedar, Auth0/OIDC, SCIM, AWS STS</div><div class="links"><a href="https://xeoul.github.io/aegis/">Live demo</a> | <a href="https://github.com/Xeoul/aegis">Code</a></div></div>
   <ul>
-    <li><b class="lead">Removed standing access.</b> Cedar policies decide each request on user and resource attributes; restricted access needs MFA step-up through Auth0 and a second approver; approved grants become scoped AWS STS credentials that expire on their own (2&ndash;72 hours by sensitivity, 1-hour break-glass) and are revoked on SCIM 2.0 joiner/mover/leaver events.</li>
+    <li><b class="lead">Removed standing access.</b> Cedar policies decide each request on user and resource attributes; restricted access needs MFA step-up and a second approver; grants become scoped AWS STS credentials that expire on their own or when someone leaves (SCIM 2.0).</li>
     <li><b class="lead">Made an LLM safe to put in front of access decisions.</b> Claude only extracts fields from untrusted text, injection detection sends manipulated requests to a human, and tests with a hijacked parser confirm policy still decides.</li>
-    <li><b class="lead">Made every decision auditable and shipped it like production code.</b> HMAC-chained audit log with signed checkpoints, 6 detection rules with OCSF SIEM export, a STRIDE threat model and a NIST 800-53 / SOC 2 map; 188 tests at 94% coverage gated in CI by CodeQL, Bandit, mypy and pip-audit, plus a live demo that runs the real Cedar engine in the browser.</li>
+    <li><b class="lead">Made every decision auditable.</b> HMAC-chained audit log, 6 detection rules with OCSF SIEM export, a STRIDE threat model and a NIST 800-53 / SOC 2 map; 188 tests at 94% coverage, with CodeQL, Bandit, mypy and pip-audit in CI.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><b>Kumo</b> &ndash; Claude Code agent on a home NAS, driven from my phone &nbsp;|&nbsp; TypeScript, Bun, Docker, GitHub Actions, WebAuthn</div><div class="links"><a href="https://xeoul.github.io/projects/kumo/">Case study</a></div></div>
+  <ul>
+    <li><b class="lead">Treated the agent as a privileged identity.</b> Threat-modeled it first, then bounded it: non-root container, one allow-listed user, approvals for destructive commands, and a no-network sandbox for untrusted scripts.</li>
+    <li><b class="lead">Gave it its own CI/CD and web app.</b> Every change is a pull request with automated checks; one tap merges and deploys it, with rollback on failure. A passkey-protected app carries the chat, diffs, push alerts and system health.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><b>Nano</b> &ndash; AI Japanese tutor that tracks what the learner knows &nbsp;|&nbsp; TypeScript, Bun, Claude, spaced repetition</div><div class="links"><a href="https://xeoul.github.io/projects/nano/">Case study</a></div></div>
+  <ul>
+    <li><b class="lead">Kept the AI at the learner's level.</b> Lessons, quizzes, role-play scenes and chat feed one learner record across five JLPT levels (about 7,800 words); plain code checks the model's output and schedules reviews, and 500+ automated checks run against a fake model.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><b>Installous</b> &ndash; AI stock research app &nbsp;|&nbsp; TypeScript, Next.js, React, Claude API, Zod</div><div class="links"><a href="https://xeoul.github.io/Installous/">Live demo</a> | <a href="https://github.com/Xeoul/Installous">Code</a></div></div>
+  <ul>
+    <li><b class="lead">Grounded the AI in live data and tested the rules in the open.</b> A Claude advisor calls Zod-validated market tools; a rules-only $100k paper fund and an options paper bot run on GitHub Actions, with public trade logs and an S&amp;P 500 benchmark for the fund.</li>
   </ul>
 </div>
 
 <div class="proj">
   <div class="row"><div><b>Nagare</b> &ndash; Japanese reader that teaches as you read &nbsp;|&nbsp; TypeScript, Next.js, React, IndexedDB</div><div class="links"><a href="https://xeoul.github.io/nagare/">Live demo</a> | <a href="https://github.com/Xeoul/nagare">Code</a></div></div>
   <ul>
-    <li><b class="lead">Built a reader with no backend.</b> Imports .txt, .epub and .pdf, splits Japanese into words in the browser (kuromoji.js) and looks up about 22,000 JMdict words tagged by JLPT level; progress and spaced-repetition flashcards live in IndexedDB. A script levels about 30 classic novels by their vocabulary, and a proofreading pass fixed 222 wrong word meanings.</li>
-  </ul>
-</div>
-
-<div class="proj">
-  <div class="row"><div><b>Kumo</b> &ndash; Claude Code agent on a home NAS, driven from my phone &nbsp;|&nbsp; Docker, Bash, TypeScript, Claude API</div><div class="links"><a href="https://xeoul.github.io/writing/ai-agent-on-my-nas/">Write-up</a></div></div>
-  <ul>
-    <li><b class="lead">Treated the agent as a privileged identity.</b> Threat-modeled it first (strangers messaging it, injected instructions, network reach, leaked secrets), then bounded it: one allow-listed user, no root, no open ports, destructive commands behind one-tap approvals, and scripts it writes run in a no-network Docker container.</li>
-    <li><b class="lead">Gave it its own CI/CD and a phone app.</b> Every change it makes is a pull request with automated checks (a failed run gets one automatic rerun); one tap on Ship merges it, deploys it to the NAS and rolls back on failure. A passkey-protected (WebAuthn) status page, installed as a home-screen web app, carries the chat, Web Push alerts, the live pipeline and a usage forecast.</li>
-    <li><b class="lead">Built a Japanese-learning companion on it.</b> Replies stay within the learner's known vocabulary, self-checking data with backups and model fallback, weak words return on a spaced-repetition schedule inside normal chat, and prompt caching halved reply cost; 275 tests run against a fake model.</li>
-  </ul>
-</div>
-
-<div class="proj">
-  <div class="row"><div><b>Installous</b> &ndash; AI stock research agent &nbsp;|&nbsp; TypeScript, Next.js, Claude API</div><div class="links"><a href="https://xeoul.github.io/Installous/">Live demo</a> | <a href="https://github.com/Xeoul/Installous">Code</a></div></div>
-  <ul>
-    <li><b class="lead">Grounded the AI advisor in live data and tested the model in the open.</b> A Claude advisor reads quotes and news through Zod-validated tools; a rules-only $100k paper fund trades a five-factor score on a schedule, logs each trade's reason and is benchmarked against SPY.</li>
+    <li><b class="lead">Built a reader with no backend.</b> Imports .txt, .epub and .pdf, splits Japanese into words in the browser and looks up about 22,000 dictionary words by JLPT level; progress and flashcards stay on the device.</li>
   </ul>
 </div>
 
@@ -97,7 +103,10 @@
 
 <div class="job">
   <div class="row"><div><b>Office of Legislative Counsel</b> &ndash; <i>Office Technician (Typing)</i></div><div class="when">Sep 2026 &ndash; Present</div></div>
-  <ul><li>Produce and publish legislation in document-workflow systems on a 5-person team, delivering finals through secure channels.</li></ul>
+  <ul>
+    <li><b class="lead">First point of contact for clients.</b> Staff the front desk, answering phones and helping clients directly: work out what each one needs, then resolve the request or route it to the right person.</li>
+    <li><b class="lead">Publish legislation on a 5-person team.</b> Produce it in document-workflow systems and deliver finals through secure channels.</li>
+  </ul>
 </div>
 
 <div class="job">
