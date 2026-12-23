@@ -10,7 +10,7 @@
   @font-face { font-family: "Carlito"; src: url("fonts/Carlito-Bold.ttf"); font-weight: 700; font-style: normal; }
   @font-face { font-family: "Carlito"; src: url("fonts/Carlito-Italic.ttf"); font-weight: 400; font-style: italic; }
   @font-face { font-family: "Carlito"; src: url("fonts/Carlito-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
-  @page { size: Letter; margin: 0.4in 0.5in 0.36in; }
+  @page { size: Letter; margin: 0.5in; }
   :root { --ink: #111; --accent: #1f3a7a; --muted: #333; }
   * { box-sizing: border-box; }
   body { font: 10pt/1.25 "Carlito", sans-serif; text-rendering: geometricPrecision; color: var(--ink); margin: 0; }
@@ -21,94 +21,102 @@
   .contact { margin: 1pt 0 0; }
   .contact span { color: var(--accent); }
   .summary { margin: 4pt 0 0; }
-  h2 { font-size: 10.2pt; letter-spacing: 0.3pt; text-transform: uppercase; color: var(--accent); border-bottom: 1.1pt solid var(--accent); margin: 8pt 0 3.5pt; padding-bottom: 0.5pt; }
+  h2 { font-size: 10.2pt; letter-spacing: 0.3pt; text-transform: uppercase; color: var(--accent); border-bottom: 1.1pt solid var(--accent); margin: 9.5pt 0 3.5pt; padding-bottom: 0.5pt; }
   .skills p { margin: 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .row .when { white-space: nowrap; font-style: italic; }
   .row .links { white-space: nowrap; }
-  .proj, .job { margin-top: 4pt; }
+  .proj, .job { margin-top: 5pt; }
   .proj:first-of-type, .job:first-of-type { margin-top: 0; }
   .sub { font-style: italic; }
   ul { margin: 1pt 0 0; padding-left: 12pt; }
   li { margin: 0 0 0.6pt; padding-left: 0; }
   li::marker { font-size: 8pt; }
-  b.lead { font-weight: 700; }
 </style>
 </head>
 <body>
 <header>
   <h1>Vincent Lam</h1>
-  <p class="tag">Software Engineering &nbsp;|&nbsp; Security &amp; AI Agents &nbsp;|&nbsp; Open to remote</p>
-  <p class="contact">California <span>|</span> <a href="mailto:v812.io@gmail.com">v812.io@gmail.com</a> <span>|</span> <a href="https://xeoul.github.io">xeoul.github.io</a> <span>|</span> <a href="https://github.com/Xeoul">github.com/Xeoul</a> <span>|</span> <a href="https://www.linkedin.com/in/vincentlam812">linkedin.com/in/vincentlam812</a></p>
+  <p class="tag">Software Engineering &nbsp;|&nbsp; Security &amp; AI Agents</p>
+  <p class="contact">California, open to remote <span>|</span> <a href="mailto:v812.io@gmail.com">v812.io@gmail.com</a> <span>|</span> <a href="https://xeoul.github.io">xeoul.github.io</a> <span>|</span> <a href="https://github.com/Xeoul">github.com/Xeoul</a> <span>|</span> <a href="https://www.linkedin.com/in/vincentlam812">linkedin.com/in/vincentlam812</a></p>
 </header>
 
-<p class="summary">Software engineer (B.S. Computer Science, 2025) who ships full-stack and AI-agent projects end to end: design or threat model, code, automated tests, CI gates and a live demo. Security-minded by default (least privilege, policy-as-code, LLM features that resist prompt injection), with 2+ years of accuracy-critical State of California work, now including front-line client support.</p>
+<p class="summary">Software engineer (B.S. Computer Science, 2025) focused on identity, security and AI agents. Builds and ships full-stack projects end to end, from threat model to automated tests, CI/CD and live demo. Brings 2+ years of accuracy-critical State of California work.</p>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Identity &amp; access:</b> Least privilege, ABAC/RBAC, Cedar policy-as-code, SCIM 2.0, access reviews, OIDC/JWT, MFA, WebAuthn, AWS IAM</p>
-  <p><b>AI &amp; agents:</b> Claude API, tool use, structured outputs, prompt injection defense, agent permissioning, Pydantic / Zod</p>
-  <p><b>Security:</b> STRIDE threat modeling, NIST 800-53 / SOC 2 mapping, audit logging, detection rules, SIEM (OCSF), CodeQL, Bandit</p>
-  <p><b>Languages &amp; tools:</b> Python, TypeScript, JavaScript, SQL, Java, R, FastAPI, Next.js, React, Docker, Git, GitHub Actions, Power Automate</p>
+  <p><b>Languages:</b> Python, TypeScript, JavaScript, SQL, Java, R</p>
+  <p><b>Frameworks &amp; tools:</b> FastAPI, React, Next.js, Bun, Docker, Linux, Git, GitHub Actions, pytest, Playwright, Power Automate</p>
+  <p><b>Identity &amp; access:</b> OIDC/JWT, SCIM 2.0, MFA, WebAuthn, ABAC/RBAC, Cedar policy-as-code, least privilege, AWS IAM/STS</p>
+  <p><b>Security:</b> STRIDE threat modeling, NIST 800-53 / SOC 2 mapping, audit logging, SIEM export (OCSF), CodeQL, Bandit</p>
+  <p><b>AI:</b> Claude API, tool use, structured outputs, prompt injection defense, agent permissioning</p>
 </div>
 
 <h2>Projects (2026)</h2>
 
 <div class="proj">
-  <div class="row"><div><b>Aegis</b> &ndash; Just-in-time access platform, zero standing privilege &nbsp;|&nbsp; Python, FastAPI, Cedar, Auth0, SCIM, AWS STS</div><div class="links"><a href="https://xeoul.github.io/aegis/">Live demo</a> | <a href="https://github.com/Xeoul/aegis">Code</a></div></div>
+  <div class="row"><div><b>Aegis</b> &ndash; Just-in-time access platform &nbsp;|&nbsp; Python, FastAPI, Cedar, Auth0, AWS STS, Docker</div><div class="links"><a href="https://xeoul.github.io/aegis/">Live demo</a> | <a href="https://github.com/Xeoul/aegis">Code</a></div></div>
   <ul>
-    <li><b class="lead">Removed standing access.</b> Cedar policies decide each request on user and resource attributes; restricted access needs MFA step-up and a second approver; grants become scoped AWS STS credentials that expire on their own or when someone leaves.</li>
-    <li><b class="lead">Made an LLM safe to put in front of access decisions.</b> Claude only extracts fields from untrusted text, injection detection sends manipulated requests to a human, and tests with a hijacked parser confirm policy still decides.</li>
-    <li><b class="lead">Made every decision auditable.</b> HMAC-chained audit log, 6 detection rules with OCSF SIEM export, a STRIDE threat model and a NIST 800-53 / SOC 2 map; 188 tests at 94% coverage, with CodeQL, Bandit, mypy and pip-audit in CI.</li>
+    <li>Built a platform that replaces standing access with temporary grants: Cedar policies decide each request on user and resource attributes, and approved grants become scoped AWS STS credentials that expire automatically.</li>
+    <li>Integrated Auth0 sign-in (OIDC), MFA step-up and SCIM 2.0 provisioning; offboarding a user revokes access immediately.</li>
+    <li>Contained the LLM: Claude only extracts fields from untrusted text, suspected prompt injection goes to a human, and tests with a hijacked parser confirm that policy still decides.</li>
+    <li>Designed for audit: tamper-evident HMAC-chained log, 6 detection rules, SIEM export and NIST 800-53 / SOC 2 mapping.</li>
+    <li>Reached 94% coverage with 188 automated tests; CI also runs CodeQL, Bandit, mypy and pip-audit.</li>
   </ul>
 </div>
 
 <div class="proj">
-  <div class="row"><div><b>Kumo</b> &ndash; Claude Code agent I run on a home NAS &nbsp;|&nbsp; TypeScript, Bun, Docker, GitHub Actions, WebAuthn</div><div class="links"><a href="https://xeoul.github.io/projects/kumo/">Case study</a></div></div>
+  <div class="row"><div><b>Kumo</b> &ndash; Self-hosted AI agent built on Claude Code &nbsp;|&nbsp; TypeScript, Bun, Docker, GitHub Actions, WebAuthn</div><div class="links"><a href="https://xeoul.github.io/projects/kumo/">Case study</a></div></div>
   <ul>
-    <li><b class="lead">Treated the agent as a privileged identity.</b> Threat-modeled it first, then bounded it: non-root container, one allow-listed user, approvals for destructive commands, and a no-network sandbox for untrusted scripts.</li>
-    <li><b class="lead">Gave it its own CI/CD and web app.</b> Every change is a pull request with automated checks; one tap merges and deploys it, with rollback on failure. A passkey-protected app carries the chat, diffs, push alerts and system health.</li>
+    <li>Threat-modeled the agent as a privileged identity, then restricted it to a non-root container, one allow-listed user, approvals for destructive commands and a no-network sandbox for untrusted scripts.</li>
+    <li>Built its CI/CD pipeline: every change is a pull request with automated checks, deployed in one tap with rollback on failure.</li>
+    <li>Developed a passkey-protected web app for chat, code diffs, push alerts and system health.</li>
   </ul>
 </div>
 
 <div class="proj">
-  <div class="row"><div><b>Nano</b> &ndash; AI Japanese tutor that tracks what the learner knows &nbsp;|&nbsp; TypeScript, Bun, Claude, spaced repetition</div><div class="links"><a href="https://xeoul.github.io/projects/nano/">Case study</a></div></div>
+  <div class="row"><div><b>Nano</b> &ndash; Adaptive AI Japanese tutor &nbsp;|&nbsp; TypeScript, Bun, Claude, spaced repetition</div><div class="links"><a href="https://xeoul.github.io/projects/nano/">Case study</a></div></div>
   <ul>
-    <li><b class="lead">Kept the AI at the learner's level.</b> Lessons, quizzes, role-play scenes and chat feed one learner record across five JLPT levels (about 7,800 words); plain code checks the model's output and schedules reviews, and 500+ automated checks run against a fake model.</li>
+    <li>Built lessons, quizzes and chat around one learner record covering five JLPT levels and about 7,800 words.</li>
+    <li>Kept AI output reliable by validating it in code and running 500+ automated checks against a fake model.</li>
   </ul>
 </div>
 
 <h2>Experience</h2>
 
 <div class="job">
-  <div class="row"><div><b>Office of Legislative Counsel</b> &ndash; <i>Office Technician (Typing)</i></div><div class="when">Sep 2026 &ndash; Present</div></div>
+  <div class="row"><div><b>Office of Legislative Counsel</b> &ndash; <i>Office Technician</i></div><div class="when">Sep 2026 &ndash; Present</div></div>
   <ul>
-    <li><b class="lead">First point of contact for clients.</b> Staff the front desk, answering phones and helping clients directly: work out what each one needs, then resolve the request or route it to the right person.</li>
-    <li><b class="lead">Key role in document QA/QC.</b> Find, report and correct errors in legislative documents so finals meet office standards.</li>
-    <li><b class="lead">Trusted with confidential documents.</b> Hand-deliver them directly to the State Capitol; collect and route mail and key paperwork.</li>
-    <li><b class="lead">Publish legislation on a 5-person team.</b> Produce it in document-workflow systems and deliver finals through secure channels.</li>
+    <li>Perform QA/QC on legislative documents: find, report and correct errors so finals meet office standards.</li>
+    <li>Produce and publish legislation on a 5-person team using document-workflow systems and secure delivery channels.</li>
+    <li>Serve as first point of contact for clients by phone and at the front desk, identifying each need and routing it to the right person.</li>
+    <li>Hand-deliver confidential documents to the State Capitol and route incoming mail and paperwork.</li>
   </ul>
 </div>
 
 <div class="job">
   <div><b>California Department of Health Care Services</b></div>
   <div class="row"><div class="sub">Student Assistant &ndash; Public Hospital Redirection Payments &amp; Veterans Homes Programs</div><div class="when">Jan 2025 &ndash; Jun 2025</div></div>
-  <ul><li><b class="lead">Caught and resolved discrepancies before payment release.</b> Reconciled thousands of claims and financial reports per cycle from hospitals, doctors and other providers for state and federal reimbursement programs, with fiscal and policy stakeholders.</li></ul>
+  <ul>
+    <li>Reconciled thousands of claims and financial reports per cycle for state and federal reimbursement programs, catching and resolving discrepancies before payment release.</li>
+  </ul>
   <div class="row" style="margin-top:2pt"><div class="sub">Student Assistant &ndash; SharePoint Program &amp; Records Support</div><div class="when">Nov 2022 &ndash; Apr 2024</div></div>
   <ul>
-    <li><b class="lead">Replaced manual document sends.</b> Helped build a Power Automate flow for monthly, quarterly and annual sends; handed it off.</li>
-    <li><b class="lead">Gave staff one place to find liaisons and kept SharePoint healthy.</b> Built the landing page on the Outlook Global Address List (access limited to designated staff); resolved access issues and broken links, and QA'd accuracy, metadata and accessibility.</li>
+    <li>Helped build a Power Automate flow that replaced manual monthly, quarterly and annual document sends.</li>
+    <li>Built a staff landing page on the Outlook Global Address List, with access limited to designated staff.</li>
+    <li>Resolved SharePoint access issues and broken links; checked content for accuracy, metadata and accessibility.</li>
   </ul>
 </div>
 
 <div class="job">
   <div class="row"><div><b>California Housing Finance Agency</b> &ndash; <i>Student Assistant, Loan Operations &amp; Data Quality</i></div><div class="when">May 2022 &ndash; Oct 2022</div></div>
-  <ul><li><b class="lead">Sped up loan-data review</b> by adding features to 3+ existing Python and R data-validation scripts.</li></ul>
+  <ul>
+    <li>Sped up loan-data review by adding features to 3+ existing Python and R data-validation scripts.</li>
+  </ul>
 </div>
 
 <h2>Education</h2>
 <div class="row"><div><b>California State University, Sacramento</b> &ndash; B.S. Computer Science</div><div class="when" style="font-style:normal">Aug 2025</div></div>
-<p style="margin:0"><b>Core:</b> Data Structures &amp; Algorithm Analysis, Software Engineering, Database Management Systems, Operating Systems, Computer Networking, UNIX Systems Programming, Computer Architecture &amp; Organization, Object-Oriented Graphics Programming, Computing Theory, Discrete Structures, Programming I &amp; II, Senior Project I &amp; II, Business &amp; Computer Ethics</p>
-<p style="margin:0"><b>Electives:</b> Computer System Attacks &amp; Countermeasures, Data Analytics &amp; Mining, Parallel Programming with GPUs, Computational Biology, Web Programming &nbsp;|&nbsp; <b>Math &amp; science:</b> Calculus I &amp; II, Linear Algebra, Statistics, Physics</p>
+<p style="margin:0"><b>Relevant coursework:</b> Data Structures &amp; Algorithms, Software Engineering, Operating Systems, Computer Networking, Database Management Systems, Computer System Attacks &amp; Countermeasures, UNIX Systems Programming, Data Analytics &amp; Mining</p>
 </body>
 </html>
