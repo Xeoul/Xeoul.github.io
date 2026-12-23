@@ -141,6 +141,11 @@
                             <img class="case-preview" src="/images/projects/nano-read.webp?v=9385da3324" width="1600" height="1000" loading="lazy" decoding="async" alt="An open book in front of an evening sky: a short dialogue about curry in vertical Japanese on the right page, its words and their meanings on the left, and the word for spicy opened as a card">
                             <figcaption>Reading, with sample data: guess first, then tap a word to check.</figcaption>
                         </figure>
+                        <p>Each reading ends with three questions in Japanese: what happened, why, and the main point. After I answer, it shows the line the answer came from. How I do helps decide whether the next readings get harder or easier.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/nano-check.webp?v=374e4dcc34" width="1600" height="1000" loading="lazy" decoding="async" alt="A question in Japanese about why the writer was sad, beside a short story about a red umbrella: the wrong answer is outlined in amber, the right one in green, and the line that gives the reason is highlighted in the story">
+                            <figcaption>The questions, with sample data: a wrong answer, and the line that gives the right one.</figcaption>
+                        </figure>
                         <figure class="case-clip">
                             <img class="case-preview" src="/images/projects/nano-build.webp?v=a6bb845a6b" width="1600" height="1000" loading="lazy" decoding="async" alt="Building the sentence This game is a little difficult from pieces: the wrong particle is marked in amber, with the reason it is wrong and the two particles explained side by side">
                             <figcaption>Building, with sample data: the wrong particle, why it's wrong, and the two compared.</figcaption>
@@ -148,8 +153,8 @@
                         <h3>Practice without the chat</h3>
                         <p>A quiz space for kanji, words and grammar. A kanji or word climbs from its meaning, to reading it, to picking it from English, to using it in a sentence, and a step counts only when I get it right without a hint. A round takes what's due first, then what's weakest, then a few new ones. Tapping a kanji on the map opens its card, with its readings, example words and a sentence I can listen to.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/nano-practice.webp?v=a83f6ee7ad" width="1600" height="1000" loading="lazy" decoding="async" alt="A map of the beginner kanji under a night sky, shaded by how well each is known, beside the open card for moon with its readings, example words and four steps">
-                            <figcaption>Practice, with sample data: every beginner kanji, shaded by how well it's known, and one opened.</figcaption>
+                            <img class="case-preview" src="/images/projects/nano-practice.webp?v=f31db9334a" width="1600" height="1000" loading="lazy" decoding="async" alt="A map of the beginner kanji under a night sky, with a different colour for each step: blue for new, purple for knowing the meaning, teal for reading it and light green for solid. Beside it is the open card for moon, with its readings, example words and four steps">
+                            <figcaption>Practice, with sample data: every beginner kanji, coloured by how well it's known, and one opened.</figcaption>
                         </figure>
                         <h3>From N5 to N1</h3>
                         <p>Lessons follow the five JLPT levels, from beginner (N5) to advanced (N1), and get harder as I do. Finishing a level opens six new sentence patterns, and reading moves from chats between friends to short essays. A map shows how much of each level I know, and tapping one shows what's in it.</p>
@@ -219,6 +224,8 @@
                         <h2 id="decisions">Key decisions</h2>
                         <h3>Code decides, the model talks</h3>
                         <p>What to review, when it comes back and whether a quiz answer is right are all plain code, so they're predictable, testable and free. The model is kept for what needs language: conversation, new reading and judging a sentence I made up.</p>
+                        <h3>Readings checked against their level</h3>
+                        <p>Told to write for a beginner, the model still drifts toward how natives write. So up to N4, code checks each piece's grammar, words, kanji and line length before I see it. One that's too hard goes back with a list of what to fix, twice at most, and I get the easiest version. From N3 up nothing is checked, because those readings are meant to be the real thing.</p>
                         <h3>Proof instead of self-rating</h3>
                         <p>In Practice I never rate how well I know something. A right answer without a hint proves a step, a miss brings the item back the next day, and the gaps grow from one day to thirty. The placement check works the same way: it runs through items it has never asked about and stops after five misses in a row.</p>
                         <p>Reviews start with the shakiest cards rather than the oldest, and every third place goes to the one that has waited longest, so nothing is put off for good. A quick check goes through words that count as known but have never come up in a review, and a miss sends them back to learning.</p>
