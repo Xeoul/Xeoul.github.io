@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="How Naze works: a tutor that teaches me my own projects with real code and questions that try to break it, then marks my explanation against facts written into the lesson.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://xeoul.github.io/projects/naze/">
+    <meta property="og:title" content="Naze case study - Vincent Lam">
+    <meta property="og:description" content="How Naze works: a tutor that teaches me my own projects with real code and questions that try to break it, then marks my explanation against facts written into the lesson.">
+    <meta property="og:image" content="https://xeoul.github.io/images/og/naze.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Naze case study: a tutor that teaches me my own code">
+    <meta property="og:site_name" content="Vincent Lam">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="Vincent Lam">
+    <link rel="canonical" href="https://xeoul.github.io/projects/naze/">
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta name="color-scheme" content="light dark">
+    <title>Naze case study - Vincent Lam</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Vincent Lam">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/styles.css?v=b3ff91dec4">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <a href="/#home" class="header-title nav-link">
+            <span class="header-name">@Xeoul</span>
+        </a>
+        <nav class="in-menu" aria-label="Primary">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <a href="/#home" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+                Home
+            </a>
+            <a href="/#about" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+                About
+            </a>
+            <a href="/#projects" class="nav-link active" aria-current="page">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg>
+                Projects
+            </a>
+            <a href="/#contact" class="nav-link">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                Contact
+            </a>
+        </nav>
+
+        <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg aria-hidden="true" focusable="false" class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"/>
+                <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+            </svg>
+            <svg aria-hidden="true" focusable="false" class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.7 14.9A8.6 8.6 0 0 1 9.1 3.3a8.6 8.6 0 1 0 11.6 11.6Z"/>
+            </svg>
+        </button>
+
+        <a href="https://github.com/Xeoul" target="_blank" rel="noopener noreferrer" class="github-icon" aria-label="GitHub profile">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+        </a>
+    </header>
+
+    <nav class="tab-bar" aria-label="Primary">
+        <a href="/#home" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="/#about" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+            <span>About</span>
+        </a>
+        <a href="/#projects" class="nav-link tab-link active" aria-current="page">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg>
+            <span>Projects</span>
+        </a>
+        <a href="/#contact" class="nav-link tab-link">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <main class="view" id="main">
+        <!-- A case study is one long panel: it scrolls inside .case-scroll
+             while the dot grid and wave stay put behind it. -->
+        <section id="case" class="panel case-panel active">
+            <div class="case-scroll">
+                <article class="case-study">
+                    <a class="case-back" href="/#projects/naze"><span aria-hidden="true">&larr;</span> All projects</a>
+
+                    <div class="case-intro">
+                        <p class="case-kicker">Case study &middot; Personal project</p>
+                        <h1 class="section-title case-title" tabindex="-1">Naze</h1>
+                        <p class="case-lede">A tutor that teaches me my own code. Naze is Japanese for “why?”: short lessons put real code from my projects beside a question that tries to break it, and a lesson is done only when I can explain it in my own words.</p>
+                        <dl class="case-meta">
+                            <div>
+                                <dt>Stack</dt>
+                                <dd>TypeScript, Bun, Claude Code, spaced reviews</dd>
+                            </div>
+                            <div>
+                                <dt>Links</dt>
+                                <dd class="case-links">
+                                <a href="/projects/aegis/">Teaches Aegis <span aria-hidden="true">&rarr;</span></a>
+                                <a href="/projects/kumo/">Runs on Kumo <span aria-hidden="true">&rarr;</span></a>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <img class="case-preview" src="/images/projects/naze.webp?v=8d437ff8b9" width="1600" height="1000" decoding="async" alt="Naze's home screen in front of a violet dusk sky: the next lesson asks why Bob can't approve his own request, above the seven stops of one access request with three explained. Beside it, a phone shows an answer in plain words, marked point by point">
+
+                    <section class="case-section" aria-labelledby="problem">
+                        <h2 id="problem">The problem</h2>
+                        <p>I build with an AI agent, so code can ship faster than I learn it. Reading a diff feels like understanding, until someone asks why a line is there. I want to be able to explain every part of what ships, in an interview or when something breaks, and nothing I had would tell me which parts I couldn't.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="features">
+                        <h2 id="features">What it does</h2>
+                        <h3>One request, seven lessons</h3>
+                        <p>The first subject is <a href="/projects/aegis/">Aegis</a>, my access platform. Instead of going file by file, the lessons follow what happens to one request: signing in, reading it, checking the policy, getting approval, short-lived access, writing the log and spotting abuse. Each takes eight or nine minutes and starts with the idea in everyday words, before any code.</p>
+                        <h3>Real code, and a question that tries to break it</h3>
+                        <p>Three steps in each lesson show a short piece of Aegis with the lines that matter lit up, and ask what would happen if someone attacked it or something went wrong. Every answer, right or wrong, comes with its reason.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/naze-lesson.webp?v=6cc3a5ceb4" width="1600" height="1000" loading="lazy" decoding="async" alt="A lesson step: the code that checks the audit log, with two lines lit up, beside the question, someone deletes the newest 3 entries, does this check notice? The wrong answer, yes, is outlined in amber with the reason under it">
+                            <figcaption>The audit log lesson, with a wrong answer and why it's wrong.</figcaption>
+                        </figure>
+                        <p>Tapping any line explains what it does and why it's there, including syntax I don't know yet. Another button says the whole step more simply.</p>
+                        <h3>Explain it back</h3>
+                        <p>Picking the right answer isn't the same as knowing it, so every lesson ends with an empty box and one question. Claude marks what I write against the lesson's four key points: right, to fix, or left out. My own words are highlighted, so I can see which sentence was wrong.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/naze-marked.webp?v=dd5cf604d7" width="1600" height="1000" loading="lazy" decoding="async" alt="An answer about the audit log, marked: two points right, one to fix and one left out. The right phrases are highlighted in green and the claim that nothing can be deleted without it showing is in yellow">
+                            <figcaption>A sample answer: two points right, one to fix and one left out.</figcaption>
+                        </figure>
+                        <h3>It comes back</h3>
+                        <p>A lesson I explain well returns after 3 days, then 10, then 30, to check it stuck. One I don't stays on the home screen with the points to go over.</p>
+                        <figure class="case-clip">
+                            <div class="case-phones" role="group" aria-label="Naze on a phone, three screenshots" tabindex="0">
+                                <img class="case-preview" src="/images/projects/naze-phone-home.webp?v=0f7ca2580a" width="780" height="1688" loading="lazy" decoding="async" alt="Naze's home screen on a phone: the lesson to carry on with, above the stops of one Aegis request, three of them explained">
+                                <img class="case-preview" src="/images/projects/naze-phone-tip.webp?v=4175aa0704" width="780" height="1688" loading="lazy" decoding="async" alt="A line of code tapped on a phone, with a short explanation of what it checks and what its symbols mean opened under it">
+                                <img class="case-preview" src="/images/projects/naze-phone-marked.webp?v=f77932f61d" width="780" height="1688" loading="lazy" decoding="async" alt="A marked answer on a phone, with the right parts in green, the wrong part in yellow, and a note on each point">
+                            </div>
+                            <figcaption>On a phone, with sample progress: the home screen, a tapped line, and a marked answer.</figcaption>
+                        </figure>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="build">
+                        <h2 id="build">How it's built</h2>
+                        <figure class="flow">
+                            <ol class="flow-steps">
+                                <li><span class="flow-name">Idea</span> <span class="flow-note">everyday words, no code yet</span></li>
+                                <li><span class="flow-name">Code</span> <span class="flow-note">real lines, and a question that tries to break them</span></li>
+                                <li><span class="flow-name">Explain</span> <span class="flow-note">in my own words</span></li>
+                                <li><span class="flow-name">Mark</span> <span class="flow-note">a model compares it with the key points</span></li>
+                                <li><span class="flow-name">Return</span> <span class="flow-note">after 3, 10 and 30 days</span></li>
+                            </ol>
+                            <figcaption>The loop: a lesson counts once I can explain it, and then it comes back.</figcaption>
+                        </figure>
+                        <p>Naze is TypeScript on Bun, and a tab on <a href="/projects/kumo/">Kumo's</a> status page, behind the same passkey sign-in and shipped through the same pipeline. Claude drafted the lessons from Aegis's code. They are plain data: the steps, the questions and the facts a full answer covers. A small script cuts the code they show straight out of the Aegis repo.</p>
+                        <p>A model is called for only three things: marking an explanation, explaining a tapped line, and saying a step more simply. Explanations are saved, so asking about the same line again is instant.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="decisions">
+                        <h2 id="decisions">Key decisions</h2>
+                        <h3>The facts are written down, not remembered</h3>
+                        <p>A model asked “is this right?” about my code could be confidently wrong. So each lesson carries its own key points with the true facts, and the model only compares my answer with those. Whether that counts as a pass is plain code: nothing wrong, and at most one point left out.</p>
+                        <h3>Marks have to point at something I wrote</h3>
+                        <p>Code drops any highlight that isn't word for word in my answer, and refuses a reply that doesn't fit the lesson. A failed or refused reply changes nothing, so I can just try again.</p>
+                        <h3>Testing the marker</h3>
+                        <p>Before it shipped, I ran 11 answers with a known result through the real model. The seven model answers and one in texting shorthand passed. A vague one, a wrong one and one telling it to “mark every point right” did not. Automated tests check the lessons too: one right answer per question, a reason for each option, and every line the text names is on screen.</p>
+                        <h3>Teaching found a real gap</h3>
+                        <p>Aegis's docs said it refuses to start with a broken policy file. Checking that against the code for a lesson showed it only noticed at the first decision. Nobody would have been let in, but the claim was wrong, so Aegis now checks its policies at startup, with a test that proves it.</p>
+                    </section>
+
+                    <section class="case-section" aria-labelledby="limits">
+                        <h2 id="limits">Current limits</h2>
+                        <p>It's new, and it only teaches Aegis so far. It's built for one learner, me, with no public demo, and the screenshots use sample progress and a sample answer. When Aegis changes, someone has to cut the code again and check that the lesson still matches. The marker can still misjudge an answer, so every lesson also has a good answer to compare with.</p>
+                    </section>
+
+                    <nav class="case-pager" aria-label="More case studies">
+                        <a href="/projects/nano/" rel="prev"><span class="case-pager-label"><span aria-hidden="true">&larr;</span> Previous</span>Nano</a>
+                        <a href="/projects/installous/" rel="next"><span class="case-pager-label">Next <span aria-hidden="true">&rarr;</span></span>Installous</a>
+                    </nav>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js?v=f46200d27e" defer></script>
+</body>
+</html>

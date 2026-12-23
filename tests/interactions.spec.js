@@ -6,7 +6,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const { GITHUB_FIXTURES, GITHUB_SNAPSHOT, mockGitHub, watchErrors, navLink, panelOffsets, expectSettled } = require('./helpers');
 
 const PANELS = ['home', 'about', 'projects', 'contact'];
-const CASE_STUDIES = ['aegis', 'kumo', 'nano', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'];
+const CASE_STUDIES = ['aegis', 'kumo', 'nano', 'naze', 'installous', 'nagare', 'privacy-blocker', 'sous-chef'];
 // Each write-up, and where its back link goes.
 const WRITE_UPS = [['cedar-in-the-browser', /\/projects\/aegis\/$/], ['ai-agent-on-my-nas', /\/#projects$/], ['iphone-backup', /\/#projects$/], ['homelab', /\/#projects$/]];
 
