@@ -10,7 +10,7 @@
   @font-face { font-family: "Carlito"; src: url("fonts/Carlito-Bold.ttf"); font-weight: 700; font-style: normal; }
   @font-face { font-family: "Carlito"; src: url("fonts/Carlito-Italic.ttf"); font-weight: 400; font-style: italic; }
   @font-face { font-family: "Carlito"; src: url("fonts/Carlito-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
-  @page { size: Letter; margin: 0.5in; }
+  @page { size: Letter; margin: 0.42in 0.5in; }
   :root { --ink: #111; --accent: #1f3a7a; --muted: #333; }
   * { box-sizing: border-box; }
   body { font: 10pt/1.25 "Carlito", sans-serif; text-rendering: geometricPrecision; color: var(--ink); margin: 0; }
@@ -21,7 +21,7 @@
   .contact { margin: 1pt 0 0; }
   .contact span { color: var(--accent); }
   .summary { margin: 4pt 0 0; }
-  h2 { font-size: 10.2pt; letter-spacing: 0.3pt; text-transform: uppercase; color: var(--accent); border-bottom: 1.1pt solid var(--accent); margin: 9.5pt 0 3.5pt; padding-bottom: 0.5pt; }
+  h2 { font-size: 10.2pt; letter-spacing: 0.3pt; text-transform: uppercase; color: var(--accent); border-bottom: 1.1pt solid var(--accent); margin: 8.5pt 0 3.5pt; padding-bottom: 0.5pt; }
   .skills p { margin: 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .row .when { white-space: nowrap; font-style: italic; }
@@ -46,16 +46,16 @@
 <h2>Skills</h2>
 <div class="skills">
   <p><b>Languages:</b> Python, TypeScript, JavaScript, SQL, Java, R</p>
-  <p><b>Frameworks &amp; tools:</b> FastAPI, React, Next.js, Bun, Docker, Linux, Git, GitHub Actions, pytest, Playwright, Power Automate</p>
+  <p><b>Frameworks &amp; tools:</b> FastAPI, Node.js, React, Next.js, MongoDB, Docker, Linux, Git, GitHub Actions, pytest, Playwright</p>
   <p><b>Identity &amp; access:</b> OIDC/JWT, SCIM 2.0, MFA, WebAuthn, ABAC/RBAC, Cedar policy-as-code, least privilege, AWS IAM/STS</p>
   <p><b>Security:</b> STRIDE threat modeling, NIST 800-53 / SOC 2 mapping, audit logging, SIEM export (OCSF), CodeQL, Bandit</p>
   <p><b>AI:</b> Claude API, tool use, structured outputs, prompt injection defense, agent permissioning</p>
 </div>
 
-<h2>Projects (2026)</h2>
+<h2>Projects</h2>
 
 <div class="proj">
-  <div class="row"><div><b>Aegis</b> &ndash; Just-in-time access platform &nbsp;|&nbsp; Python, FastAPI, Cedar, Auth0, AWS STS, Docker</div><div class="links"><a href="https://xeoul.github.io/aegis/">Live demo</a> | <a href="https://github.com/Xeoul/aegis">Code</a></div></div>
+  <div class="row"><div><b>Aegis</b> &ndash; Just-in-time access platform &nbsp;|&nbsp; Python, FastAPI, Cedar, Auth0, AWS STS, Docker</div><div class="links">2026 | <a href="https://xeoul.github.io/aegis/">Live demo</a> | <a href="https://github.com/Xeoul/aegis">Code</a></div></div>
   <ul>
     <li>Built a platform that replaces standing access with temporary grants: Cedar policies decide each request on user and resource attributes, and approved grants become scoped AWS STS credentials that expire automatically.</li>
     <li>Integrated Auth0 sign-in (OIDC), MFA step-up and SCIM 2.0 provisioning; offboarding a user revokes access immediately.</li>
@@ -66,7 +66,7 @@
 </div>
 
 <div class="proj">
-  <div class="row"><div><b>Kumo</b> &ndash; Self-hosted AI agent built on Claude Code &nbsp;|&nbsp; TypeScript, Bun, Docker, GitHub Actions, WebAuthn</div><div class="links"><a href="https://xeoul.github.io/projects/kumo/">Case study</a></div></div>
+  <div class="row"><div><b>Kumo</b> &ndash; Self-hosted AI agent built on Claude Code &nbsp;|&nbsp; TypeScript, Bun, Docker, GitHub Actions, WebAuthn</div><div class="links">2026 | <a href="https://xeoul.github.io/projects/kumo/">Case study</a></div></div>
   <ul>
     <li>Threat-modeled the agent as a privileged identity, then restricted it to a non-root container, one allow-listed user, approvals for destructive commands and a no-network sandbox for untrusted scripts.</li>
     <li>Built its CI/CD pipeline: every change is a pull request with automated checks, deployed in one tap with rollback on failure.</li>
@@ -75,10 +75,18 @@
 </div>
 
 <div class="proj">
-  <div class="row"><div><b>Nano</b> &ndash; Adaptive AI Japanese tutor &nbsp;|&nbsp; TypeScript, Bun, Claude, spaced repetition</div><div class="links"><a href="https://xeoul.github.io/projects/nano/">Case study</a></div></div>
+  <div class="row"><div><b>Nano</b> &ndash; Adaptive AI Japanese tutor &nbsp;|&nbsp; TypeScript, Bun, Claude, spaced repetition</div><div class="links">2026 | <a href="https://xeoul.github.io/projects/nano/">Case study</a></div></div>
   <ul>
-    <li>Built lessons, quizzes and chat around one learner record covering five JLPT levels and about 7,800 words.</li>
-    <li>Kept AI output reliable by validating it in code and running 500+ automated checks against a fake model.</li>
+    <li>Built adaptive lessons and quizzes across five JLPT levels, with AI output validated in code and 500+ automated checks.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <div class="row"><div><b>W.E.M.U 2.0</b> &ndash; Form-migration app for the CA Dept. of Consumer Affairs &nbsp;|&nbsp; Node.js, Express, MongoDB</div><div class="links">Senior project, 2024</div></div>
+  <ul>
+    <li>Collaborated on a team of 8 in Scrum sprints, with ticketed work and pull requests, for a department overseeing 3.4M licenses.</li>
+    <li>Implemented access control that checks Microsoft Graph group membership before a page loads.</li>
+    <li>Wrote a tool that compares forms across development, test and production databases to flag when a migration is needed.</li>
   </ul>
 </div>
 
@@ -98,13 +106,12 @@
   <div><b>California Department of Health Care Services</b></div>
   <div class="row"><div class="sub">Student Assistant &ndash; Public Hospital Redirection Payments &amp; Veterans Homes Programs</div><div class="when">Jan 2025 &ndash; Jun 2025</div></div>
   <ul>
-    <li>Reconciled thousands of claims and financial reports per cycle for state and federal reimbursement programs, catching and resolving discrepancies before payment release.</li>
+    <li>Reconciled thousands of claims and financial reports per cycle, resolving discrepancies before payment release.</li>
   </ul>
   <div class="row" style="margin-top:2pt"><div class="sub">Student Assistant &ndash; SharePoint Program &amp; Records Support</div><div class="when">Nov 2022 &ndash; Apr 2024</div></div>
   <ul>
     <li>Helped build a Power Automate flow that replaced manual monthly, quarterly and annual document sends.</li>
-    <li>Built a staff landing page on the Outlook Global Address List, with access limited to designated staff.</li>
-    <li>Resolved SharePoint access issues and broken links; checked content for accuracy, metadata and accessibility.</li>
+    <li>Built a staff landing page on the Outlook Global Address List and resolved SharePoint access issues and broken links.</li>
   </ul>
 </div>
 
