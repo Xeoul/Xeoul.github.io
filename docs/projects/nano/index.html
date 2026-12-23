@@ -164,7 +164,11 @@
                             <figcaption>The family of 電, with sample data: telephone is new, but its second kanji is already known from the verb to speak.</figcaption>
                         </figure>
                         <h3>Listening, and my own mistakes</h3>
-                        <p>Listening rounds play six short lines, and I pick the word I heard from three that sound alike. A word I miss comes back in review as sound only. Every sentence Nano has corrected, in chat or in a scene, comes back too, until I get it right on three different days.</p>
+                        <p>Listening rounds play six short lines, and I pick the word I heard from three that sound alike. A word I miss comes back in review as sound only. Every sentence Nano has corrected, in chat or in a scene, comes back too, until I get it right on three different days. They also choose what I build: two of the day's four sentences practise whatever I get wrong most, like a missing は or the past tense.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/nano-mine.webp?v=cc4a4dab3d" width="1600" height="1000" loading="lazy" decoding="async" alt="Building the sentence This curry isn't spicy, picked because of an earlier mistake that is shown crossed out: the wrong ending is marked in amber with the reason. Beside it, a phone asks what the word for I means, seven words into a check of twenty">
+                            <figcaption>With sample data: a sentence picked from an old mistake, and the quick word check.</figcaption>
+                        </figure>
                         <figure class="case-clip">
                             <div class="case-phones" role="group" aria-label="Scenes, listening and mistakes on a phone, three screenshots" tabindex="0">
                                 <img class="case-preview" src="/images/projects/nano-phone-scene.webp?v=b4ac5a991d" width="780" height="1688" loading="lazy" decoding="async" alt="The café scene on a phone, with a corrected sentence under the reply and a hint for the next goal">
@@ -211,10 +215,11 @@
                         <p>What to review, when it comes back and whether a quiz answer is right are all plain code, so they're predictable, testable and free. The model is kept for what needs language: conversation, new reading and judging a sentence I made up.</p>
                         <h3>Proof instead of self-rating</h3>
                         <p>In Practice I never rate how well I know something. A right answer without a hint proves a step, a miss brings the item back the next day, and the gaps grow from one day to thirty. The placement check works the same way: it runs through items it has never asked about and stops after five misses in a row.</p>
+                        <p>Reviews start with the shakiest cards rather than the oldest, and every third place goes to the one that has waited longest, so nothing is put off for good. A quick check goes through words that count as known but have never come up in a review, and a miss sends them back to learning.</p>
                         <h3>Small, reversible self-tuning</h3>
                         <p>After each session Nano can make up to two small changes to its own teaching notes. Each one is validated, logged with a reason and announced, and one command undoes it. Difficulty aims for 80 to 85% right over my last 20 answers.</p>
                         <h3>Tests that cost nothing</h3>
-                        <p>538 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
+                        <p>542 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="limits">
