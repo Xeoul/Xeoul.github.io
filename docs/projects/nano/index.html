@@ -131,9 +131,9 @@
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
                         <h3>A ten-minute lesson a day</h3>
-                        <p>Four short steps on everyday topics: read a dialogue and tap any word for its meaning, build sentences from pieces, write one of my own and get it checked, then review what's due. Each step is a card that shows a little of what's inside, and the next one is always in front.</p>
+                        <p>Four short steps on everyday topics: read a dialogue and tap any word for its meaning, build sentences from pieces, say something of my own, then review what's due. Each step is a card that shows a little of what's inside, and the next one is always in front.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/nano-today.webp?v=07f341a6f2" width="1600" height="1000" loading="lazy" decoding="async" alt="Today's four steps as cards with their own skies under a night sky: Read is the large sunset card with a line from the dialogue, beside smaller cards for Build, Say it and Review, above tiles for listening, scenes, mistakes and practice">
+                            <img class="case-preview" src="/images/projects/nano-today.webp?v=9cfe88690b" width="1600" height="1000" loading="lazy" decoding="async" alt="Today's four steps as cards with their own skies under a night sky: Read is the large sunset card with a line from the dialogue, beside smaller cards for Build, Speak and Review, above tiles for listening, scenes, mistakes and practice">
                             <figcaption>Today's lesson, with sample data: the next step is the big card.</figcaption>
                         </figure>
                         <p>Reading looks like an open book, with the Japanese running down the page from right to left as it does in print, and one button turns it sideways.</p>
@@ -151,8 +151,13 @@
                             <img class="case-preview" src="/images/projects/nano-build.webp?v=a6bb845a6b" width="1600" height="1000" loading="lazy" decoding="async" alt="Building the sentence This game is a little difficult from pieces: the wrong particle is marked in amber, with the reason it is wrong and the two particles explained side by side">
                             <figcaption>Building, with sample data: the wrong particle, why it's wrong, and the two compared.</figcaption>
                         </figure>
+                        <p>Speak starts from my own thought. Nano asks an everyday question, I answer in English, Japanese or a mix, and it becomes one sentence at my level that I put together and then say from memory, out loud or typed. At most one thing gets corrected before I try again. Sentences I've learned to say come back after 3, 7 and 21 days with a new question.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/nano-speak.webp?v=e8ebaf7b79" width="1600" height="1000" loading="lazy" decoding="async" alt="A spoken sentence about watching a movie at home with one small word corrected: the wrong particle is crossed out in amber, the right one is green, and an older sentence with the same mix-up is shown below">
+                            <figcaption>Speaking, with sample data: one small word to fix, and the last time I mixed up the same two.</figcaption>
+                        </figure>
                         <h3>Practice without the chat</h3>
-                        <p>A quiz space for kanji, words and grammar. A kanji or word climbs from its meaning, to reading it, to picking it from English, to using it in a sentence, and a step counts only when I get it right without a hint. A round takes what's due first, then what's weakest, then a few new ones. Tapping a kanji on the map opens its card, with its readings, example words and a sentence I can listen to.</p>
+                        <p>A quiz space for kanji, words and grammar. A kanji or word climbs from its meaning, to reading it, to picking it from English, to using it in a sentence, and a step counts only when I get it right without a hint. A round takes what's due first, then what's weakest, then a few new ones. After any answer, one button asks why: Nano cuts the sentence into parts, says what each one does, and takes follow-up questions without ending the round. Tapping a kanji on the map opens its card, with its readings, example words and a sentence I can listen to.</p>
                         <figure class="case-clip">
                             <img class="case-preview" src="/images/projects/nano-practice.webp?v=f31db9334a" width="1600" height="1000" loading="lazy" decoding="async" alt="A map of the beginner kanji under a night sky, with a different colour for each step: blue for new, purple for knowing the meaning, teal for reading it and light green for solid. Beside it is the open card for moon, with its readings, example words and four steps">
                             <figcaption>Practice, with sample data: every beginner kanji, coloured by how well it's known, and one opened.</figcaption>
@@ -199,9 +204,9 @@
                             <div class="case-phones" role="group" aria-label="Nano on a phone, three screenshots" tabindex="0">
                                 <img class="case-preview" src="/images/projects/nano-phone-read.webp?v=ad4c30fcf3" width="780" height="1688" loading="lazy" decoding="async" alt="The reading step on a phone: a short dialogue in vertical Japanese on a paper page, with the word for spicy tapped and its reading and meaning in a card at the bottom">
                                 <img class="case-preview" src="/images/projects/nano-phone-kanji.webp?v=6d6615f0ad" width="780" height="1688" loading="lazy" decoding="async" alt="The kanji for person on a phone: its readings, example words and a sentence with play buttons, then its four steps, with the meaning proven and the three harder ones not yet">
-                                <img class="case-preview" src="/images/projects/nano-phone-gap.webp?v=85a6241c48" width="780" height="1688" loading="lazy" decoding="async" alt="A grammar question on a phone answered wrong, with the right answer, the reason, and a button to ask Nano why">
+                                <img class="case-preview" src="/images/projects/nano-phone-gap.webp?v=5cf2e712e2" width="780" height="1688" loading="lazy" decoding="async" alt="A grammar question on a phone answered wrong. Under the right answer, Nano explains the sentence in three parts, with a box to ask something else">
                             </div>
-                            <figcaption>On a phone, with sample data: a word tapped while reading, one kanji's four steps, and a wrong answer explained.</figcaption>
+                            <figcaption>On a phone, with sample data: a word tapped while reading, one kanji's four steps, and Nano explaining why a sentence is built the way it is.</figcaption>
                         </figure>
                     </section>
 
@@ -217,7 +222,7 @@
                             </ol>
                             <figcaption>The loop: every answer changes what Nano teaches next.</figcaption>
                         </figure>
-                        <p>Nano is TypeScript on Bun, running in <a href="/projects/kumo/">Kumo's</a> container on my NAS. The curriculum is an offline copy of OpenJLPT data that I first built for <a href="/projects/nagare/">Nagare</a>: about 7,800 words and 526 grammar points across the five JLPT levels, with example sentences. Claude writes the chat replies and reading pieces, and checks free writing.</p>
+                        <p>Nano is TypeScript on Bun, running in <a href="/projects/kumo/">Kumo's</a> container on my NAS. The curriculum is an offline copy of OpenJLPT data that I first built for <a href="/projects/nagare/">Nagare</a>: about 7,800 words and 526 grammar points across the five JLPT levels, with example sentences. Claude writes the chat replies and reading pieces, checks what I say or write, and explains answers when I ask.</p>
                         <p>A chat prompt is put together from small blocks for each message: what I know, my weak spots, the current lesson and what's due. The reply is then checked by ordinary code before I see it.</p>
                     </section>
 
@@ -233,7 +238,7 @@
                         <h3>Small, reversible self-tuning</h3>
                         <p>After each session Nano can make up to two small changes to its own teaching notes. Each one is validated, logged with a reason and announced, and one command undoes it. Difficulty aims for 80 to 85% right over my last 20 answers.</p>
                         <h3>Tests that cost nothing</h3>
-                        <p>550 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
+                        <p>567 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="limits">
