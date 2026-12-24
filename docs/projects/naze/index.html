@@ -122,7 +122,7 @@
                         </dl>
                     </div>
 
-                    <img class="case-preview" src="/images/projects/naze.webp?v=8d437ff8b9" width="1600" height="1000" decoding="async" alt="Naze's home screen in front of a violet dusk sky: the next lesson asks why Bob can't approve his own request, above the seven stops of one access request with three explained. Beside it, a phone shows an answer in plain words, marked point by point">
+                    <img class="case-preview" src="/images/projects/naze.webp?v=cc8d2c154e" width="1600" height="1000" decoding="async" alt="Naze's home screen in front of a violet dusk sky: the next lesson asks why Bob can't approve his own request, above the seven stops of one access request with three explained. Beside it, a phone shows a lesson opening with a drawing of how one audit log entry vouches for the last">
 
                     <section class="case-section" aria-labelledby="problem">
                         <h2 id="problem">The problem</h2>
@@ -132,27 +132,31 @@
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
                         <h3>One request, seven lessons</h3>
-                        <p>The first subject is <a href="/projects/aegis/">Aegis</a>, my access platform. Instead of going file by file, the lessons follow what happens to one request: signing in, reading it, checking the policy, getting approval, short-lived access, writing the log and spotting abuse. Each takes eight or nine minutes and starts with the idea in everyday words, before any code.</p>
-                        <h3>Real code, and a question that tries to break it</h3>
-                        <p>Three steps in each lesson show a short piece of Aegis with the lines that matter lit up, and ask what would happen if someone attacked it or something went wrong. Every answer, right or wrong, comes with its reason.</p>
+                        <p>The first subject is <a href="/projects/aegis/">Aegis</a>, my access platform. Instead of going file by file, the lessons follow what happens to one request: signing in, reading it, checking the policy, getting approval, short-lived access, writing the log and spotting abuse. Each takes eight or nine minutes and starts with the idea, drawn as a picture and told in everyday words, before any code.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/naze-lesson.webp?v=6cc3a5ceb4" width="1600" height="1000" loading="lazy" decoding="async" alt="A lesson step: the code that checks the audit log, with two lines lit up, beside the question, someone deletes the newest 3 entries, does this check notice? The wrong answer, yes, is outlined in amber with the reason under it">
-                            <figcaption>The audit log lesson, with a wrong answer and why it's wrong.</figcaption>
+                            <img class="case-preview" src="/images/projects/naze-idea.webp?v=bc920cf39c" width="1600" height="1000" loading="lazy" decoding="async" alt="The first step of the audit log lesson, titled Every entry vouches for the last: a paper slip for entry 3 holds entry 2's fingerprint. On one side a thief who changes entry 2 is given away, on the other nothing is changed and every link holds">
+                            <figcaption>The audit log lesson opens with a picture of the idea.</figcaption>
+                        </figure>
+                        <h3>Real code, and a question that tries to break it</h3>
+                        <p>Three steps in each lesson show a short piece of Aegis with the lines that matter lit up, and ask what would happen if someone attacked it or something went wrong. Every answer, right or wrong, comes with its reason, and the right one marks the line in the code that decides it.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/naze-lesson.webp?v=403f5a1769" width="1600" height="1000" loading="lazy" decoding="async" alt="A lesson step: the code that checks the audit log, with two lines lit up, beside the question, someone deletes the newest 3 entries, does this check notice? The wrong answer, yes, is in amber and the right one, no, is in green, each with its reason. A banner under the last line of code says, three entries gone, still valid">
+                            <figcaption>The same lesson after a wrong answer, then the right one. The code shows where it happens.</figcaption>
                         </figure>
                         <p>Tapping any line explains what it does and why it's there, including syntax I don't know yet. Another button says the whole step more simply.</p>
                         <h3>Explain it back</h3>
-                        <p>Picking the right answer isn't the same as knowing it, so every lesson ends with an empty box and one question. Claude marks what I write against the lesson's four key points: right, to fix, or left out. My own words are highlighted, so I can see which sentence was wrong.</p>
+                        <p>Picking the right answer isn't the same as knowing it, so every lesson ends with an empty box and one question. Claude marks what I write against the lesson's four key points: right, to fix, or left out. Each point is a small picture, and one I left out is only an outline. My own words are highlighted, so I can see which sentence was wrong.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/naze-marked.webp?v=dd5cf604d7" width="1600" height="1000" loading="lazy" decoding="async" alt="An answer about the audit log, marked: two points right, one to fix and one left out. The right phrases are highlighted in green and the claim that nothing can be deleted without it showing is in yellow">
+                            <img class="case-preview" src="/images/projects/naze-marked.webp?v=f024515547" width="1600" height="1000" loading="lazy" decoding="async" alt="An answer about the audit log, marked on four picture tiles: two points right, one to fix in amber and one left out as an outline. Below, the right phrases are highlighted in green and the claim that nothing can be deleted without it showing is in yellow">
                             <figcaption>A sample answer: two points right, one to fix and one left out.</figcaption>
                         </figure>
                         <h3>It comes back</h3>
                         <p>A lesson I explain well returns after 3 days, then 10, then 30, to check it stuck. One I don't stays on the home screen with the points to go over.</p>
                         <figure class="case-clip">
                             <div class="case-phones" role="group" aria-label="Naze on a phone, three screenshots" tabindex="0">
-                                <img class="case-preview" src="/images/projects/naze-phone-home.webp?v=0f7ca2580a" width="780" height="1688" loading="lazy" decoding="async" alt="Naze's home screen on a phone: the lesson to carry on with, above the stops of one Aegis request, three of them explained">
-                                <img class="case-preview" src="/images/projects/naze-phone-tip.webp?v=4175aa0704" width="780" height="1688" loading="lazy" decoding="async" alt="A line of code tapped on a phone, with a short explanation of what it checks and what its symbols mean opened under it">
-                                <img class="case-preview" src="/images/projects/naze-phone-marked.webp?v=f77932f61d" width="780" height="1688" loading="lazy" decoding="async" alt="A marked answer on a phone, with the right parts in green, the wrong part in yellow, and a note on each point">
+                                <img class="case-preview" src="/images/projects/naze-phone-home.webp?v=38150a0dc3" width="780" height="1688" loading="lazy" decoding="async" alt="Naze's home screen on a phone: the lesson to carry on with, above the stops of one Aegis request, three of them explained">
+                                <img class="case-preview" src="/images/projects/naze-phone-tip.webp?v=b9ff88ea48" width="780" height="1688" loading="lazy" decoding="async" alt="A line of code tapped on a phone, with a short explanation of what it checks and what its symbols mean opened under it">
+                                <img class="case-preview" src="/images/projects/naze-phone-marked.webp?v=2ccf76b4dc" width="780" height="1688" loading="lazy" decoding="async" alt="A marked answer on a phone: four picture tiles, two right, one to fix and one left out, each with a note">
                             </div>
                             <figcaption>On a phone, with sample progress: the home screen, a tapped line, and a marked answer.</figcaption>
                         </figure>
@@ -162,7 +166,7 @@
                         <h2 id="build">How it's built</h2>
                         <figure class="flow">
                             <ol class="flow-steps">
-                                <li><span class="flow-name">Idea</span> <span class="flow-note">everyday words, no code yet</span></li>
+                                <li><span class="flow-name">Idea</span> <span class="flow-note">a picture and everyday words</span></li>
                                 <li><span class="flow-name">Code</span> <span class="flow-note">real lines, and a question that tries to break them</span></li>
                                 <li><span class="flow-name">Explain</span> <span class="flow-note">in my own words</span></li>
                                 <li><span class="flow-name">Mark</span> <span class="flow-note">a model compares it with the key points</span></li>
