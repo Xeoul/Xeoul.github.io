@@ -5,7 +5,7 @@
     "name": "Installous",
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-12-23T18:57:38Z",
+    "pushed_at": "2026-12-24T18:40:54Z",
     "html_url": "https://github.com/Xeoul/Installous",
     "language": "TypeScript",
     "stargazers_count": 0
@@ -14,7 +14,7 @@
     "name": "aegis",
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-12-22T21:00:45Z",
+    "pushed_at": "2026-12-23T23:54:14Z",
     "html_url": "https://github.com/Xeoul/aegis",
     "language": "Python",
     "stargazers_count": 0
@@ -150,6 +150,15 @@
   ],
   "/repos/Xeoul/aegis/commits?per_page=10": [
    {
+    "html_url": "https://github.com/Xeoul/aegis/commit/a2fa0ab32a2dd6fc51b9ed7c99c9065ca5b049dd",
+    "commit": {
+     "message": "Check the policies when the app starts (#48)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-23T23:53:25Z"
+     }
+    }
+   },
+   {
     "html_url": "https://github.com/Xeoul/aegis/commit/d1eff37e1b17a319d2bbe74a9272e75095caf00d",
     "commit": {
      "message": "README: tour of the new demo (#47)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
@@ -227,15 +236,6 @@
      "message": "Merge pull request #34 from Xeoul/claude/demo-gif\n\nAdd a demo tour GIF to the README; fix stray \"null\" in two demo views",
      "committer": {
       "date": "2026-10-03T21:16:20Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/aegis/commit/6c8ce75bb472b9c51b5a9c147b8474e83d181a71",
-    "commit": {
-     "message": "Add a demo tour GIF to the README; fix stray \"null\" in two demo views\n\nThe README now opens with a 33-second tour of the live demo: a request,\nMFA step-up, approval, a denial with reasons, prompt-injection flagging,\ntruncation caught by a signed checkpoint, SCIM offboarding and a what-if\nquestion. Captured from the built site with Playwright and assembled with\nPillow (960 px, 784 KB).\n\nCapturing it showed a bug: Element.replaceChildren() inserts null as the\ntext \"null\" (unlike the page's h() helper, which skips it), so \"null\"\nappeared above the Active grants list for anyone who isn't an auditor, and\non the Identity provider tab before the first SCIM call.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01LaZ1uNj9US1CWJ1Q1V1XJo",
-     "committer": {
-      "date": "2026-10-03T21:03:48Z"
      }
     }
    }
