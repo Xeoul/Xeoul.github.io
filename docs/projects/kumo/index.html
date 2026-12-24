@@ -121,7 +121,7 @@
                         </dl>
                     </div>
 
-                    <img class="case-preview" src="/images/projects/kumo.webp?v=64fa1c3fcd" width="800" height="500" decoding="async" alt="Kumo on a desktop and on a phone, in front of a moon and layered night clouds. Both show the same chat: a request, its steps folded into one line, and a reply with a large picture">
+                    <img class="case-preview" src="/images/projects/kumo.webp?v=10c5870846" width="800" height="500" decoding="async" alt="Kumo on a desktop and on a phone, in front of a moon and layered night clouds. Both show the same chat: a request, its steps folded into one line, and a reply with a large picture">
 
                     <section class="case-section" aria-labelledby="problem">
                         <h2 id="problem">The problem</h2>
@@ -131,9 +131,9 @@
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
                         <h3>A chat that shows its work</h3>
-                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. It's one conversation. Each request's steps fold into a single line with the files touched, lines changed and test result, and a tap opens them like an audit log. While it works, the line at the bottom names the step it's on now. On a desktop, a panel beside the chat ticks off the current request's steps and lists what's waiting on me and what was done today.</p>
+                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. It's one conversation. Each request's steps fold into a single line with the files touched, lines changed and test result, and a tap opens them like an audit log. While it works, the line at the bottom names the step it's on now. On a desktop, a panel beside the chat ticks off the current request's steps, shows each change that's ready with its picture and a Ship button, and lists what was done today.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/kumo-steps.webp?v=3e1856a1f0" width="1600" height="1000" loading="lazy" decoding="async" alt="A request, make the reading page easier to follow, above its opened steps: a file read, a search, an edit with its lines in green and red, and a test run with 74 passing. Beside them, the panel ticks off the same steps and lists what is waiting on me">
+                            <img class="case-preview" src="/images/projects/kumo-steps.webp?v=59001fe17f" width="1600" height="1000" loading="lazy" decoding="async" alt="A request, make the reading page easier to follow, above its opened steps: a file read, a search, an edit with its lines in green and red, and a test run with 74 passing. Beside them, the panel ticks off the same steps, above a change that is ready, with its picture and a Ship button">
                             <figcaption>A request, its steps opened, and the panel that follows along, with sample data.</figcaption>
                         </figure>
                         <p>Once a pull request passes its checks, a card with See changes and Ship appears right under the reply that announced it.</p>
@@ -142,10 +142,10 @@
                             <figcaption>See changes, with sample data: what's different, before I ship it.</figcaption>
                         </figure>
                         <h3>Changes I approve before they ship</h3>
-                        <p>Every change it makes to itself is a pull request. The pipeline view lists what's ready, still checking, failing or already live, and picking one shows what it does in a few lines, its screenshots, how long each test suite took and what shipping it will restart. A failed check gets one automatic rerun, and after that a tap shows which test failed and what it said. Ship merges it, and the agent deploys it to the NAS.</p>
+                        <p>Every change it makes to itself is a pull request. The pipeline view shows what's ready as cards with a picture, above what's still checking, failing or already live. Picking one shows what it does in a few lines, its screenshots at a readable size, how long each test suite took and what shipping it will restart. A failed check gets one automatic rerun, and after that a tap shows which test failed and what it said. Ship merges it, and the agent deploys it to the NAS.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/kumo-ship.webp?v=bffd91c1e1" width="1600" height="1000" loading="lazy" decoding="async" alt="A change in the pipeline view: a short summary, its screenshots and a Ship button, with cards for the time each test suite took and what happens when it ships">
-                            <figcaption>From the pipeline view, with sample data: what a change does, how it looks and what shipping it will restart.</figcaption>
+                            <img class="case-preview" src="/images/projects/kumo-ship.webp?v=9ee0753a39" width="1600" height="1000" loading="lazy" decoding="async" alt="The pipeline on a desktop: two changes ready to ship as cards with pictures, one still checking and the ones already live. Beside them, the first is open with a short summary, large screenshots and a Ship button, above the time each test suite took and what happens when it ships">
+                            <figcaption>The pipeline on a desktop, with sample data: what's ready, what a change does, how it looks and what shipping it will restart.</figcaption>
                         </figure>
                         <h3>Built for a phone first</h3>
                         <p>Three tabs cover everything: the chat, learning (Nano and Naze), and status (the pipeline and the NAS). In the pipeline, each change waiting on me gets a card with its screenshot, and any screenshot opens full screen to pinch and zoom. Past chats sit in a drawer that follows my finger. Each one is listed by a short summary of what changed, written by a small model, and opens to the files changed, the diff and the screenshots. A mic button takes a voice note, transcribed on the NAS and dropped into the message box to edit. Replies, approval requests and alerts arrive as Web Push notifications, and the app's icon carries the number of changes waiting for me.</p>
