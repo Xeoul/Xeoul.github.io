@@ -146,7 +146,7 @@
                             <img class="case-preview" src="/images/projects/nano-check.webp?v=374e4dcc34" width="1600" height="1000" loading="lazy" decoding="async" alt="A question in Japanese about why the writer was sad, beside a short story about a red umbrella: the wrong answer is outlined in amber, the right one in green, and the line that gives the reason is highlighted in the story">
                             <figcaption>The questions, with sample data: a wrong answer, and the line that gives the right one.</figcaption>
                         </figure>
-                        <p>Then I build sentences from pieces. When I pick the wrong particle it says why and shows the two side by side, and the mix-ups I repeat come back as practice.</p>
+                        <p>Then I build sentences from pieces, tapping each one or dragging it into place. When I pick the wrong particle it says why and shows the two side by side, and the mix-ups I repeat come back as practice.</p>
                         <figure class="case-clip">
                             <img class="case-preview" src="/images/projects/nano-build.webp?v=a6bb845a6b" width="1600" height="1000" loading="lazy" decoding="async" alt="Building the sentence This game is a little difficult from pieces: the wrong particle is marked in amber, with the reason it is wrong and the two particles explained side by side">
                             <figcaption>Building, with sample data: the wrong particle, why it's wrong, and the two compared.</figcaption>
@@ -172,9 +172,9 @@
                             <figcaption>On a phone, with sample data: progress through N5, practice set to N4 only, and a question with its level on it.</figcaption>
                         </figure>
                         <h3>From N5 to N1</h3>
-                        <p>Lessons follow the five JLPT levels, from beginner (N5) to advanced (N1), and get harder as I do. Finishing a level opens six new sentence patterns, and reading moves from chats between friends to short essays. A map shows how much of each level I know, and tapping one shows what's in it.</p>
+                        <p>Lessons follow the five JLPT levels, from beginner (N5) to advanced (N1), and get harder as I do. Finishing a level opens six new sentence patterns, and reading moves from chats between friends to short essays. A map shows how much of each level I know, with anything I've only started counting half, and tapping one shows what's in it.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/nano-road.webp?v=a34dfe74b6" width="1600" height="1000" loading="lazy" decoding="async" alt="The five levels from N5 to N1 as cards with the words, kanji and patterns known in each, above six N1 sentence patterns. Beside them, a phone shows an N1 reading about convenience in vertical Japanese">
+                            <img class="case-preview" src="/images/projects/nano-road.webp?v=062ec3a604" width="1600" height="1000" loading="lazy" decoding="async" alt="The five levels from N5 to N1 as cards with the words, kanji and patterns known in each, above six N1 sentence patterns. Beside them, a phone shows an N1 reading about convenience in vertical Japanese">
                             <figcaption>With sample data: the road to N1, the sentence patterns at the far end, and a reading at the hardest level.</figcaption>
                         </figure>
                         <h3>Short scenes with a goal</h3>
@@ -195,7 +195,7 @@
                             <figcaption>The family of 電, with sample data: telephone is new, but its second kanji is already known from the verb to speak.</figcaption>
                         </figure>
                         <h3>Listening, and my own mistakes</h3>
-                        <p>Listening rounds play six short lines, and I pick the word I heard from three that sound alike. A word I miss comes back in review as sound only. Every sentence Nano has corrected, in chat or in a scene, comes back too, until I get it right on three different days. They also choose what I build: two of the day's four sentences practise whatever I get wrong most, like a missing は or the past tense.</p>
+                        <p>Listening rounds play six short lines, and I pick the word I heard from three that sound alike. A word I miss comes back in review as sound only. Every sentence Nano has corrected, in chat or in a scene, comes back too, until I get it right on three different days. The readings sit above the kanji, and after I answer, tapping a word shows what it means. My mistakes also choose what I build: two of the day's four sentences practise whatever I get wrong most, like a missing は or the past tense.</p>
                         <figure class="case-clip">
                             <img class="case-preview" src="/images/projects/nano-mine.webp?v=cc4a4dab3d" width="1600" height="1000" loading="lazy" decoding="async" alt="Building the sentence This curry isn't spicy, picked because of an earlier mistake that is shown crossed out: the wrong ending is marked in amber with the reason. Beside it, a phone asks what the word for I means, seven words into a check of twenty">
                             <figcaption>With sample data: a sentence picked from an old mistake, and the quick word check.</figcaption>
@@ -204,7 +204,7 @@
                             <div class="case-phones" role="group" aria-label="Scenes, listening and mistakes on a phone, three screenshots" tabindex="0">
                                 <img class="case-preview" src="/images/projects/nano-phone-scene.webp?v=b4ac5a991d" width="780" height="1688" loading="lazy" decoding="async" alt="The café scene on a phone, with a corrected sentence under the reply and a hint for the next goal">
                                 <img class="case-preview" src="/images/projects/nano-phone-listen.webp?v=5b91a0f405" width="780" height="1688" loading="lazy" decoding="async" alt="A listening question answered on a phone: the word for who was heard as that, both are marked, and the line is shown with its meaning">
-                                <img class="case-preview" src="/images/projects/nano-phone-fix.webp?v=761d119729" width="780" height="1688" loading="lazy" decoding="async" alt="An earlier mistake asked again on a phone: the present form is marked wrong, the past form is marked right, and a line explains why">
+                                <img class="case-preview" src="/images/projects/nano-phone-fix.webp?v=3b1b76d679" width="780" height="1688" loading="lazy" decoding="async" alt="An earlier mistake asked again on a phone, with readings above the kanji: the present form is marked wrong and the past form right. The verb is tapped in the corrected sentence, and a card shows its reading and that it means to see or watch">
                             </div>
                             <figcaption>On a phone, with sample data: a scene, a line heard wrong, and an old mistake asked again.</figcaption>
                         </figure>
@@ -245,14 +245,15 @@
                         <h3>Code decides, the model talks</h3>
                         <p>What to review, when it comes back and whether a quiz answer is right are all plain code, so they're predictable, testable and free. The model is kept for what needs language: conversation, new reading and judging a sentence I made up.</p>
                         <h3>Readings checked against their level</h3>
-                        <p>Told to write for a beginner, the model still drifts toward how natives write. So up to N4, code checks each piece's grammar, words, kanji and line length before I see it. One that's too hard goes back with a list of what to fix, twice at most, and I get the easiest version. From N3 up nothing is checked, because those readings are meant to be the real thing.</p>
+                        <p>Told to write for a beginner, the model still drifts toward how natives write. So up to N4, code checks each piece's grammar, words, kanji and line length before I see it. One that's too hard goes back with a list of what to fix, twice at most, and I get the easiest version. From N3 up the level isn't checked, because those readings are meant to be the real thing.</p>
+                        <p>The kana above the kanji can be wrong too. In scenes, Speak and the reading questions, code compares it with the word lists and fixes a slip that has only one possible answer. A scene line that still has a missing or impossible reading is asked for once more.</p>
                         <h3>Proof instead of self-rating</h3>
                         <p>In Practice I never rate how well I know something. A right answer without a hint proves a step, a miss brings the item back the next day, and the gaps grow from one day to thirty. The placement check works the same way: it runs through items it has never asked about and stops after five misses in a row.</p>
                         <p>Reviews start with the shakiest cards rather than the oldest, and every third place goes to the one that has waited longest, so nothing is put off for good. A quick check goes through words that count as known but have never come up in a review, and a miss sends them back to learning.</p>
                         <h3>Small, reversible self-tuning</h3>
                         <p>After each session Nano can make up to two small changes to its own teaching notes. Each one is validated, logged with a reason and announced, and one command undoes it. Difficulty aims for 80 to 85% right over my last 20 answers.</p>
                         <h3>Tests that cost nothing</h3>
-                        <p>567 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
+                        <p>583 automated checks run the real bot against a scripted stand-in for the model, in a private folder so they can't touch my progress. The stand-in misbehaves on purpose, with bad JSON, repeated lines and failures, to prove the guards hold.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="limits">
