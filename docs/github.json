@@ -5,7 +5,7 @@
     "name": "Installous",
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-12-27T18:00:22Z",
+    "pushed_at": "2026-12-28T22:20:51Z",
     "html_url": "https://github.com/Xeoul/Installous",
     "language": "TypeScript",
     "stargazers_count": 0
@@ -14,7 +14,7 @@
     "name": "nagare",
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-12-27T05:59:59Z",
+    "pushed_at": "2026-12-27T22:24:34Z",
     "html_url": "https://github.com/Xeoul/nagare",
     "language": "TypeScript",
     "stargazers_count": 0
@@ -57,6 +57,15 @@
    }
   ],
   "/repos/Xeoul/Installous/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/Installous/commit/17e35f977b154e739573921c3569fdbe25f05894",
+    "commit": {
+     "message": "Faster page changes, live prices and first opening (#89)\n\n- Pages start from data already in memory, so coming back to one draws it\n  complete in the page change instead of a loading state that stayed up\n  until the change had played. Same time limits as before.\n- Live prices redraw one price or tile each, not the whole list or map, and\n  the version of the map that isn't on screen isn't drawn.\n- Demo: data loads alongside the scripts; the code font loads when used.\n- Loading states hold the room their content takes, so pages don't jump.\n- Top picks: one quote request for all stocks instead of one each.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-27T23:37:28Z"
+     }
+    }
+   },
    {
     "html_url": "https://github.com/Xeoul/Installous/commit/fef7a07c4bf17f115df1a4bc4d10fea740e21c9f",
     "commit": {
@@ -137,18 +146,18 @@
       "date": "2026-11-28T17:56:43Z"
      }
     }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/Installous/commit/bef6b929ad7b01178bcb0ea8179c6c15ff962d72",
-    "commit": {
-     "message": "Update npm dependencies within their version ranges (#72)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-11-24T06:59:33Z"
-     }
-    }
    }
   ],
   "/repos/Xeoul/nagare/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/a8ac570066234cacc98ba6445531eb13c16ee5fd",
+    "commit": {
+     "message": "Make opening books, turning pages and looking up words faster (#78)\n\n- Unzip the tokenizer dictionary with the browser's own DecompressionStream\n  instead of kuromoji's JavaScript, the biggest cost of opening a book\n- Redraw only the sentence that changed: every page turn, scroll step and\n  word tap used to draw all of the chapter's words again\n- Outside Safari, give each paragraph its own block so Chrome doesn't lay out\n  the whole chapter again when one word is marked\n- On the library page, fetch the files a book can't open without before the\n  ~110MB translation model, which was taking most of the connection\n- Split long texts without chapter marks into parts, as #37 meant to: the\n  check never matched, so a whole novel opened as one page\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-27T22:23:35Z"
+     }
+    }
+   },
    {
     "html_url": "https://github.com/Xeoul/nagare/commit/556c202100a916c9c28f7f7b33dbd808a3632997",
     "commit": {
@@ -227,15 +236,6 @@
      "message": "Path: simpler kanji/word sequencing, unit checks drawn from taught material, skip-ahead and test-out (#68)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
      "committer": {
       "date": "2026-10-23T21:29:07Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/4de73f3e9bfe9491119f2782b060d53d8f0e7caa",
-    "commit": {
-     "message": "Turn Path into guided lessons: kana, units, in-app unit checks (#67)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-23T21:24:41Z"
      }
     }
    }
