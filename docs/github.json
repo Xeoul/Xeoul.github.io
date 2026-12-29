@@ -5,9 +5,18 @@
     "name": "Installous",
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-12-28T22:20:51Z",
+    "pushed_at": "2026-12-29T19:53:36Z",
     "html_url": "https://github.com/Xeoul/Installous",
     "language": "TypeScript",
+    "stargazers_count": 0
+   },
+   {
+    "name": "aegis",
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-12-29T18:05:28Z",
+    "html_url": "https://github.com/Xeoul/aegis",
+    "language": "Python",
     "stargazers_count": 0
    },
    {
@@ -17,15 +26,6 @@
     "pushed_at": "2026-12-27T22:24:34Z",
     "html_url": "https://github.com/Xeoul/nagare",
     "language": "TypeScript",
-    "stargazers_count": 0
-   },
-   {
-    "name": "aegis",
-    "fork": false,
-    "archived": false,
-    "pushed_at": "2026-12-27T05:24:07Z",
-    "html_url": "https://github.com/Xeoul/aegis",
-    "language": "Python",
     "stargazers_count": 0
    },
    {
@@ -148,98 +148,6 @@
     }
    }
   ],
-  "/repos/Xeoul/nagare/commits?per_page=10": [
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/a8ac570066234cacc98ba6445531eb13c16ee5fd",
-    "commit": {
-     "message": "Make opening books, turning pages and looking up words faster (#78)\n\n- Unzip the tokenizer dictionary with the browser's own DecompressionStream\n  instead of kuromoji's JavaScript, the biggest cost of opening a book\n- Redraw only the sentence that changed: every page turn, scroll step and\n  word tap used to draw all of the chapter's words again\n- Outside Safari, give each paragraph its own block so Chrome doesn't lay out\n  the whole chapter again when one word is marked\n- On the library page, fetch the files a book can't open without before the\n  ~110MB translation model, which was taking most of the connection\n- Split long texts without chapter marks into parts, as #37 meant to: the\n  check never matched, so a whole novel opened as one page\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-27T22:23:35Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/556c202100a916c9c28f7f7b33dbd808a3632997",
-    "commit": {
-     "message": "Update Next to 16.5.3 and React to 19.3.1, and add pull request checks (#77)\n\nNext 16.3.4 has published critical advisories. 16.5.2 is the first release\nwith every published fix so far; 16.5.3 is the newest. npm audit fix brings\nthe remaining packages to patched versions in their existing ranges.\n\nThe new workflow type checks, lints and builds every pull request with a\nread-only token and pinned actions.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-27T05:58:35Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/d690084ab0e687e8d89a28b8cfefd1d41d4bb88f",
-    "commit": {
-     "message": "Polish the README (#75)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-12-07T21:07:07Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/50240d37e2a6542a31d34cb42496088dcb18196c",
-    "commit": {
-     "message": "Make Path the home page; the library moves to /library (#74)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-26T20:43:50Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/4617d609e66334c3d39ed2efae79ee4743601a7d",
-    "commit": {
-     "message": "Put Path before Library in the nav (#73)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-26T20:39:56Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/4631c1a4f9ad902c6a7c44216f27b1fcfa6120a5",
-    "commit": {
-     "message": "Teach each unit one step at a time, textbook style (#72)\n\nGoals, then one grammar point per step, kanji in groups of 4, words in groups of 6, then a review step with the check.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-26T20:29:38Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/ac02c1d575b7a00320234f5778c2220c265417d3",
-    "commit": {
-     "message": "Fix 222 wrong or misleading word meanings, a reading and kanji meaning noise (#71)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-23T21:55:10Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/0993d45061a8a61fcd2f7781d6015f4c5d79c4e2",
-    "commit": {
-     "message": "Proofread all grammar entries: fix three notes and an ambiguous quiz question (#70)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-23T21:44:58Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/fabad78d0afdf6d99a9bf79baadfd43ebe13da1d",
-    "commit": {
-     "message": "Path audit fixes: teaching order, word packs, ambiguity-free distractors, labels (#69)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-23T21:37:58Z"
-     }
-    }
-   },
-   {
-    "html_url": "https://github.com/Xeoul/nagare/commit/ee24ae3ea8b16a3ca96c0c701a8aa54cd4444fd9",
-    "commit": {
-     "message": "Path: simpler kanji/word sequencing, unit checks drawn from taught material, skip-ahead and test-out (#68)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-     "committer": {
-      "date": "2026-10-23T21:29:07Z"
-     }
-    }
-   }
-  ],
   "/repos/Xeoul/aegis/commits?per_page=10": [
    {
     "html_url": "https://github.com/Xeoul/aegis/commit/4deb37221c2e9af1f62f886cb8db0f5d31f0fc32",
@@ -328,6 +236,98 @@
      "message": "Raise five server dependency minimums from Dependabot\n\nTakes Dependabot's #23-#27 together against current main (they were\nopened before 15 newer commits):\n\n- sqlalchemy >= 2.1.1\n- apscheduler >= 3.11.3, < 4\n- uvicorn[standard] >= 0.54.0\n- boto3 >= 1.43.103\n- pydantic[email] >= 2.13.5\n\nLocal run with the resolved versions (SQLAlchemy 2.1.4, APScheduler\n3.11.3, uvicorn 0.54.0, boto3 1.43.112, pydantic 2.14.1): ruff, ruff\nformat, mypy clean; pytest 186 passed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rd5aH3btFtGoKzvAKSCB7M",
      "committer": {
       "date": "2026-10-12T23:06:41Z"
+     }
+    }
+   }
+  ],
+  "/repos/Xeoul/nagare/commits?per_page=10": [
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/a8ac570066234cacc98ba6445531eb13c16ee5fd",
+    "commit": {
+     "message": "Make opening books, turning pages and looking up words faster (#78)\n\n- Unzip the tokenizer dictionary with the browser's own DecompressionStream\n  instead of kuromoji's JavaScript, the biggest cost of opening a book\n- Redraw only the sentence that changed: every page turn, scroll step and\n  word tap used to draw all of the chapter's words again\n- Outside Safari, give each paragraph its own block so Chrome doesn't lay out\n  the whole chapter again when one word is marked\n- On the library page, fetch the files a book can't open without before the\n  ~110MB translation model, which was taking most of the connection\n- Split long texts without chapter marks into parts, as #37 meant to: the\n  check never matched, so a whole novel opened as one page\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-27T22:23:35Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/556c202100a916c9c28f7f7b33dbd808a3632997",
+    "commit": {
+     "message": "Update Next to 16.5.3 and React to 19.3.1, and add pull request checks (#77)\n\nNext 16.3.4 has published critical advisories. 16.5.2 is the first release\nwith every published fix so far; 16.5.3 is the newest. npm audit fix brings\nthe remaining packages to patched versions in their existing ranges.\n\nThe new workflow type checks, lints and builds every pull request with a\nread-only token and pinned actions.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-27T05:58:35Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/d690084ab0e687e8d89a28b8cfefd1d41d4bb88f",
+    "commit": {
+     "message": "Polish the README (#75)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-12-07T21:07:07Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/50240d37e2a6542a31d34cb42496088dcb18196c",
+    "commit": {
+     "message": "Make Path the home page; the library moves to /library (#74)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-26T20:43:50Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/4617d609e66334c3d39ed2efae79ee4743601a7d",
+    "commit": {
+     "message": "Put Path before Library in the nav (#73)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-26T20:39:56Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/4631c1a4f9ad902c6a7c44216f27b1fcfa6120a5",
+    "commit": {
+     "message": "Teach each unit one step at a time, textbook style (#72)\n\nGoals, then one grammar point per step, kanji in groups of 4, words in groups of 6, then a review step with the check.\n\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-26T20:29:38Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/ac02c1d575b7a00320234f5778c2220c265417d3",
+    "commit": {
+     "message": "Fix 222 wrong or misleading word meanings, a reading and kanji meaning noise (#71)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:55:10Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/0993d45061a8a61fcd2f7781d6015f4c5d79c4e2",
+    "commit": {
+     "message": "Proofread all grammar entries: fix three notes and an ambiguous quiz question (#70)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:44:58Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/fabad78d0afdf6d99a9bf79baadfd43ebe13da1d",
+    "commit": {
+     "message": "Path audit fixes: teaching order, word packs, ambiguity-free distractors, labels (#69)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:37:58Z"
+     }
+    }
+   },
+   {
+    "html_url": "https://github.com/Xeoul/nagare/commit/ee24ae3ea8b16a3ca96c0c701a8aa54cd4444fd9",
+    "commit": {
+     "message": "Path: simpler kanji/word sequencing, unit checks drawn from taught material, skip-ahead and test-out (#68)\n\nClaude-Session: https://claude.ai/code/session_01EKaXTU2bsVQkQXk9dXRads\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+     "committer": {
+      "date": "2026-10-23T21:29:07Z"
      }
     }
    }
