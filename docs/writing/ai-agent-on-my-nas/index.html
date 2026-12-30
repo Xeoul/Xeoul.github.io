@@ -129,10 +129,10 @@
                         <h2 id="locks">Least privilege, layer by layer</h2>
                         <ul>
                             <li><strong>One allowed user.</strong> The bot pairs with my phone using a one-time code, and then the plugin's allowlist policy means it only answers my Telegram account. Everyone else is ignored.</li>
-                            <li><strong>Nothing mounted.</strong> No NAS shares, no other services' config and no Docker socket go into the container (the socket would effectively be root on the host). The only volume is its own home folder, for its login and settings. It can't see my files because they aren't there.</li>
+                            <li><strong>Nothing mounted.</strong> No NAS shares, no other services' config and no Docker socket go into the container (the socket would effectively be root on the host). Its volumes are its own home folder, for its login and settings, and small drop boxes shared with its helper containers. It can't see my files because they aren't there.</li>
                             <li><strong>No root.</strong> It runs as an ordinary <code>bot</code> user, and <code>no-new-privileges</code> stops anything inside from gaining more, even through a setuid program.</li>
-                            <li><strong>Bounded.</strong> A 2 GB memory cap means a runaway process can't starve the NAS.</li>
-                            <li><strong>No way in.</strong> No ports are opened on the container, the NAS or the router. The bot only makes outgoing connections to Telegram and Anthropic, so there's nothing on my network for anyone to reach.</li>
+                            <li><strong>Bounded.</strong> A memory cap (6 GB now, 2 GB at first) means a runaway process can't starve the NAS.</li>
+                            <li><strong>No way in from outside.</strong> Nothing is exposed to the internet. The bot connects out to Telegram and Anthropic, and the one thing it serves, the status page added later, stays on my private network behind a sign-in.</li>
                             <li><strong>Its permission checks stay on, but I've loosened them.</strong> Claude Code asks before risky actions unless you switch that off with "bypass permissions", and I never have. Day to day it now runs with shell and file tools pre-approved, and deleting still asks. I cover exactly what changed, and what it costs, below.</li>
                             <li><strong>Credentials treated as passwords.</strong> If the bot token leaks, it's revoked in @BotFather and replaced in one command.</li>
                         </ul>
@@ -141,16 +141,16 @@ services:
   claude-bot:
     build: .
     restart: unless-stopped
-    mem_limit: 2g
+    mem_limit: 6g
     security_opt:
       - no-new-privileges:true
     volumes:
-      - claude-home:/home/bot   # its own home, and nothing else</code></pre>
+      - claude-home:/home/bot   # its own home, no NAS folders</code></pre>
                     </section>
 
                     <section class="case-section" aria-labelledby="loosened">
                         <h2 id="loosened">What I loosened since</h2>
-                        <p>The walls around the container haven't moved: no root, nothing mounted from the NAS, no open ports. What I changed is what the agent is trusted to do inside them, because tapping "yes" on every edit made it less useful from a phone.</p>
+                        <p>The walls around the container haven't moved: no root, nothing mounted from the NAS, nothing open to the internet. What I changed is what the agent is trusted to do inside them, because tapping "yes" on every edit made it less useful from a phone.</p>
                         <ul>
                             <li><strong>It can work on my repos.</strong> It's signed in to GitHub with the GitHub CLI, using a token with repo access, so it can clone, push and merge to any of my repositories, public or private. That token is now the most powerful credential it holds, and it lives in the agent's home folder. My standing rules are that pushes and merges go ahead without asking, and anything that deletes data always asks.</li>
                             <li><strong>Pre-approved tools, with deleting still gated.</strong> Shell, file and web tools are pre-approved, while <code>rm</code>, <code>rmdir</code>, <code>unlink</code>, <code>sudo rm</code>, <code>git push --force</code>, <code>git reset --hard</code> and <code>git clean</code> still ask. I started in Claude Code's auto mode, but its safety classifier kept blocking things I had already told the agent to do, like merging a pull request, so it now runs in the plain default mode: my allow list and my ask list decide, and nothing second-guesses them. That list only matches obvious commands, so a script or <code>find -delete</code> could still remove files. The real safety net is that the repos are committed and pushed, so a mistake is something I can revert.</li>
@@ -202,23 +202,24 @@ services:
 
                     <section class="case-section" aria-labelledby="pipeline">
                         <h2 id="pipeline">Shipping changes: tests, deploys and a status page</h2>
-                        <p>Kumo's code lives in a GitHub repo, and the agent changes it the way a team would: on a branch, through a pull request, and only onto the NAS once the tests pass. I approve each change from my phone by replying "ship".</p>
+                        <p>Kumo's code lives in a GitHub repo, and the agent changes it the way a team would: on a branch, through a pull request, and only onto the NAS once the tests pass. New features and changes in look wait for my "ship"; bug fixes go out on their own once everything passes.</p>
                         <figure class="flow">
                             <ol class="flow-steps">
                                 <li><span class="flow-name">Pull request</span> <span class="flow-note">a branch per change</span></li>
-                                <li><span class="flow-name">Checks</span> <span class="flow-note">GitHub Actions runs only the affected suites</span></li>
-                                <li><span class="flow-name">Merge</span> <span class="flow-note">squash-merged once checks pass</span></li>
+                                <li><span class="flow-name">Checks</span> <span class="flow-note">affected suites on the NAS, review by Codex</span></li>
+                                <li><span class="flow-name">Merge</span> <span class="flow-note">squash-merged once the suites pass</span></li>
                                 <li><span class="flow-name">Deploy</span> <span class="flow-note">tested again, backed up, installed</span></li>
                                 <li><span class="flow-name">Live</span> <span class="flow-note">a safe restart, tracked on the status page</span></li>
                             </ol>
                             <figcaption>From a pull request to running on the NAS.</figcaption>
                         </figure>
                         <ul>
-                            <li><strong>Only the tests a change can affect.</strong> A first job reads the pull request's file list with a path filter and decides which suites to run: the language tutor bot, the automation scripts, or the status page. Shared folders and the workflow file itself run everything they feed. A skipped suite counts as passed, so a one-line page fix doesn't wait on unrelated tests.</li>
-                            <li><strong>No stale runs.</strong> A concurrency group cancels a run still going when a newer push lands on the same branch, and every job has a timeout so a hung test can't hold a pull request forever.</li>
+                            <li><strong>Only the tests a change can affect.</strong> A script reads the pull request's file list and decides which suites to run: the language tutor bot, the automation scripts, or the status page, more than 1,500 tests in all. They run on the NAS, on the code as it would be once merged. A one-line page fix doesn't wait on unrelated tests.</li>
+                            <li><strong>No stale passes.</strong> A pass counts only for the main branch it was tested with, so after another merge the change is tested again. GitHub Actions still runs every suite once a night on a clean machine. It used to check every pull request, until that ran through a month's free minutes in half the time.</li>
+                            <li><strong>A second opinion.</strong> OpenAI's Codex, a model from another company, reviews the pull requests and fixes bugs, from a locked-down container of its own. Claude reads its whole diff and the tests run before anything is merged.</li>
                             <li><strong>Deploys that can undo themselves.</strong> The deploy script finds what changed on <code>main</code> since the last deploy and refuses if any of those files was edited by hand on the NAS. It runs the tests on the new code before touching anything, backs up the files it will replace, installs and syntax-checks them, then restarts the bot and waits for it to report in. If it doesn't, the backup goes back and the bot restarts again. It never touches data, secrets or anything outside the bot's own folders.</li>
                             <li><strong>Restarts that don't drop messages.</strong> A restart first waits until no Telegram message is waiting for its answer, and leaves a note so the new session picks up any work still in progress.</li>
-                            <li><strong>Failures fixed overnight.</strong> Once a night a job checks the latest workflow run on each of my repos. When one failed, a fresh agent with file tools only fixes it in a clean clone and opens a pull request, which merges only if its own checks pass.</li>
+                            <li><strong>Failures fixed overnight.</strong> Once a night a job checks the latest workflow run on each of my repos. When one failed, a fresh agent with file tools only fixes it in a clean clone and opens a pull request, which merges only if its checks pass; for Kumo's own repo that means every suite on the NAS.</li>
                         </ul>
                         <p>To see all of it in one place, I built a status page the bot serves from the NAS. Each recent pull request shows as opened, checks, merged and live, with how long every test suite took, how many merged today and the median time from opening to live. "Live" is the first start of the bot after the merge, so it measures when the code was actually running, not when it was merged. The page also shows the NAS's CPU, memory and disk, and my Claude usage for the session and the week. It is served over HTTPS behind a login (a passkey, or a long key), and every new sign-in is announced in my chat.</p>
                     </section>
