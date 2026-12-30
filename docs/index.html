@@ -342,10 +342,10 @@
                             <p class="project-eyebrow">DevOps &middot; AI agent</p>
                             <h3 class="project-title"><a class="project-card-link" href="projects/kumo/">Kumo</a></h3>
                             <p class="project-tagline">An AI agent on my NAS, with its own CI/CD and status page</p>
-                            <p class="project-description">Claude Code runs around the clock in a locked-down Docker container on my home NAS, and I drive it from my phone over Telegram or a passkey-protected web chat. Every change it makes ships as a pull request: GitHub Actions runs only the test suites the change can affect, and a deploy script tests again, backs up, installs and rolls itself back if the bot doesn't come back. A status page tracks each change from opened to live, alongside the NAS's health and my Claude usage.</p>
+                            <p class="project-description">Claude Code runs around the clock in a locked-down Docker container on my home NAS, and I drive it from my phone over Telegram or a passkey-protected web chat, by typing or talking. Every change it makes ships as a pull request: a second model, OpenAI's Codex, reviews it, the affected test suites run on the NAS, and a deploy script tests again, backs up, installs and rolls itself back if the bot doesn't come back. A status page tracks each change from opened to live, alongside the NAS's health and my Claude usage.</p>
                             <ul class="project-stats" aria-label="Kumo at a glance">
-                                <li><strong>~10 min</strong> PR to live</li>
-                                <li><strong>Path-filtered</strong> CI</li>
+                                <li><strong>1,500+</strong> tests</li>
+                                <li><strong>Two-model</strong> review</li>
                                 <li><strong>Auto</strong> rollback</li>
                                 <li><strong>Passkey</strong> sign-in</li>
                             </ul>
@@ -370,9 +370,9 @@
                             <p class="project-eyebrow">Language learning &middot; AI tutor</p>
                             <h3 class="project-title"><a class="project-card-link" href="projects/nano/">Nano</a></h3>
                             <p class="project-tagline">A Japanese tutor that keeps track of what I know</p>
-                            <p class="project-description">Ten-minute lessons, quizzes and an ordinary chat share one record of the words, kanji and grammar I know, and it decides what comes next: a kanji I've proven I can read starts appearing in Nano's messages, and one I miss goes back to kana. Plain code plans the reviews and marks the quizzes; Claude handles conversation, new reading and checking what I write. It runs on my NAS inside Kumo, with 583 automated checks against a scripted stand-in for the model.</p>
+                            <p class="project-description">Ten-minute lessons, quizzes and an ordinary chat share one record of the words, kanji and grammar I know, and it decides what comes next: a kanji I've proven I can read starts appearing in Nano's messages, and one I miss goes back to kana. Plain code plans the reviews and marks the quizzes; Claude handles conversation, new reading and checking what I write. It runs on my NAS inside Kumo, with more than 600 automated tests against a scripted stand-in for the model.</p>
                             <ul class="project-stats" aria-label="Nano at a glance">
-                                <li><strong>583</strong> checks</li>
+                                <li><strong>600+</strong> tests</li>
                                 <li><strong>7,800</strong> words</li>
                                 <li><strong>526</strong> grammar points</li>
                                 <li><strong>Spaced</strong> reviews</li>

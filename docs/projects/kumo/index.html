@@ -110,7 +110,7 @@
                         <dl class="case-meta">
                             <div>
                                 <dt>Stack</dt>
-                                <dd>TypeScript, Bun, Docker, GitHub Actions, WebAuthn, Telegram Bot API, Claude Code</dd>
+                                <dd>TypeScript, Bun, Docker, GitHub Actions, WebAuthn, Telegram Bot API, Claude Code, OpenAI Codex, PowerShell</dd>
                             </div>
                             <div>
                                 <dt>Links</dt>
@@ -131,7 +131,7 @@
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
                         <h3>A chat that shows its work</h3>
-                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. It's one conversation. Each request's steps fold into a single line with the files touched, lines changed and test result, and a tap opens them like an audit log. While it works, the line at the bottom names the step it's on now. On a desktop, a panel beside the chat ticks off the current request's steps, shows each change that's ready with its picture and a Ship button, and lists what was done today.</p>
+                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. It's one conversation. Each request's steps fold into a single line with the files touched, lines changed and test result, and a tap opens them like an audit log. While it works, the line at the bottom names the step it's on now. Answers are laid out, not dumped as text: headings, tables, checklists, diagrams, phases to tick off and a small calculator, all drawn by the page. On a desktop, a panel beside the chat ticks off the current request's steps, shows each change that's ready with its picture and a Ship button, and lists what was done today.</p>
                         <figure class="case-clip">
                             <img class="case-preview" src="/images/projects/kumo-steps.webp?v=59001fe17f" width="1600" height="1000" loading="lazy" decoding="async" alt="A request, make the reading page easier to follow, above its opened steps: a file read, a search, an edit with its lines in green and red, and a test run with 74 passing. Beside them, the panel ticks off the same steps, above a change that is ready, with its picture and a Ship button">
                             <figcaption>A request, its steps opened, and the panel that follows along, with sample data.</figcaption>
@@ -142,14 +142,22 @@
                             <img class="case-preview" src="/images/projects/kumo-changes.webp?v=e8ee8efe82" width="1600" height="1000" loading="lazy" decoding="async" alt="The old and new code of one file side by side, with removed lines in red and added lines in green, above the card with See changes and Ship">
                             <figcaption>See changes, with sample data: what's different, before I ship it.</figcaption>
                         </figure>
-                        <h3>Changes I approve before they ship</h3>
-                        <p>Every change it makes to itself is a pull request. The pipeline view shows what's ready as cards with a picture, above what's still checking, failing or already live. Picking one shows what it does in a few lines, its screenshots at a readable size, how long each test suite took and what shipping it will restart. A failed check gets one automatic rerun, and after that a tap shows which test failed and what it said. Ship merges it, and the agent deploys it to the NAS.</p>
+                        <h3>Talking to it</h3>
+                        <p>The microphone starts Talk. What I say appears in the message box, waits a moment and is sent, and answers are read aloud. A tap on the box holds the message so I can edit it. An approval prompt is announced but can't be answered by voice.</p>
+                        <p>On a computer, the speech can be turned into text in the browser itself, with transcription on my NAS as the fallback. Answers are read by Heart, a voice from the open Kokoro model that runs in the browser, so there's no speech bill; where a device can't run it, a voice made on the NAS reads instead. For iPhones on iOS 27 or later there's a version that runs on the phone's graphics chip.</p>
+                        <h3>Looking at my PC, and using it</h3>
+                        <p>On a computer, Live starts hands-free talk and a view of my screen from one press. The view comes from the browser's own screen sharing, or from a small PowerShell helper on my Windows PC. Nothing is streamed or recorded: one picture is taken when Kumo needs to look.</p>
+                        <p>With the helper, it can also click and type, only in apps I've ticked, after I press Allow on the PC, for one message of mine at a time. Anything that could send, buy or delete needs a tap of its own, and one Stop ends it all.</p>
+                        <h3>Claude builds, a second model checks</h3>
+                        <p>Claude Code talks with me, designs and builds. OpenAI's Codex, a model from another company, reviews the pull requests and fixes bugs, and can build a small change from a written brief, with a guide to my preferences in front of every job. It works in a locked-down container of its own on a copy of the code. What comes back is a diff or a list of findings: nothing is applied or merged until Claude has read it and the tests pass.</p>
+                        <h3>Changes that are tested before they ship</h3>
+                        <p>Every change it makes to itself is a pull request, tested on the NAS and merged only when the suites pass. New features and changes to how things look wait for my Ship; bug fixes ship on their own. The pipeline view shows what's ready as cards with a picture, above what's still checking, failing or already live. Picking one shows what it does in a few lines, its screenshots at a readable size, how long each test suite took and what shipping it will restart. Ship merges it, and the agent deploys it to the NAS.</p>
                         <figure class="case-clip">
                             <img class="case-preview" src="/images/projects/kumo-ship.webp?v=9ee0753a39" width="1600" height="1000" loading="lazy" decoding="async" alt="The pipeline on a desktop: two changes ready to ship as cards with pictures, one still checking and the ones already live. Beside them, the first is open with a short summary, large screenshots and a Ship button, above the time each test suite took and what happens when it ships">
                             <figcaption>The pipeline on a desktop, with sample data: what's ready, what a change does, how it looks and what shipping it will restart.</figcaption>
                         </figure>
                         <h3>Built for a phone first</h3>
-                        <p>Three tabs cover everything: the chat, learning (Nano and Naze), and status (the pipeline and the NAS). In the pipeline, each change waiting on me gets a card with its screenshot, and any screenshot opens full screen to pinch and zoom. Past chats sit in a drawer that follows my finger. Each one is listed by a short summary of what changed, written by a small model, and opens to the files changed, the diff and the screenshots. A mic button takes a voice note, transcribed on the NAS and dropped into the message box to edit. Replies, approval requests and alerts arrive as Web Push notifications, and the app's icon carries the number of changes waiting for me.</p>
+                        <p>Three tabs cover everything: the chat, learning (Nano and Naze), and status (the pipeline and the NAS). In the pipeline, each change waiting on me gets a card with its screenshot, and any screenshot opens full screen to pinch and zoom. Past chats sit in a drawer that follows my finger. Each one is listed by a short summary of what changed, written by a small model, and opens to the files changed, the diff and the screenshots. Replies, approval requests and alerts arrive as Web Push notifications, and the app's icon carries the number of changes waiting for me.</p>
                         <figure class="case-clip">
                             <div class="case-phones" role="group" aria-label="Kumo on a phone, three screenshots" tabindex="0">
                                 <img class="case-preview" src="/images/projects/kumo-phone-chat.webp?v=e043c54ed7" width="780" height="1688" loading="lazy" decoding="async" alt="The chat on a phone: a request, its steps folded into one line and a reply with a screenshot. Above the message box, two background agents each have a line with their job, time and current step, and small pixel crabs sit at computers">
@@ -159,7 +167,7 @@
                             <figcaption>On a phone, with sample data: the chat with two agents at work, the pipeline, and a change ready to ship. The crab acting out the work is Clawd, Anthropic's character, from the fan-made <a href="https://github.com/samyin999/busy-clawd" target="_blank" rel="noopener noreferrer">busy-clawd</a>.</figcaption>
                         </figure>
                         <h3>It looks after itself</h3>
-                        <p>A watchdog alerts me when something stays wrong, backups run weekly, and a nightly job fixes failed CI runs across my repos through pull requests. The status page covers the NAS's CPU, memory and disk, and my Claude usage, with a forecast of when the weekly limit runs out. As either limit fills, the agent steps down to cheaper models.</p>
+                        <p>A watchdog alerts me when something stays wrong, backups run weekly, and a nightly job fixes failed CI runs across my repos through pull requests. The status page covers the NAS's CPU, memory and disk, and my Claude usage, with a forecast of when the weekly limit runs out. As either limit fills, the agent steps down to cheaper models. Near the five-hour limit it also holds back a new background agent that wouldn't finish in time and tells a running one to save its work, and it compacts the conversation while agents are busy.</p>
                         <h3>A home for other bots</h3>
                         <p><a href="/projects/nano/">Nano</a>, my Japanese tutor, runs in the same container, has its own tab on the status page, and ships through the same pipeline.</p>
                         <p><a href="/projects/naze/">Naze</a>, a tutor that teaches me my own code, is the newest tab, starting with lessons on <a href="/projects/aegis/">Aegis</a>.</p>
@@ -170,21 +178,21 @@
                         <figure class="flow">
                             <ol class="flow-steps">
                                 <li><span class="flow-name">Pull request</span> <span class="flow-note">a branch per change</span></li>
-                                <li><span class="flow-name">Checks</span> <span class="flow-note">GitHub Actions runs only the affected suites</span></li>
-                                <li><span class="flow-name">Merge</span> <span class="flow-note">squash-merged once checks pass</span></li>
+                                <li><span class="flow-name">Checks</span> <span class="flow-note">affected suites on the NAS, review by Codex</span></li>
+                                <li><span class="flow-name">Merge</span> <span class="flow-note">squash-merged once the suites pass</span></li>
                                 <li><span class="flow-name">Deploy</span> <span class="flow-note">tested again, backed up, installed</span></li>
                                 <li><span class="flow-name">Live</span> <span class="flow-note">a safe restart, tracked on the status page</span></li>
                             </ol>
                             <figcaption>How a change gets from a pull request to running on the NAS.</figcaption>
                         </figure>
-                        <p>Claude Code runs in a Docker container on the NAS, kept alive by a start script in a tmux session that relaunches it and resumes the conversation if it exits. Everything around it is TypeScript on Bun: the Telegram live feed, the slash commands, the deploy and maintenance scripts, and the status page server.</p>
-                        <p>The GitHub Actions workflow starts with a job that reads the pull request's file list with a path filter, so only the affected suites run. A concurrency group cancels runs that a newer push has made outdated, and every job has a timeout. The status page builds its pipeline view from the GitHub CLI, and counts a change as live at the first start of the bot after the merge.</p>
+                        <p>Claude Code runs in a Docker container on the NAS, kept alive by a start script in a tmux session that relaunches it and resumes the conversation if it exits. Apart from the PowerShell helper on my PC, everything around it is TypeScript on Bun: the Telegram live feed, the slash commands, the deploy and maintenance scripts, and the status page server.</p>
+                        <p>Pull requests are tested on the NAS: one script picks the suites a change needs and runs them in a throwaway copy, as the code would be once merged. There are more than 1,500 automated tests across Nano, the automation scripts and the status page. A pass counts only for the version of the main branch it was tested with, so after another merge the change is tested again. GitHub Actions runs every suite once a night on a clean machine. The status page builds its pipeline view from the GitHub CLI, and counts a change as live at the first start of the bot after the merge.</p>
                     </section>
 
                     <section class="case-section" aria-labelledby="decisions">
                         <h2 id="decisions">Key decisions</h2>
                         <h3>Least privilege for the container</h3>
-                        <p>It runs as an ordinary user with <code>no-new-privileges</code> and a 2 GB memory cap. Nothing from the NAS is mounted, not even the Docker socket: its only volume is its own home folder. Untrusted scripts run in a separate sandbox container with no network.</p>
+                        <p>It runs as an ordinary user with <code>no-new-privileges</code> and a memory cap. No folder from the NAS is mounted, and it doesn't get the Docker socket. Untrusted scripts run in a separate sandbox container with no network.</p>
                         <h3>Deploys that can undo themselves</h3>
                         <p>The deploy script refuses if a file it would replace was edited by hand on the NAS, and runs the tests on the new code before touching anything. It backs up what it replaces, installs and syntax-checks it, then restarts the bot and waits for it to report in. If it doesn't, the backup goes back. It never touches data, secrets or anything outside the bot's own folders.</p>
                         <h3>Restarts that don't drop work</h3>
@@ -201,7 +209,7 @@
 
                     <section class="case-section" aria-labelledby="limits">
                         <h2 id="limits">Current limits</h2>
-                        <p>It shares my Claude Pro allowance, so heavy days can hit the usage limit and it pauses until it resets. The repo token it holds can push to all my repositories, so the safety net is that everything is committed and reviewable, not that mistakes are impossible. The Telegram plugin it relies on is a research preview, and the code is in a private repo.</p>
+                        <p>It shares my Claude Pro allowance, so heavy days can hit the usage limit and it pauses until it resets. The repo token it holds can push to all my repositories, so the safety net is that everything is committed and reviewable, not that mistakes are impossible. The Telegram plugin it relies on is a research preview, and the code is in a private repo. Talk, the Heart voice on iPhone, speech to text on the PC, and clicking and typing on the PC are newly built: they pass their tests, but I haven't yet tried them all on my own devices.</p>
                     </section>
 
                     <nav class="case-pager" aria-label="More case studies">
