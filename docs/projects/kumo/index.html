@@ -121,7 +121,7 @@
                         </dl>
                     </div>
 
-                    <img class="case-preview" src="/images/projects/kumo.webp?v=10c5870846" width="800" height="500" decoding="async" alt="Kumo on a desktop and on a phone, in front of a moon and layered night clouds. Both show the same chat: a request, its steps folded into one line, and a reply with a large picture">
+                    <img class="case-preview" src="/images/projects/kumo.webp?v=b0231631dd" width="800" height="500" decoding="async" alt="Kumo on a desktop and on a phone, in front of a moon and layered night clouds. Both show the same job, its checklist half ticked off; the desktop also has the progress list and a live view of the page being checked">
 
                     <section class="case-section" aria-labelledby="problem">
                         <h2 id="problem">The problem</h2>
@@ -131,10 +131,18 @@
                     <section class="case-section" aria-labelledby="features">
                         <h2 id="features">What it does</h2>
                         <h3>A chat that shows its work</h3>
-                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. It's one conversation. Each request's steps fold into a single line with the files touched, lines changed and test result, and a tap opens them like an audit log. While it works, the line at the bottom names the step it's on now. Answers are laid out, not dumped as text: headings, tables, checklists, diagrams, phases to tick off and a small calculator, all drawn by the page. On a desktop, a panel beside the chat ticks off the current request's steps, shows each change that's ready with its picture and a Ship button, and lists what was done today.</p>
+                        <p>I message it in a web chat on its own status page, added to my phone's home screen, with Telegram as a backup. It's one conversation. Each request's steps fold into a single line with the files touched, lines changed and test result, and a tap opens them like an audit log. While it works, the line at the bottom names the step it's on now. Answers are laid out, not dumped as text: headings, tables, checklists, diagrams, phases to tick off and a small calculator, all drawn by the page. On a desktop, a panel beside the chat shows the progress list, above each change that's waiting for my Ship.</p>
                         <figure class="case-clip">
-                            <img class="case-preview" src="/images/projects/kumo-steps.webp?v=59001fe17f" width="1600" height="1000" loading="lazy" decoding="async" alt="A request, make the reading page easier to follow, above its opened steps: a file read, a search, an edit with its lines in green and red, and a test run with 74 passing. Beside them, the panel ticks off the same steps, above a change that is ready, with its picture and a Ship button">
-                            <figcaption>A request, its steps opened, and the panel that follows along, with sample data.</figcaption>
+                            <img class="case-preview" src="/images/projects/kumo-steps.webp?v=ec88af9f20" width="1600" height="1000" loading="lazy" decoding="async" alt="A request, make the reading page easier to follow, above its opened steps: a file read, a search, an edit with its lines in green and red, and a test run with 74 passing. Beside them, the progress list shows two of five jobs done and the third under way, above two changes with Ship buttons">
+                            <figcaption>A request with its steps opened, and the progress list beside it, with sample data.</figcaption>
+                        </figure>
+                        <h3>Every open job on one list</h3>
+                        <p>What it's working on is one live checklist that ticks itself off as the work ends. It sits beside the chat on the computer and in a strip under the header on the phone, and messages still waiting their turn are listed last.</p>
+                        <h3>Watching the page it's working on</h3>
+                        <p>When it or one of its agents opens a page in its browser, the page shows live in the chat. On a wide desktop it's a card beside the chat, with the whole page rather than a zoomed-in part.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/kumo-live.webp?v=fb9d254f03" width="1600" height="1000" loading="lazy" decoding="async" alt="Kumo on a desktop while it works: the chat with a checklist, the progress list at the top right with two of five jobs done, and under it a live picture of the reading page being checked">
+                            <figcaption>A job under way, with sample data: the progress list, and the page being checked, live.</figcaption>
                         </figure>
                         <p>Messages I send while it's busy wait their turn and go in one at a time, even across a restart. When it hands a job to an agent in the background, a line above the message box shows the job, how long it's been running and the step it's on.</p>
                         <p>Once a pull request passes its checks, a card with See changes and Ship appears right under the reply that announced it.</p>
@@ -150,6 +158,11 @@
                         <p>With the helper, it can also click and type, only in apps I've ticked, after I press Allow on the PC, for one message of mine at a time. Anything that could send, buy or delete needs a tap of its own, and one Stop ends it all.</p>
                         <h3>Claude builds, a second model checks</h3>
                         <p>Claude Code talks with me, designs and builds. OpenAI's Codex, a model from another company, reviews the pull requests and fixes bugs, and can build a small change from a written brief, with a guide to my preferences in front of every job. It works in a locked-down container of its own on a copy of the code. What comes back is a diff or a list of findings: nothing is applied or merged until Claude has read it and the tests pass.</p>
+                        <p>A switch in the model menu says who builds: Claude, Adaptive or Codex. Adaptive hands clear code jobs to Codex while Claude's weekly limit is being used faster than the week is passing; design, security and unclear jobs stay with Claude. One Effort setting covers both, and whoever builds, the change goes through the same tests and review before it's merged.</p>
+                        <figure class="case-clip">
+                            <img class="case-preview" src="/images/projects/kumo-adaptive.webp?v=0188107dfa" width="1600" height="1000" loading="lazy" decoding="async" alt="The model menu above the message box, set to Adaptive: a switch for Claude, Adaptive or Codex, a line saying Kumo picks per job, and one row of effort levels, set to High">
+                            <figcaption>The switch for who builds, set to Adaptive.</figcaption>
+                        </figure>
                         <h3>Changes that are tested before they ship</h3>
                         <p>Every change it makes to itself is a pull request, tested on the NAS and merged only when the suites pass. New features and changes to how things look wait for my Ship; bug fixes ship on their own. The pipeline view shows what's ready as cards with a picture, above what's still checking, failing or already live. Picking one shows what it does in a few lines, its screenshots at a readable size, how long each test suite took and what shipping it will restart. Ship merges it, and the agent deploys it to the NAS.</p>
                         <figure class="case-clip">
@@ -160,7 +173,7 @@
                         <p>Three tabs cover everything: the chat, learning (Nano and Naze), and status (the pipeline and the NAS). In the pipeline, each change waiting on me gets a card with its screenshot, and any screenshot opens full screen to pinch and zoom. Past chats sit in a drawer that follows my finger. Each one is listed by a short summary of what changed, written by a small model, and opens to the files changed, the diff and the screenshots. Replies, approval requests and alerts arrive as Web Push notifications, and the app's icon carries the number of changes waiting for me.</p>
                         <figure class="case-clip">
                             <div class="case-phones" role="group" aria-label="Kumo on a phone, three screenshots" tabindex="0">
-                                <img class="case-preview" src="/images/projects/kumo-phone-chat.webp?v=e043c54ed7" width="780" height="1688" loading="lazy" decoding="async" alt="The chat on a phone: a request, its steps folded into one line and a reply with a screenshot. Above the message box, two background agents each have a line with their job, time and current step, and small pixel crabs sit at computers">
+                                <img class="case-preview" src="/images/projects/kumo-phone-chat.webp?v=b1bf6b83a3" width="780" height="1688" loading="lazy" decoding="async" alt="The chat on a phone: a strip under the header with the current job and 2 of 5, the same checklist in the chat, two background agents each with a line for their job, time and current step, and a small pixel crab at a computer above the message box">
                                 <img class="case-preview" src="/images/projects/kumo-phone-pipeline.webp?v=4b603813db" width="780" height="1688" loading="lazy" decoding="async" alt="The pipeline on a phone: two changes ready to ship, each on its own card with Look first and Ship buttons, the first with its screenshot, and a third change still running its tests">
                                 <img class="case-preview" src="/images/projects/kumo-phone-ship.webp?v=56aab531b1" width="780" height="1688" loading="lazy" decoding="async" alt="A pull request on a phone: a short summary, See changes and Ship buttons, screenshots and the checks that passed">
                             </div>
